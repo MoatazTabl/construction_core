@@ -1,0 +1,189 @@
+import frappe
+from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+
+def after_install():
+    create_allowed_item_doctype()
+    seed_project_types()
+    create_custom_fields_on_core()
+    declutter_erpnext_ui()
+    setup_construction_workspace()
+    frappe.db.commit()
+
+def setup_construction_workspace():
+    """Sync the app's workspace and grouped navigation."""
+    frappe.reload_doc("construction_core", "report", "project_cost_detail", force=True)
+    frappe.reload_doc("construction_core", "workspace", "construction_management", force=True)
+    frappe.reload_doc("construction_core", "sidebar", "construction_core", force=True)
+
+
+def create_allowed_item_doctype():
+    """Programmatically creates the Child Table DocType if it doesn't exist."""
+    if frappe.db.exists("DocType", "Project Allowed Item"):
+        return
+
+    doc = frappe.get_doc({
+        "doctype": "DocType",
+        "name": "Project Allowed Item",
+        "module": "Construction Core",
+        "istable": 1,
+        "editable_grid": 1,
+        "fields": [
+            {
+                "fieldname": "item_code",
+                "label": "Material / Item",
+                "fieldtype": "Link",
+                "options": "Item",
+                "reqd": 1,
+                "in_list_view": 1,
+            },
+            {
+                "fieldname": "item_name",
+                "label": "Material Name",
+                "fieldtype": "Data",
+                "fetch_from": "item_code.item_name",
+                "read_only": 1,
+                "in_list_view": 1,
+            },
+            {
+                "fieldname": "uom",
+                "label": "UOM",
+                "fieldtype": "Link",
+                "options": "UOM",
+                "fetch_from": "item_code.stock_uom",
+                "read_only": 1,
+                "in_list_view": 1,
+            },
+            {
+                "fieldname": "rate",
+                "label": "Agreed Site Rate",
+                "fieldtype": "Currency",
+                "reqd": 1,
+                "in_list_view": 1,
+            },
+            {
+                "fieldname": "estimated_qty",
+                "label": "Estimated Max Qty",
+                "fieldtype": "Float",
+                "in_list_view": 1,
+            },
+        ],
+    })
+    doc.insert(ignore_permissions=True)
+
+
+def seed_project_types():
+    for ptype in ["New Build", "Renewal / Renovation", "Finishing", "Maintenance"]:
+        if not frappe.db.exists("Project Type", ptype):
+            frappe.get_doc({"doctype": "Project Type", "project_type": ptype}).insert(ignore_permissions=True)
+
+
+def create_custom_fields_on_core():
+    custom_fields = {
+        "Address": [
+            {
+                "fieldname": "is_your_company_address",
+                "label": "Is Your Company Address",
+                "fieldtype": "Check",
+                "default": "0",
+                "insert_after": "address_title"
+            }
+        ],
+        "Project": [
+            {
+                "fieldname": "custom_materials_sec",
+                "label": "Site Materials & Pricing",
+                "fieldtype": "Section Break",
+                "insert_after": "estimated_costing",
+            },
+            {
+                "fieldname": "custom_project_materials",
+                "label": "Allowed Site Materials",
+                "fieldtype": "Table",
+                "options": "Project Allowed Item",
+                "insert_after": "custom_materials_sec",
+            },
+        ],
+        "Expense Claim": [
+            {
+                "fieldname": "custom_seamless_pay_from",
+                "label": "Paid From Account (Cash / Bank / Custody)",
+                "fieldtype": "Link",
+                "options": "Account",
+                "insert_after": "project",
+                "reqd": 1,
+            }
+        ],
+    }
+    create_custom_fields(custom_fields, update=True)
+
+def declutter_erpnext_ui():
+    """Hides unnecessary ERPNext fields while keeping Start Date, End Date, and Project Cost visible."""
+
+    # 1. Remove expected_start_date, expected_end_date, and estimated_costing from the hidden list
+    project_fields_to_hide = [
+        "is_active", "percent_complete_method", "percent_complete",
+        "priority", "department",
+        "customer_details", "customer", "sales_order", "users_section", "users",
+        "copied_from", "notes", "actual_time", "total_costing_amount",
+        "total_expense_claim", "total_purchase_cost", "company",
+        "total_sales_amount", "total_billable_amount", "total_billed_amount",
+        "total_consumed_material_cost", "cost_center", "margin", "gross_margin",
+        "per_gross_margin", "monitor_progress", "collect_progress",
+        "holiday_list", "frequency", "from_time", "to_time", "first_email",
+        "second_email", "daily_time_to_send", "day_to_send", "weekly_time_to_send",
+        "message",
+    ]
+    for field in project_fields_to_hide:
+        make_property_setter("Project", field, "hidden", 1, "Check")
+
+    # 2. Explicitly unhide and label Start Date, Expected Finish Date, and Project Cost
+    for visible_field in ["expected_start_date", "expected_end_date", "estimated_costing"]:
+        make_property_setter("Project", visible_field, "hidden", 0, "Check")
+
+    make_property_setter("Project", "expected_start_date", "label", "Project Start Date", "Data")
+    make_property_setter("Project", "expected_end_date", "label", "Expected Finish Date", "Data")
+    make_property_setter("Project", "estimated_costing", "label", "Estimated Project Cost (Budget)", "Data")
+    make_property_setter("Project", "connections_tab", "label", "Dashboard", "Data")
+
+    # Optional: Hide our duplicate custom_contract_value if you prefer using native estimated_costing
+    make_property_setter("Project", "custom_contract_value", "hidden", 1, "Check")
+
+    make_property_setter("Project", "project_type", "label", "Construction Site Type", "Data")
+    make_property_setter("Project", "project_type", "reqd", 1, "Check")
+
+    # 3. Clean up ITEM form
+    make_property_setter("Item", "is_stock_item", "default", "0", "Text")
+    item_fields_to_hide = [
+        "is_stock_item", "include_item_in_manufacturing", "opening_stock",
+        "valuation_rate", "standard_rate", "is_fixed_asset", "auto_create_assets",
+        "inventory_section", "shelf_life_in_days", "end_of_life",
+        "default_material_request_type", "valuation_method", "warranty_period",
+        "weight_per_unit", "weight_uom", "allow_negative_stock", "barcodes",
+        "reorder_levels", "serial_nos_and_batches", "has_batch_no", "has_serial_no",
+        "variants_section", "has_variants", "attributes", "purchasing_tab",
+        "sales_details", "deferred_revenue", "deferred_expense_section",
+        "manufacturing", "quality_tab",
+    ]
+    for field in item_fields_to_hide:
+        make_property_setter("Item", field, "hidden", 1, "Check")
+
+    # 4. Clean up PURCHASE ORDER & PURCHASE INVOICE
+    for dt in ["Purchase Order", "Purchase Invoice"]:
+        make_property_setter(dt, "project", "reqd", 1, "Check")
+        make_property_setter(dt, "project", "in_standard_filter", 1, "Check")
+
+        buying_fields_to_hide = [
+            "scan_barcode", "set_warehouse", "is_subcontracted", "rejected_warehouse",
+            "currency_and_price_list", "taxes_section", "taxes", "sec_tax_breakup",
+            "totals", "additional_discount_percentage", "discount_amount",
+            "payment_schedule_section", "payment_terms_template", "payment_schedule",
+            "terms_section_break", "tc_name", "terms", "more_info_tab",
+            "printing_settings", "raw_materials_supplied", "subscription_section",
+        ]
+        for field in buying_fields_to_hide:
+            make_property_setter(dt, field, "hidden", 1, "Check")
+
+    make_property_setter("Purchase Invoice", "update_stock", "default", "0", "Text")
+    make_property_setter("Purchase Invoice", "update_stock", "hidden", 1, "Check")

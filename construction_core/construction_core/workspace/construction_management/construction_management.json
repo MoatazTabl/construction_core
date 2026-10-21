@@ -1,0 +1,184 @@
+{
+ "doctype": "Workspace",
+ "name": "Construction Management",
+ "label": "Construction Management",
+ "title": "Construction Hub",
+ "module": "Construction Core",
+ "icon": "construction",
+ "public": 1,
+ "standard": 1,
+ "type": "Workspace",
+ "sequence_id": 1,
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"Construction Hub\",\"level\":2,\"col\":12}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sites (Projects)\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Site Expenses\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Items / Materials\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Invoices\",\"col\":3}},{\"type\":\"spacer\",\"data\":{\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Projects\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Expenses\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Items & Materials\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Purchasing\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Accounts & Payments\",\"col\":4}}]",
+ "shortcuts": [
+  {
+   "label": "Sites (Projects)",
+   "link_to": "Project",
+   "color": "#64748b",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Site Expenses",
+   "link_to": "Expense Claim",
+   "color": "#f97316",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Items / Materials",
+   "link_to": "Item",
+   "color": "#3b82f6",
+   "type": "DocType",
+   "doc_view": "List"
+  },
+  {
+   "label": "Purchase Invoices",
+   "link_to": "Purchase Invoice",
+   "color": "#22c55e",
+   "type": "DocType",
+   "doc_view": "List"
+  }
+ ],
+ "links": [
+  {
+   "type": "Card Break",
+   "label": "Projects",
+   "icon": "folder-kanban",
+   "link_count": 4
+  },
+  {
+   "type": "Link",
+   "label": "Sites (Projects)",
+   "link_type": "DocType",
+   "link_to": "Project"
+  },
+  {
+   "type": "Link",
+   "label": "Tasks",
+   "link_type": "DocType",
+   "link_to": "Task"
+  },
+  {
+   "type": "Link",
+   "label": "Project Types",
+   "link_type": "DocType",
+   "link_to": "Project Type"
+  },
+  {
+   "type": "Link",
+   "label": "Project Cost Report",
+   "link_type": "Report",
+   "link_to": "Project Cost Detail",
+   "is_query_report": 1
+  },
+  {
+   "type": "Card Break",
+   "label": "Expenses",
+   "icon": "receipt",
+   "link_count": 2
+  },
+  {
+   "type": "Link",
+   "label": "Site Expenses",
+   "link_type": "DocType",
+   "link_to": "Expense Claim"
+  },
+  {
+   "type": "Link",
+   "label": "Expense Categories",
+   "link_type": "DocType",
+   "link_to": "Expense Claim Type"
+  },
+  {
+   "type": "Card Break",
+   "label": "Items & Materials",
+   "icon": "package",
+   "link_count": 5
+  },
+  {
+   "type": "Link",
+   "label": "Items / Materials",
+   "link_type": "DocType",
+   "link_to": "Item"
+  },
+  {
+   "type": "Link",
+   "label": "Item Groups",
+   "link_type": "DocType",
+   "link_to": "Item Group"
+  },
+  {
+   "type": "Link",
+   "label": "Item Prices",
+   "link_type": "DocType",
+   "link_to": "Item Price"
+  },
+  {
+   "type": "Link",
+   "label": "Price Lists",
+   "link_type": "DocType",
+   "link_to": "Price List"
+  },
+  {
+   "type": "Link",
+   "label": "Units of Measure",
+   "link_type": "DocType",
+   "link_to": "UOM"
+  },
+  {
+   "type": "Card Break",
+   "label": "Purchasing",
+   "icon": "shopping-cart",
+   "link_count": 3
+  },
+  {
+   "type": "Link",
+   "label": "Purchase Orders",
+   "link_type": "DocType",
+   "link_to": "Purchase Order"
+  },
+  {
+   "type": "Link",
+   "label": "Purchase Invoices",
+   "link_type": "DocType",
+   "link_to": "Purchase Invoice"
+  },
+  {
+   "type": "Link",
+   "label": "Suppliers",
+   "link_type": "DocType",
+   "link_to": "Supplier"
+  },
+  {
+   "type": "Card Break",
+   "label": "Accounts & Payments",
+   "icon": "wallet",
+   "link_count": 4
+  },
+  {
+   "type": "Link",
+   "label": "Payments",
+   "link_type": "DocType",
+   "link_to": "Payment Entry"
+  },
+  {
+   "type": "Link",
+   "label": "Chart of Accounts",
+   "link_type": "DocType",
+   "link_to": "Account"
+  },
+  {
+   "type": "Link",
+   "label": "Cost Centers",
+   "link_type": "DocType",
+   "link_to": "Cost Center"
+  },
+  {
+   "type": "Link",
+   "label": "Payment Methods",
+   "link_type": "DocType",
+   "link_to": "Mode of Payment"
+  }
+ ]
+}

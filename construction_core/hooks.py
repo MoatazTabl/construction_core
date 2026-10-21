@@ -5,6 +5,44 @@ app_description = "Construction Managment"
 app_email = "frappe@gmail.com"
 app_license = "mit"
 
+add_to_apps_screen = [
+    {
+        "name": app_name,
+        "logo": "/assets/construction_core/images/construction.svg",
+        "title": "Construction Hub",
+        "route": "/desk/construction-management",
+    }
+]
+
+
+export_python_type_annotations = True
+
+after_install = "construction_core.setup.after_install"
+after_migrate = "construction_core.setup.after_install"
+
+doctype_js = {
+    "Project": "public/js/project.js",
+    "Purchase Order": "public/js/buying.js",
+    "Purchase Invoice": "public/js/buying.js",
+}
+
+doc_events = {
+    "Item": {
+        "before_validate": "construction_core.overrides.item.force_non_stock",
+    },
+    "Project": {
+        "validate": "construction_core.overrides.project.setup_project_accounting_and_pricing",
+    },
+    "Purchase Order": {
+        "validate": "construction_core.overrides.buying.validate_project_buying",
+    },
+    "Purchase Invoice": {
+        "validate": "construction_core.overrides.buying.validate_project_buying",
+    },
+    "Expense Claim": {
+        "before_submit": "construction_core.overrides.expense_claim.process_seamless_expense_claim",
+    },
+}
 # Apps
 # ------------------
 

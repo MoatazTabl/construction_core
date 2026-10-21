@@ -1,0 +1,183 @@
+{
+ "doctype": "Sidebar",
+ "name": "Construction Core",
+ "title": "Construction Core",
+ "module": "Construction Core",
+ "header_icon": "construction",
+ "standard": 1,
+ "items": [
+  {
+   "type": "Link",
+   "label": "Construction Hub",
+   "icon": "house",
+   "link_type": "Workspace",
+   "link_to": "Construction Management"
+  },
+  {
+   "type": "Section Break",
+   "label": "Projects",
+   "icon": "folder-kanban",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1
+  },
+  {
+   "type": "Link",
+   "label": "Sites (Projects)",
+   "link_type": "DocType",
+   "link_to": "Project",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Tasks",
+   "link_type": "DocType",
+   "link_to": "Task",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Project Types",
+   "link_type": "DocType",
+   "link_to": "Project Type",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Project Cost Report",
+   "link_type": "Report",
+   "link_to": "Project Cost Detail",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Expenses",
+   "icon": "receipt",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1
+  },
+  {
+   "type": "Link",
+   "label": "Site Expenses",
+   "link_type": "DocType",
+   "link_to": "Expense Claim",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Expense Categories",
+   "link_type": "DocType",
+   "link_to": "Expense Claim Type",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Items & Materials",
+   "icon": "package",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1
+  },
+  {
+   "type": "Link",
+   "label": "Items / Materials",
+   "link_type": "DocType",
+   "link_to": "Item",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Item Groups",
+   "link_type": "DocType",
+   "link_to": "Item Group",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Item Prices",
+   "link_type": "DocType",
+   "link_to": "Item Price",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Price Lists",
+   "link_type": "DocType",
+   "link_to": "Price List",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Units of Measure",
+   "link_type": "DocType",
+   "link_to": "UOM",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Purchasing",
+   "icon": "shopping-cart",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1
+  },
+  {
+   "type": "Link",
+   "label": "Purchase Orders",
+   "link_type": "DocType",
+   "link_to": "Purchase Order",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Purchase Invoices",
+   "link_type": "DocType",
+   "link_to": "Purchase Invoice",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Suppliers",
+   "link_type": "DocType",
+   "link_to": "Supplier",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
+   "label": "Accounts & Payments",
+   "icon": "wallet",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1
+  },
+  {
+   "type": "Link",
+   "label": "Payments",
+   "link_type": "DocType",
+   "link_to": "Payment Entry",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Chart of Accounts",
+   "link_type": "DocType",
+   "link_to": "Account",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Cost Centers",
+   "link_type": "DocType",
+   "link_to": "Cost Center",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Payment Methods",
+   "link_type": "DocType",
+   "link_to": "Mode of Payment",
+   "child": 1
+  }
+ ]
+}
