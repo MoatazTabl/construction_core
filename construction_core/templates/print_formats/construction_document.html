@@ -1,0 +1,125 @@
+{% set p = construction_print_context(doc) %}
+{% macro money(value, currency=p.currency) -%}{{ frappe.utils.fmt_money(value, currency=currency)|e if value is not none else "—" }}{%- endmacro %}
+{% macro text(value) -%}{{ (value if value is not none else "—")|e }}{%- endmacro %}
+{% macro field(label, value) -%}<td><span class="print-label">{{ label|e }}</span><span class="value">{{ text(value) }}</span></td>{%- endmacro %}
+{% macro total(label, value, kind="", currency=p.currency) -%}<tr class="{{ kind }}"><td>{{ label|e }}</td><td class="numeric">{{ money(value, currency) }}</td></tr>{%- endmacro %}
+<style>{% include "templates/print_formats/construction.css" %}</style>
+<div class="construction-print">
+    <table class="brand-header"><tr>
+        <td style="width:82px"><img class="brand-logo" src="{{ p.logo|e }}" alt="{{ p.company|e }}"></td>
+        <td><div class="brand-name">{{ p.company|e }}</div>
+            <div class="brand-contact">{% if p.tax_id %}{{ _("Tax ID") }}: {{ p.tax_id|e }}{% endif %}</div>
+            <div class="brand-contact">{{ (p.phone or "")|e }}{% if p.phone and p.email %} · {% endif %}{{ (p.email or "")|e }}{% if p.website %} · {{ p.website|e }}{% endif %}</div>
+        </td>
+    </tr></table>
+    <h1 class="document-title">{{ p.title|e }}</h1>
+    <div class="document-number">{{ doc.name|e }}</div>
+    {% if doc.meta.is_submittable and doc.docstatus == 0 %}<div class="document-warning">{{ _("Draft") }}</div>
+    {% elif doc.docstatus == 2 %}<div class="document-warning">{{ _("Cancelled") }}</div>
+    {% elif doc.get("status") %}<div class="status">{{ _(doc.status)|e }}</div>{% endif %}
+
+    {% if doc.doctype in ["Purchase Invoice", "Purchase Order"] %}
+        <table class="details">
+            <tr>{{ field(_("Supplier"), doc.supplier_name or doc.supplier) }}{{ field(_("Date"), doc.get_formatted("posting_date" if doc.doctype == "Purchase Invoice" else "transaction_date")) }}</tr>
+            <tr>{{ field(_("Construction Site"), p.project_name) }}{% if doc.doctype == "Purchase Invoice" %}{{ field(_("Bought By"), doc.get("custom_bought_by_name") or "—") }}{% else %}{{ field(_("Currency"), p.currency) }}{% endif %}</tr>
+            {% if doc.doctype == "Purchase Invoice" %}<tr>{{ field(_("Supplier Invoice No"), doc.bill_no or "—") }}{{ field(_("Due Date"), doc.get_formatted("due_date")) }}</tr>
+            {% else %}<tr>{{ field(_("Required By"), doc.get_formatted("schedule_date")) }}{{ field(_("Status"), _(doc.status)) }}</tr>{% endif %}
+            {% if p.currency != p.company_currency %}<tr>{{ field(_("Currency"), p.currency) }}{{ field(_("Exchange Rate"), doc.get_formatted("conversion_rate")) }}</tr>{% endif %}
+        </table>
+        <h3>{{ _("Materials") }}</h3>
+        <table class="lines"><thead><tr>
+            <th style="width:44%">{{ _("Material") }}</th><th style="width:12%" class="numeric">{{ _("Quantity") }}</th>
+            <th style="width:10%">{{ _("Unit") }}</th><th style="width:17%" class="numeric">{{ _("Unit Price") }}</th><th style="width:17%" class="numeric">{{ _("Amount") }}</th>
+        </tr></thead><tbody>
+        {% for row in doc.items %}<tr>
+            <td><strong>{{ (row.item_name or row.item_code)|e }}</strong>{% if row.item_code and row.item_code != row.item_name %}<div class="muted">{{ row.item_code|e }}</div>{% endif %}
+                {% if row.description and frappe.utils.strip_html(row.description).strip() not in [row.item_name, row.item_code] %}<div class="muted">{{ frappe.utils.strip_html(row.description)|e }}</div>{% endif %}</td>
+            <td class="numeric">{{ row.get_formatted("qty") }}</td><td>{{ _(row.uom)|e }}</td>
+            <td class="numeric">{{ money(row.net_rate) }}</td><td class="numeric">{{ money(row.net_amount) }}</td>
+        </tr>{% endfor %}</tbody></table>
+        <table class="totals">
+            {{ total(_("Materials After Discounts"), doc.net_total) }}
+            {{ total(_("Taxes & Charges"), doc.total_taxes_and_charges) }}
+            {% for tax in doc.taxes %}{% if tax.tax_amount_after_discount_amount %}<tr class="muted"><td>{{ frappe.utils.strip_html(tax.description or tax.account_head)|e }}</td><td class="numeric">{{ money(tax.tax_amount_after_discount_amount) }}</td></tr>{% endif %}{% endfor %}
+            {% if not doc.disable_rounded_total and doc.rounding_adjustment %}{{ total(_("Rounding Adjustment"), doc.rounding_adjustment) }}{% endif %}
+            {{ total(_("Final Total"), (doc.rounded_total or doc.grand_total) if not doc.disable_rounded_total else doc.grand_total, "grand") }}
+            {% if doc.doctype == "Purchase Invoice" %}
+                {{ total(_("Payments Made"), p.history.paid, currency=p.history.currency) }}
+                {% if p.history.adjustments %}{{ total(_("Credits / Adjustments"), p.history.adjustments, currency=p.history.currency) }}{% endif %}
+                {{ total(_("Remaining to Pay"), p.history.outstanding, "balance", p.history.currency) }}
+            {% endif %}
+        </table>
+        {% if doc.discount_amount %}<p class="muted">{{ _("Invoice Discount Included") }}: {{ money(doc.discount_amount) }}</p>{% endif %}
+        {% if doc.doctype == "Purchase Invoice" and p.history.events %}
+            <h3>{{ _("Payment History") }}</h3>
+            <table class="lines"><thead><tr><th style="width:16%">{{ _("Date") }}</th><th style="width:25%">{{ _("Event") }}</th><th style="width:27%">{{ _("Document") }}</th><th style="width:16%" class="numeric">{{ _("Amount") }}</th><th style="width:16%" class="numeric">{{ _("Remaining Balance") }}</th></tr></thead><tbody>
+            {% for event in p.history.events %}<tr><td>{{ frappe.utils.format_date(event.date) if event.date else "—" }}</td><td>{{ event.label|e }}</td><td>{{ text(event.get("voucher_no")) }}</td><td class="numeric">{{ money(event.amount, p.history.currency) }}</td><td class="numeric">{{ money(event.get("balance"), p.history.currency) }}</td></tr>{% endfor %}
+            </tbody></table>
+            {% if p.history.restricted %}<p class="muted">{{ _("Some payment details are restricted by your permissions. The amount due is the current invoice balance.") }}</p>{% endif %}
+        {% endif %}
+        {% if doc.get("remarks") or doc.get("terms") %}<div class="note">{{ frappe.utils.strip_html(doc.get("remarks") or doc.get("terms"))|e }}</div>{% endif %}
+
+    {% elif doc.doctype == "Payment Entry" %}
+        <table class="details">
+            <tr>{{ field(_("Payment Date"), doc.get_formatted("posting_date")) }}{{ field(_("Payment Type"), _(doc.payment_type)) }}</tr>
+            <tr>{{ field(_("Supplier / Employee"), doc.party_name or doc.party or "—") }}{{ field(_("Construction Site"), p.project_name or "—") }}</tr>
+            <tr>{{ field(_("Paid From"), doc.paid_from) }}{{ field(_("Paid To"), doc.paid_to) }}</tr>
+            <tr>{{ field(_("Payment Method"), doc.mode_of_payment or "—") }}{{ field(_("Transaction Reference"), doc.reference_no or "—") }}</tr>
+            {% if doc.reference_date %}<tr>{{ field(_("Reference Date"), doc.get_formatted("reference_date")) }}{{ field(_("Document"), doc.name) }}</tr>{% endif %}
+        </table>
+        <table class="totals">
+            {{ total(_("Amount Paid"), doc.paid_amount, "grand", doc.paid_from_account_currency) }}
+            {% if doc.paid_from_account_currency != doc.paid_to_account_currency or doc.paid_amount != doc.received_amount %}{{ total(_("Amount Received"), doc.received_amount, "", doc.paid_to_account_currency) }}{% endif %}
+        </table>
+        {% if doc.references %}<h3>{{ _("Payment Allocation") }}</h3>
+        <table class="lines"><thead><tr><th style="width:24%">{{ _("Document Type") }}</th><th style="width:48%">{{ _("Document") }}</th><th style="width:28%" class="numeric">{{ _("Allocated Amount") }}</th></tr></thead><tbody>
+        {% for row in doc.references %}<tr><td>{{ _(row.reference_doctype)|e }}</td><td>{{ row.reference_name|e }}</td><td class="numeric">{{ money(row.allocated_amount, doc.paid_to_account_currency if doc.payment_type == "Pay" else doc.paid_from_account_currency) }}</td></tr>{% endfor %}
+        </tbody></table>{% endif %}
+        {% if doc.remarks %}<div class="note">{{ doc.remarks|e }}</div>{% endif %}
+
+    {% elif doc.doctype == "Expense Claim" %}
+        <table class="details">
+            <tr>{{ field(_("Employee"), doc.employee_name or doc.employee) }}{{ field(_("Date"), doc.get_formatted("posting_date")) }}</tr>
+            <tr>{{ field(_("Construction Site"), p.project_name or "—") }}{{ field(_("Approval Status"), _(doc.approval_status)) }}</tr>
+            <tr>{{ field(_("Payment Method"), doc.mode_of_payment or "—") }}{{ field(_("Expense Claim"), doc.name) }}</tr>
+        </table>
+        <table class="lines"><thead><tr><th style="width:15%">{{ _("Date") }}</th><th style="width:21%">{{ _("Expense Category") }}</th><th style="width:30%">{{ _("Description") }}</th><th style="width:17%" class="numeric">{{ _("Claimed Amount") }}</th><th style="width:17%" class="numeric">{{ _("Sanctioned Amount") }}</th></tr></thead><tbody>
+        {% for row in doc.expenses %}<tr><td>{{ row.get_formatted("expense_date") }}</td><td>{{ row.expense_type|e }}</td><td>{{ frappe.utils.strip_html(row.description or "")|e }}</td><td class="numeric">{{ money(row.amount) }}</td><td class="numeric">{{ money(row.sanctioned_amount) }}</td></tr>{% endfor %}
+        </tbody></table>
+        <table class="totals">
+            {{ total(_("Claimed Amount"), doc.total_claimed_amount) }}
+            {{ total(_("Sanctioned Amount"), doc.total_sanctioned_amount) }}
+            {{ total(_("Taxes & Charges"), doc.total_taxes_and_charges) }}
+            {% if doc.total_advance_amount %}{{ total(_("Advance Applied"), doc.total_advance_amount) }}{% endif %}
+            {{ total(_("Final Total"), doc.grand_total, "grand") }}
+            {{ total(_("Reimbursed Amount"), doc.total_amount_reimbursed) }}
+        </table>
+        {% if doc.remark %}<div class="note">{{ frappe.utils.strip_html(doc.remark)|e }}</div>{% endif %}
+
+    {% elif doc.doctype == "Project" %}
+        <table class="details">
+            <tr>{{ field(_("Construction Site"), doc.project_name) }}{{ field(_("Construction Site Type"), _(doc.project_type or "")) }}</tr>
+            <tr>{{ field(_("Project Start Date"), doc.get_formatted("expected_start_date")) }}{{ field(_("Expected Finish Date"), doc.get_formatted("expected_end_date")) }}</tr>
+        </table>
+        <table class="metrics"><tr>
+            <td><span class="print-label">{{ _("Estimated Budget") }}</span><strong>{{ money(p.summary.contract_value) }}</strong></td>
+            <td><span class="print-label">{{ _("Total Recorded Cost") }}</span><strong>{{ money(p.summary.total_spent) }}</strong></td>
+            <td><span class="print-label">{{ _("Remaining Budget") }}</span><strong>{{ money(p.summary.remaining_budget) }}</strong></td>
+        </tr></table>
+        <table class="totals">{{ total(_("Materials Including Tax"), p.summary.materials_cost) }}{{ total(_("Site Expenses"), p.summary.site_expenses) }}</table>
+        <h3>{{ _("Materials Bought") }}</h3>
+        <table class="lines"><thead><tr><th style="width:45%">{{ _("Material") }}</th><th style="width:15%" class="numeric">{{ _("Net Quantity") }}</th><th style="width:15%">{{ _("Unit") }}</th><th style="width:25%" class="numeric">{{ _("Cost Before Tax") }}</th></tr></thead><tbody>
+        {% for row in p.summary.materials %}<tr><td>{{ (row.item_name or row.item_code)|e }}</td><td class="numeric">{{ frappe.format(row.qty, {"fieldtype": "Float"}) }}</td><td>{{ _(row.uom)|e }}</td><td class="numeric">{{ money(row.amount) }}</td></tr>{% endfor %}
+        </tbody></table>
+        <h3>{{ _("Material Purchases & Payments") }}</h3>
+        <table class="lines"><thead><tr><th style="width:15%">{{ _("Date") }}</th><th style="width:23%">{{ _("Document") }}</th><th style="width:24%">{{ _("Supplier") }}</th><th style="width:19%" class="numeric">{{ _("Final Total") }}</th><th style="width:19%" class="numeric">{{ _("Remaining to Pay") }}</th></tr></thead><tbody>
+        {% for row in p.purchases %}<tr><td>{{ frappe.utils.format_date(row.posting_date) }}</td><td>{{ row.name|e }}<div class="muted">{{ _(row.status)|e }}</div></td><td>{{ row.supplier_name|e }}{% if row.custom_bought_by_name %}<div class="muted">{{ _("Bought By") }}: {{ row.custom_bought_by_name|e }}</div>{% endif %}</td><td class="numeric">{{ money(row.total, row.currency) }}</td><td class="numeric">{{ money(row.outstanding_amount, row.currency) }}</td></tr>{% endfor %}
+        </tbody></table>
+        <p class="muted">{{ _("Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.") }}</p>
+    {% endif %}
+</div>
+<div id="footer-html" class="visible-pdf" style="font-family:'DejaVu Sans',sans-serif;font-size:8pt;color:#797164;border-top:1px solid #d9c9ad;padding-top:6px;">
+    {{ p.company|e }} · {{ doc.name|e }}
+    <span style="float:right">{{ _("Page") }} <span class="page"></span> / <span class="topage"></span></span>
+    <div style="font-size:7pt">{{ _("Prepared On") }} {{ frappe.utils.format_date(frappe.utils.nowdate()) }}</div>
+</div>

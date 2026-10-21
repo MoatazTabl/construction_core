@@ -1,0 +1,256 @@
+A transaction reference is required for a bank payment.,A transaction reference is required for a bank payment.
+A valid payment amount and request ID are required.,A valid payment amount and request ID are required.
+Accounts & Payments,Accounts & Payments
+Advance Applied,Advance Applied
+Agreed Site Rate,Agreed Site Rate
+All Costs,All Costs
+"All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read.","All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read."
+Allocated Amount,Allocated Amount
+Allowed Site Materials,Allowed Site Materials
+Amount,Amount
+Amount Due,Amount Due
+Amount Paid,Amount Paid
+Amount Paid on the Spot,Amount Paid on the Spot
+Amount Received,Amount Received
+Approval Status,Approval Status
+Assigned Employees,Assigned Employees
+Average Unit Cost,Average Unit Cost
+Bag,Bag
+Bought By,Bought By
+Bought By must be an active employee of the invoice company.,Bought By must be an active employee of the invoice company.
+Box,Box
+Budget Used,Budget Used
+Buyer Name,Buyer Name
+Cancelled,Cancelled
+Category,Category
+Centimeter,Centimeter
+Chart of Accounts,Chart of Accounts
+Claimed Amount,Claimed Amount
+Confirm & Submit Payment,Confirm & Submit Payment
+Construction Core,Construction Core
+Construction Expense Voucher,Construction Expense Voucher
+Construction Hub,Construction Hub
+Construction Management,Construction Management
+Construction Material Invoice,Construction Material Invoice
+Construction Payment Voucher,Construction Payment Voucher
+Construction Project Summary,Construction Project Summary
+Construction Purchase Order,Construction Purchase Order
+Construction Site,Construction Site
+Construction Site Type,Construction Site Type
+Cost,Cost
+Cost Before Tax,Cost Before Tax
+Cost Centers,Cost Centers
+Cost Type,Cost Type
+"Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.","Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs."
+Create,Create
+Credit / adjustment,Credit / adjustment
+Credits / Adjustments,Credits / Adjustments
+Cubic Meter,Cubic Meter
+Currency,Currency
+Dashboard,Dashboard
+Date,Date
+Day,Day
+Debit Note Issued,Debit Note Issued
+Default Unit,Default Unit
+Description,Description
+Document,Document
+Document Type,Document Type
+Draft,Draft
+Due Date,Due Date
+Employee,Employee
+Employee Name,Employee Name
+Enter an amount greater than zero and no more than the amount due.,Enter an amount greater than zero and no more than the amount due.
+Estimated Budget,Estimated Budget
+Estimated Max Qty,Estimated Max Qty
+Estimated Project Cost (Budget),Estimated Project Cost (Budget)
+Event,Event
+Exchange Rate,Exchange Rate
+Expected Finish Date,Expected Finish Date
+Expense Categories,Expense Categories
+Expense Category,Expense Category
+Expense Claim,Expense Claim
+Expense Report,Expense Report
+Expense recorded & paid ({0}),Expense recorded & paid ({0})
+Expenses,Expenses
+Final Total,Final Total
+"Final total after tax, discounts and rounding, less payments and applied credits.","Final total after tax, discounts and rounding, less payments and applied credits."
+From Date,From Date
+From Date cannot be after To Date.,From Date cannot be after To Date.
+Full Expense Report,Full Expense Report
+Full Materials Report,Full Materials Report
+General Ledger,General Ledger
+Hour,Hour
+Invoice / Payment History,Invoice / Payment History
+Invoice Discount Included,Invoice Discount Included
+Invoice Taxes & Adjustments,Invoice Taxes & Adjustments
+Invoice submitted,Invoice submitted
+Is Paid (Paid on the Spot),Is Paid (Paid on the Spot)
+Is Your Company Address,Is Your Company Address
+Item Groups,Item Groups
+Item Prices,Item Prices
+Items & Materials,Items & Materials
+Items / Materials,Items / Materials
+Kg,Kilogram
+Kilogram,Kilogram
+Latest 20 expense lines. Open the report for the full history.,Latest 20 expense lines. Open the report for the full history.
+Latest 20 transaction lines.,Latest 20 transaction lines.
+Litre,Litre
+Loading payment history…,Loading payment history…
+Loading project costs…,Loading project costs…
+Loading purchases…,Loading purchases…
+Material,Material
+Material / Item,Material / Item
+Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.,Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.
+Material Name,Material Name
+Material Purchases & Payments,Material Purchases & Payments
+Materials,Materials
+Materials After Discounts,Materials After Discounts
+Materials Before Tax,Materials Before Tax
+Materials Bought,Materials Bought
+Materials Including Tax,Materials Including Tax
+Materials Report,Materials Report
+Meter,Meter
+Metric Ton,Metric Ton
+Millimeter,Millimeter
+Monthly Spending — Latest 12 Active Months,Monthly Spending — Latest 12 Active Months
+Must be Whole Number,Whole numbers only
+Net Quantity,Net Quantity
+No budget set,No budget set
+No material purchases for this project.,No material purchases for this project.
+No spending recorded yet.,No spending recorded yet.
+No submitted costs for this project.,No submitted costs for this project.
+No submitted material purchases for this project.,No submitted material purchases for this project.
+"No submitted, approved expense claims for this project.","No submitted, approved expense claims for this project."
+Nos,Piece
+Open Payment Entry,Open Payment Entry
+Other adjustments / unavailable payment details,Other adjustments / unavailable payment details
+Overdue,Overdue
+Page,Page
+Paid,Paid
+Paid From,Paid From
+Paid From (Cash / Bank / Custody Account),Paid From (Cash / Bank / Custody Account)
+Paid From (Cash / Bank),Paid From (Cash / Bank)
+Paid From Account (Cash / Bank / Custody),Paid From Account (Cash / Bank / Custody)
+Paid To,Paid To
+Pair,Pair
+Partly Paid,Partly Paid
+Payment,Payment
+Payment Allocation,Payment Allocation
+Payment Date,Payment Date
+Payment History,Payment History
+Payment Method,Payment Method
+Payment Methods,Payment Methods
+Payment Type,Payment Type
+Payment amount is below the currency precision.,Payment amount is below the currency precision.
+Payment amount must be greater than zero.,Payment amount must be greater than zero.
+Payment amounts reduce the balance. Cancelled payments are shown for reference and do not reduce the current balance. History uses retained records and posting dates.,Payment amounts reduce the balance. Cancelled payments are shown for reference and do not reduce the current balance. History uses retained records and posting dates.
+Payment cancelled,Payment cancelled
+Payment date is required.,Payment date is required.
+Payment date must be between the purchase date and today.,Payment date must be between the purchase date and today.
+Payment exceeds the latest amount due. Reload the invoice and try again.,Payment exceeds the latest amount due. Reload the invoice and try again.
+Payment history could not be loaded.,Payment history could not be loaded.
+Payment recorded: {0},Payment recorded: {0}
+Payment with invoice,Payment with invoice
+Payments,Payments
+Payments & History,Payments & History
+Payments Made,Payments Made
+Piece,Piece
+Please select a Construction Site (Project) first.,Please select a Construction Site (Project) first.
+Please select a project.,Please select a project.
+Please select the employee who bought these materials (Bought By).,Please select the employee who bought these materials (Bought By).
+Prepared On,Prepared On
+Price Lists,Price Lists
+Project,Project
+Project Allowed Item,Project Allowed Item
+Project Cost Detail,Project Cost Detail
+Project Cost Report,Project Cost Report
+Project Dashboard,Project Dashboard
+Project Employee,Project Employee
+Project Start Date,Project Start Date
+Project Team,Project Team
+Project Types,Project Types
+Project cost details,Project cost details
+"Project costs could not be loaded. Read access to this project, Purchase Invoices and Expense Claims is required.","Project costs could not be loaded. Read access to this project, Purchase Invoices and Expense Claims is required."
+Projects,Projects
+Purchase Date,Purchase Date
+Purchase Details,Purchase Details
+Purchase Invoices,Purchase Invoices
+Purchase Orders,Purchase Orders
+Purchase Unit,Purchase Unit
+Purchase payments could not be loaded.,Purchase payments could not be loaded.
+"Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows.","Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows."
+Purchasing,Purchasing
+Quantity,Quantity
+Quantity (net of returns),Quantity (net of returns)
+Quick payments require a submitted supplier invoice.,Quick payments require a submitted supplier invoice.
+Recent Costs,Recent Costs
+Record Payment,Record Payment
+Record Site Expense (Auto-Approved & Paid),Record Site Expense (Auto-Approved & Paid)
+Record Supplier Payment,Record Supplier Payment
+Recorded Cost,Recorded Cost
+Recording payment…,Recording payment…
+Reference Date,Reference Date
+Reimbursed Amount,Reimbursed Amount
+Remaining Balance,Remaining Balance
+Remaining Budget,Remaining Budget
+Remaining to Pay,Remaining to Pay
+Reports,Reports
+Required By,Required By
+Return,Return
+Roll,Roll
+Rounding Adjustment,Rounding Adjustment
+Sanctioned Amount,Sanctioned Amount
+Save & Pay Now,Save & Pay Now
+Select an enabled cash or bank account belonging to the invoice company.,Select an enabled cash or bank account belonging to the invoice company.
+Select an enabled payment method.,Select an enabled payment method.
+Set,Set
+Site Expenses,Site Expenses
+Site Materials & Pricing,Site Materials & Pricing
+Site Payment Request,Site Payment Request
+Sites (Projects),Sites (Projects)
+Some payment details are restricted by your permissions. The amount due is the current invoice balance.,Some payment details are restricted by your permissions. The amount due is the current invoice balance.
+Square Meter,Square Meter
+Status,Status
+Stock Unit,Stock Unit
+Submit this invoice to record later or partial payments.,Submit this invoice to record later or partial payments.
+Submit this invoice to start its payment history.,Submit this invoice to start its payment history.
+Submitted,Submitted
+"Submitted purchases include tax, discounts and rounding, plus approved sanctioned expenses, net of returns. Includes unpaid invoices. Invoice-level adjustments on shared invoices are allocated by material value. Only records you can read are shown.","Submitted purchases include tax, discounts and rounding, plus approved sanctioned expenses, net of returns. Includes unpaid invoices. Invoice-level adjustments on shared invoices are allocated by material value. Only records you can read are shown."
+Supplier,Supplier
+Supplier / Employee,Supplier / Employee
+Supplier Invoice No,Supplier Invoice No
+Suppliers,Suppliers
+Tasks,Tasks
+Tax ID,Tax ID
+Taxes & Charges,Taxes & Charges
+Taxes & Total,Taxes & Total
+This invoice has no amount due.,This invoice has no amount due.
+This invoice is on hold.,This invoice is on hold.
+This invoice requires the standard payment form.,This invoice requires the standard payment form.
+This payment request was already used. Reload the invoice before making another payment.,This payment request was already used. Reload the invoice before making another payment.
+To Date,To Date
+Tonne,Metric Ton
+Total,Total
+Total Recorded Cost,Total Recorded Cost
+Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.,Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.
+Transaction Reference,Transaction Reference
+Type,Type
+UOM,Unit
+Unit,Unit
+Unit Conversions,Unit Conversions
+Unit Name,Unit Name
+Unit Price,Unit Price
+Units,Units
+Units of Measure,Units
+Unpaid,Unpaid
+"Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries.","Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries."
+"Use the standard Payment Entry for currency conversion, payment terms, or withholding.","Use the standard Payment Entry for currency conversion, payment terms, or withholding."
+Use the standard Payment Entry for this payment's allocations or deductions.,Use the standard Payment Entry for this payment's allocations or deductions.
+Use the standard Payment Entry to pay from an account with a different currency.,Use the standard Payment Entry to pay from an account with a different currency.
+Week,Week
+What was this expense for?,What was this expense for?
+Whole numbers only,Whole numbers only
+Write-off,Write-off
+{0} submitted invoices · {1} approved expense claims,{0} submitted invoices · {1} approved expense claims
+⚡ Log Site Expense,⚡ Log Site Expense
+🧱 Buy Site Materials,🧱 Buy Site Materials

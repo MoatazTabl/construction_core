@@ -1,15 +1,17 @@
+from frappe import N_
+
 app_name = "construction_core"
-app_title = "Construction Core"
+app_title = N_("Construction Core")
 app_publisher = "Dev"
-app_description = "Construction Managment"
+app_description = N_("Construction Management")
 app_email = "frappe@gmail.com"
 app_license = "mit"
 
 add_to_apps_screen = [
     {
         "name": app_name,
-        "logo": "/assets/construction_core/images/construction.svg",
-        "title": "Construction Hub",
+        "logo": "/assets/construction_core/images/malek-icon.webp",
+        "title": N_("Construction Hub"),
         "route": "/desk/construction-management",
     }
 ]
@@ -17,8 +19,12 @@ add_to_apps_screen = [
 
 export_python_type_annotations = True
 
-after_install = "construction_core.setup.after_install"
+after_install = ["construction_core.units.install_units", "construction_core.setup.after_install"]
 after_migrate = "construction_core.setup.after_install"
+
+jinja = {"methods": ["construction_core.printing.construction_print_context"]}
+
+doctype_list_js = {"UOM": "public/js/uom_list.js"}
 
 doctype_js = {
     "Project": "public/js/project.js",
@@ -72,8 +78,9 @@ doc_events = {
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/construction_core/css/construction_core.css"
-# app_include_js = "/assets/construction_core/js/construction_core.js"
+app_include_css = "/assets/construction_core/css/construction_core.css"
+# Refresh cached plain scripts when rolling out the print-route correction.
+app_include_js = "/assets/construction_core/js/construction_core.js?v=20261021.2"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/construction_core/css/construction_core.css"

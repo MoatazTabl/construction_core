@@ -1,0 +1,256 @@
+A transaction reference is required for a bank payment.,يلزم إدخال مرجع العملية للدفع البنكي.
+A valid payment amount and request ID are required.,يلزم إدخال مبلغ دفع ومعرّف طلب صالحين.
+Accounts & Payments,الحسابات والمدفوعات
+Advance Applied,السلفة المطبقة
+Agreed Site Rate,السعر المتفق عليه للموقع
+All Costs,جميع التكاليف
+"All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read.",جميع المبالغ بعملة {0}. تشمل المشتريات الضرائب والخصومات والتقريب، وتُحتسب المصروفات بالمبالغ المعتمدة. تشمل الإجماليات الفواتير المعتمدة غير المسددة بعد خصم المرتجعات. تعرض صفوف المواد القيم قبل الضرائب. تعكس الإجماليات السجلات التي يمكنك الاطلاع عليها.
+Allocated Amount,المبلغ المخصص
+Allowed Site Materials,المواد المسموح بها للموقع
+Amount,المبلغ
+Amount Due,المبلغ المستحق
+Amount Paid,المبلغ المدفوع
+Amount Paid on the Spot,المبلغ المدفوع فورًا
+Amount Received,المبلغ المستلم
+Approval Status,حالة الاعتماد
+Assigned Employees,الموظفون المعيّنون
+Average Unit Cost,متوسط تكلفة الوحدة
+Bag,كيس
+Bought By,المشتري
+Bought By must be an active employee of the invoice company.,يجب أن يكون المشتري موظفًا نشطًا في الشركة المسجلة في الفاتورة.
+Box,صندوق
+Budget Used,نسبة استخدام الميزانية
+Buyer Name,اسم المشتري
+Cancelled,ملغى
+Category,الفئة
+Centimeter,سنتيمتر
+Chart of Accounts,شجرة الحسابات
+Claimed Amount,المبلغ المطالب به
+Confirm & Submit Payment,تأكيد الدفعة واعتمادها
+Construction Core,نظام إدارة الإنشاءات
+Construction Expense Voucher,سند مصروفات الموقع
+Construction Hub,مركز الإنشاءات
+Construction Management,إدارة الإنشاءات
+Construction Material Invoice,فاتورة مواد الموقع
+Construction Payment Voucher,سند دفع الموقع
+Construction Project Summary,ملخص مشروع البناء
+Construction Purchase Order,أمر شراء الموقع
+Construction Site,موقع الإنشاءات
+Construction Site Type,نوع موقع الإنشاءات
+Cost,التكلفة
+Cost Before Tax,التكلفة قبل الضرائب
+Cost Centers,مراكز التكلفة
+Cost Type,نوع التكلفة
+"Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.",تشمل التكاليف الفواتير المعتمدة بعد خصم المرتجعات. تشمل إجماليات المشتريات الضرائب، بينما تعرض صفوف المواد القيم قبل الضرائب. تشمل الفواتير غير المسددة. تُدرج المشتريات المسودة منفصلة عن التكاليف المسجلة.
+Create,إنشاء
+Credit / adjustment,رصيد دائن / تسوية
+Credits / Adjustments,الأرصدة الدائنة / التسويات
+Cubic Meter,متر مكعب
+Currency,العملة
+Dashboard,لوحة المعلومات
+Date,التاريخ
+Day,يوم
+Debit Note Issued,تم إصدار إشعار مدين
+Default Unit,الوحدة الافتراضية
+Description,الوصف
+Document,المستند
+Document Type,نوع المستند
+Draft,مسودة
+Due Date,تاريخ الاستحقاق
+Employee,الموظف
+Employee Name,اسم الموظف
+Enter an amount greater than zero and no more than the amount due.,أدخل مبلغًا أكبر من صفر ولا يتجاوز المبلغ المستحق.
+Estimated Budget,الميزانية التقديرية
+Estimated Max Qty,الحد الأقصى التقديري للكمية
+Estimated Project Cost (Budget),التكلفة التقديرية للمشروع (الميزانية)
+Event,الحدث
+Exchange Rate,سعر الصرف
+Expected Finish Date,تاريخ الانتهاء المتوقع
+Expense Categories,فئات المصروفات
+Expense Category,فئة المصروف
+Expense Claim,مطالبة مصروفات
+Expense Report,تقرير المصروفات
+Expense recorded & paid ({0}),تم تسجيل المصروف ودفعه ({0})
+Expenses,المصروفات
+Final Total,الإجمالي النهائي
+"Final total after tax, discounts and rounding, less payments and applied credits.",الإجمالي النهائي بعد الضرائب والخصومات والتقريب، مطروحًا منه المدفوعات والأرصدة الدائنة المطبقة.
+From Date,من تاريخ
+From Date cannot be after To Date.,لا يمكن أن يكون تاريخ البداية بعد تاريخ النهاية.
+Full Expense Report,تقرير المصروفات الكامل
+Full Materials Report,تقرير المواد الكامل
+General Ledger,دفتر الأستاذ العام
+Hour,ساعة
+Invoice / Payment History,الفاتورة / سجل المدفوعات
+Invoice Discount Included,خصم الفاتورة مشمول بالفعل
+Invoice Taxes & Adjustments,ضرائب الفاتورة والتسويات
+Invoice submitted,تم اعتماد الفاتورة
+Is Paid (Paid on the Spot),تم الدفع (دُفع فورًا)
+Is Your Company Address,هذا عنوان شركتك
+Item Groups,مجموعات الأصناف
+Item Prices,أسعار الأصناف
+Items & Materials,الأصناف والمواد
+Items / Materials,الأصناف / المواد
+Kg,كيلوغرام
+Kilogram,كيلوغرام
+Latest 20 expense lines. Open the report for the full history.,آخر 20 بند مصروفات. افتح التقرير للاطلاع على السجل الكامل.
+Latest 20 transaction lines.,آخر 20 بند معاملات.
+Litre,لتر
+Loading payment history…,جارٍ تحميل سجل المدفوعات…
+Loading project costs…,جارٍ تحميل تكاليف المشروع…
+Loading purchases…,جارٍ تحميل المشتريات…
+Material,المادة
+Material / Item,المادة / الصنف
+Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.,المادة <b>{0}</b> غير موجودة في قائمة المواد المسموح بها للموقع <b>{1}</b>.
+Material Name,اسم المادة
+Material Purchases & Payments,مشتريات المواد والمدفوعات
+Materials,المواد
+Materials After Discounts,المواد بعد الخصومات
+Materials Before Tax,المواد قبل الضرائب
+Materials Bought,المواد المشتراة
+Materials Including Tax,المواد شاملة الضرائب
+Materials Report,تقرير المواد
+Meter,متر
+Metric Ton,طن متري
+Millimeter,ملليمتر
+Monthly Spending — Latest 12 Active Months,الإنفاق الشهري — آخر 12 شهرًا بها حركة
+Must be Whole Number,أعداد صحيحة فقط
+Net Quantity,صافي الكمية
+No budget set,لم تُحدد ميزانية
+No material purchases for this project.,لا توجد مشتريات مواد لهذا المشروع.
+No spending recorded yet.,لم يُسجل أي إنفاق بعد.
+No submitted costs for this project.,لا توجد تكاليف معتمدة لهذا المشروع.
+No submitted material purchases for this project.,لا توجد مشتريات مواد معتمدة لهذا المشروع.
+"No submitted, approved expense claims for this project.",لا توجد مطالبات مصروفات معتمدة وموافق عليها لهذا المشروع.
+Nos,قطعة
+Open Payment Entry,فتح سند الدفع
+Other adjustments / unavailable payment details,تسويات أخرى / تفاصيل دفع غير متاحة
+Overdue,متأخر السداد
+Page,صفحة
+Paid,مدفوع
+Paid From,المدفوع من
+Paid From (Cash / Bank / Custody Account),الدفع من (النقدية / البنك / حساب العهدة)
+Paid From (Cash / Bank),الدفع من (النقدية / البنك)
+Paid From Account (Cash / Bank / Custody),حساب الدفع (النقدية / البنك / العهدة)
+Paid To,المدفوع إلى
+Pair,زوج
+Partly Paid,مدفوع جزئيًا
+Payment,دفعة
+Payment Allocation,تخصيص الدفعة
+Payment Date,تاريخ الدفع
+Payment History,سجل المدفوعات
+Payment Method,طريقة الدفع
+Payment Methods,طرق الدفع
+Payment Type,نوع الدفعة
+Payment amount is below the currency precision.,مبلغ الدفع أقل من أصغر قيمة تسمح بها دقة العملة.
+Payment amount must be greater than zero.,يجب أن يكون مبلغ الدفع أكبر من صفر.
+Payment amounts reduce the balance. Cancelled payments are shown for reference and do not reduce the current balance. History uses retained records and posting dates.,تقلل مبالغ الدفع الرصيد المستحق. تُعرض الدفعات الملغاة للرجوع إليها ولا تقلل الرصيد الحالي. يعتمد السجل على المستندات المحفوظة وتواريخ الترحيل.
+Payment cancelled,أُلغيت الدفعة
+Payment date is required.,تاريخ الدفع مطلوب.
+Payment date must be between the purchase date and today.,يجب أن يكون تاريخ الدفع بين تاريخ الشراء واليوم.
+Payment exceeds the latest amount due. Reload the invoice and try again.,تتجاوز الدفعة أحدث مبلغ مستحق. أعد تحميل الفاتورة وحاول مرة أخرى.
+Payment history could not be loaded.,تعذر تحميل سجل المدفوعات.
+Payment recorded: {0},تم تسجيل الدفعة: {0}
+Payment with invoice,دفعة مسجلة مع الفاتورة
+Payments,المدفوعات
+Payments & History,المدفوعات والسجل
+Payments Made,الدفعات المسددة
+Piece,قطعة
+Please select a Construction Site (Project) first.,يرجى اختيار موقع إنشاءات (مشروع) أولًا.
+Please select a project.,يرجى اختيار مشروع.
+Please select the employee who bought these materials (Bought By).,يرجى اختيار الموظف الذي اشترى هذه المواد (المشتري).
+Prepared On,أُعد في
+Price Lists,قوائم الأسعار
+Project,المشروع
+Project Allowed Item,مادة مسموح بها للمشروع
+Project Cost Detail,تفاصيل تكاليف المشروع
+Project Cost Report,تقرير تكاليف المشروع
+Project Dashboard,لوحة معلومات المشروع
+Project Employee,موظف المشروع
+Project Start Date,تاريخ بدء المشروع
+Project Team,فريق المشروع
+Project Types,أنواع المشاريع
+Project cost details,تفاصيل تكاليف المشروع
+"Project costs could not be loaded. Read access to this project, Purchase Invoices and Expense Claims is required.",تعذر تحميل تكاليف المشروع. يلزم إذن قراءة هذا المشروع وفواتير الشراء ومطالبات المصروفات.
+Projects,المشاريع
+Purchase Date,تاريخ الشراء
+Purchase Details,تفاصيل الشراء
+Purchase Invoices,فواتير الشراء
+Purchase Orders,أوامر الشراء
+Purchase Unit,وحدة الشراء
+Purchase payments could not be loaded.,تعذر تحميل مدفوعات المشتريات.
+"Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows.",تشمل إجماليات المشتريات الضرائب والخصومات والتقريب بعد خصم المرتجعات. تشمل الفواتير المعتمدة غير المسددة. تخص الإجماليات الصفوف المطبوعة.
+Purchasing,المشتريات
+Quantity,الكمية
+Quantity (net of returns),الكمية (بعد خصم المرتجعات)
+Quick payments require a submitted supplier invoice.,يتطلب الدفع السريع فاتورة مورد معتمدة.
+Recent Costs,التكاليف الأخيرة
+Record Payment,تسجيل دفعة
+Record Site Expense (Auto-Approved & Paid),تسجيل مصروف موقع (موافق عليه ومدفوع تلقائيًا)
+Record Supplier Payment,تسجيل دفعة للمورد
+Recorded Cost,التكلفة المسجلة
+Recording payment…,جارٍ تسجيل الدفعة…
+Reference Date,تاريخ المرجع
+Reimbursed Amount,المبلغ المعوض
+Remaining Balance,الرصيد المتبقي
+Remaining Budget,الميزانية المتبقية
+Remaining to Pay,المتبقي للدفع
+Reports,التقارير
+Required By,مطلوب بحلول
+Return,مرتجع
+Roll,لفة
+Rounding Adjustment,تسوية التقريب
+Sanctioned Amount,المبلغ المعتمد
+Save & Pay Now,حفظ ودفع الآن
+Select an enabled cash or bank account belonging to the invoice company.,اختر حساب نقدية أو حسابًا بنكيًا مفعّلًا تابعًا للشركة المسجلة في الفاتورة.
+Select an enabled payment method.,اختر طريقة دفع مفعّلة.
+Set,طقم
+Site Expenses,مصروفات الموقع
+Site Materials & Pricing,مواد الموقع وتسعيرها
+Site Payment Request,طلب دفع للموقع
+Sites (Projects),المواقع (المشاريع)
+Some payment details are restricted by your permissions. The amount due is the current invoice balance.,بعض تفاصيل الدفع غير متاحة وفقًا لصلاحياتك. المبلغ المستحق هو الرصيد الحالي للفاتورة.
+Square Meter,متر مربع
+Status,الحالة
+Stock Unit,وحدة المخزون
+Submit this invoice to record later or partial payments.,اعتمد هذه الفاتورة لتسجيل دفعات لاحقة أو جزئية.
+Submit this invoice to start its payment history.,اعتمد هذه الفاتورة لبدء سجل المدفوعات.
+Submitted,معتمد
+"Submitted purchases include tax, discounts and rounding, plus approved sanctioned expenses, net of returns. Includes unpaid invoices. Invoice-level adjustments on shared invoices are allocated by material value. Only records you can read are shown.",تشمل المشتريات المعتمدة الضرائب والخصومات والتقريب، إلى جانب المصروفات المعتمدة، بعد خصم المرتجعات. تشمل الفواتير غير المسددة. تُوزّع التسويات على مستوى الفواتير المشتركة بنسبة قيمة المواد. تُعرض فقط السجلات التي يمكنك الاطلاع عليها.
+Supplier,المورد
+Supplier / Employee,المورد / الموظف
+Supplier Invoice No,رقم فاتورة المورد
+Suppliers,الموردون
+Tasks,المهام
+Tax ID,الرقم الضريبي
+Taxes & Charges,الضرائب والرسوم
+Taxes & Total,الضرائب والإجمالي
+This invoice has no amount due.,لا يوجد مبلغ مستحق على هذه الفاتورة.
+This invoice is on hold.,هذه الفاتورة معلّقة.
+This invoice requires the standard payment form.,تتطلب هذه الفاتورة نموذج الدفع القياسي.
+This payment request was already used. Reload the invoice before making another payment.,استُخدم طلب الدفع هذا بالفعل. أعد تحميل الفاتورة قبل إجراء دفعة أخرى.
+To Date,إلى تاريخ
+Tonne,طن متري
+Total,الإجمالي
+Total Recorded Cost,إجمالي التكلفة المسجلة
+Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.,تشمل الإجماليات الضرائب. افتح الفاتورة للاطلاع على سجل مدفوعاتها. تعرض الفواتير المشتركة رصيد الفاتورة بالكامل.
+Transaction Reference,مرجع العملية
+Type,النوع
+UOM,الوحدة
+Unit,الوحدة
+Unit Conversions,تحويلات الوحدات
+Unit Name,اسم الوحدة
+Unit Price,سعر الوحدة
+Units,الوحدات
+Units of Measure,وحدات القياس
+Unpaid,غير مدفوع
+"Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries.",استخدم تقرير التكاليف للتصفية حسب التاريخ أو طباعة جميع بنود المعاملات أو تصديرها. استخدم دفتر الأستاذ العام للاطلاع على القيود المحاسبية المرحّلة.
+"Use the standard Payment Entry for currency conversion, payment terms, or withholding.",استخدم سند الدفع القياسي لتحويل العملات أو شروط الدفع أو الضرائب المستقطعة.
+Use the standard Payment Entry for this payment's allocations or deductions.,استخدم سند الدفع القياسي لتخصيصات هذه الدفعة أو استقطاعاتها.
+Use the standard Payment Entry to pay from an account with a different currency.,استخدم سند الدفع القياسي للدفع من حساب بعملة مختلفة.
+Week,أسبوع
+What was this expense for?,ما الغرض من هذا المصروف؟
+Whole numbers only,أعداد صحيحة فقط
+Write-off,شطب
+{0} submitted invoices · {1} approved expense claims,{0} فاتورة معتمدة · {1} مطالبة مصروفات موافق عليها
+⚡ Log Site Expense,⚡ تسجيل مصروف موقع
+🧱 Buy Site Materials,🧱 شراء مواد للموقع

@@ -1,0 +1,297 @@
+html.construction-theme {
+    --construction-orange: #b84a0b;
+    --construction-accent: var(--construction-orange);
+    --construction-teal: #0f766e;
+    --construction-blue: #2563a1;
+    --construction-gold: #9a6700;
+    --construction-heading: #65320c;
+    --construction-tint: #fff0dc;
+    --construction-border: #eadfce;
+    --construction-shadow: 0 6px 22px rgb(89 54 15 / 6%);
+    --bg-color: #fffaf2;
+    --card-bg: #fff;
+    --control-bg: #f7f3ed;
+    --desk-sidebar-bg: #fff4e3;
+    --surface-sidebar: #fff4e3;
+    --outline-gray-1: var(--construction-border);
+    --primary: var(--construction-orange);
+    --btn-primary: var(--construction-orange);
+    --text-color: #30281f;
+    --text-muted: #716455;
+}
+
+html.construction-theme[data-theme="dark"] {
+    --construction-orange: #ffba77;
+    --construction-teal: #5eead4;
+    --construction-blue: #93c5fd;
+    --construction-gold: #fcd34d;
+    --construction-heading: #ffe0ad;
+    --construction-tint: #3d2b1c;
+    --construction-border: #483a2e;
+    --construction-shadow: 0 6px 22px rgb(0 0 0 / 16%);
+    --bg-color: #211e1a;
+    --card-bg: #2a2520;
+    --control-bg: #342d26;
+    --desk-sidebar-bg: #282119;
+    --surface-sidebar: #282119;
+    --btn-primary: #b84a0b;
+    --text-color: #f5ede2;
+    --text-muted: #c4b6a6;
+}
+
+.construction-theme .layout-main-section,
+.construction-theme .frappe-card,
+.construction-theme .widget.shortcut-widget-box,
+.construction-theme .widget.links-widget-box {
+    border: 1px solid var(--construction-border);
+    border-radius: 14px;
+    box-shadow: var(--construction-shadow);
+}
+
+.construction-theme .page-head,
+.construction-theme .layout-main-section {
+    background-color: var(--card-bg);
+}
+
+.construction-theme .page-head {
+    border-block-end: 1px solid var(--construction-border);
+}
+
+.construction-theme .body-sidebar .section-break {
+    color: var(--construction-orange);
+    --icon-stroke: var(--construction-orange);
+}
+
+.construction-theme .body-sidebar .section-break .sidebar-item-label {
+    color: var(--construction-orange);
+}
+
+.construction-theme .body-sidebar .standard-sidebar-item {
+    transition: background-color 180ms ease, color 180ms ease;
+}
+
+.construction-theme .body-sidebar .active-sidebar {
+    background-color: var(--construction-tint);
+    color: var(--construction-orange);
+    box-shadow: inset 3px 0 var(--construction-orange);
+    --icon-stroke: var(--construction-orange);
+}
+
+[dir="rtl"].construction-theme .body-sidebar .active-sidebar {
+    box-shadow: inset -3px 0 var(--construction-orange);
+}
+
+.construction-theme .btn,
+.construction-theme .es-button,
+.construction-theme .form-control,
+.construction-theme .list-row {
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.construction-theme .btn-primary:not([data-theme]):not(.btn-danger) {
+    background: linear-gradient(115deg, #a94308, #bc500c);
+    color: #fff;
+    box-shadow: 0 3px 9px rgb(169 67 8 / 16%);
+}
+
+.construction-theme .es-button:not([data-theme]) {
+    --bt-solid-bg: #b84a0b;
+    --bt-solid-bg-hover: #993b08;
+    --bt-solid-bg-active: #7a2e05;
+    --bt-solid-fg: #fff;
+}
+
+.construction-theme :is(a, button, [tabindex]):not([aria-invalid="true"]):not([data-theme="red"]):focus-visible {
+    /* Workspace focus rules otherwise remove the keyboard outline. */
+    outline: 2px solid var(--construction-orange) !important;
+    outline-offset: 3px;
+}
+
+.construction-theme .form-control:focus:not([aria-invalid="true"]):not(.is-invalid):not(.has-error *) {
+    border-color: var(--construction-orange);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--construction-orange) 18%, transparent);
+}
+
+.construction-home .ce-block:first-child .ce-header {
+    --text-lg: 24px;
+    --text-light: var(--construction-heading);
+    position: relative;
+    padding: 26px;
+    padding-inline-end: 88px;
+    border: 1px solid #efc68c;
+    border-radius: 16px;
+    background: linear-gradient(115deg, #fff1ce, #ffe0ae 60%, #ffd5b8);
+    color: var(--construction-heading);
+}
+
+.construction-home .ce-block:first-child .ce-header::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: 22px;
+    inset-block-start: 50%;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: url("/assets/construction_core/images/malek-icon.webp") center / cover;
+    box-shadow: 0 4px 12px rgb(130 69 0 / 12%);
+    transform: translateY(-50%);
+}
+
+.construction-home .ce-block:first-child .ce-header > span {
+    color: inherit;
+    font-size: 24px;
+    font-weight: 650;
+    line-height: 1.3;
+}
+
+.construction-home[data-theme="dark"] .ce-block:first-child .ce-header {
+    background: linear-gradient(115deg, #4b3018, #54341c 60%, #422b23);
+    border-color: #73502b;
+    color: #ffe0ad;
+}
+
+.construction-home .widget.shortcut-widget-box,
+.construction-home .widget.links-widget-box {
+    background: var(--card-bg);
+    border-block-start: 3px solid var(--construction-accent);
+    padding: 18px;
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    animation: construction-enter 280ms ease backwards;
+}
+
+.construction-home [shortcut_name="Sites (Projects)"],
+.construction-home [card_name="Projects"] {
+    --construction-accent: var(--construction-blue);
+}
+
+.construction-home [shortcut_name="Items / Materials"],
+.construction-home [card_name="Items & Materials"] {
+    --construction-accent: var(--construction-teal);
+}
+
+.construction-home [shortcut_name="Purchase Invoices"],
+.construction-home [card_name="Purchasing"],
+.construction-home [card_name="Accounts & Payments"] {
+    --construction-accent: var(--construction-gold);
+}
+
+.construction-home .widget .widget-head .widget-label .widget-title {
+    color: var(--construction-accent);
+}
+
+.construction-home .widget.shortcut-widget-box {
+    min-height: 88px;
+    background: linear-gradient(125deg,
+        color-mix(in srgb, var(--construction-accent) 9%, var(--card-bg)), var(--card-bg));
+}
+
+.construction-home .shortcut-widget-box .widget-title .ellipsis {
+    white-space: normal;
+}
+
+.construction-theme .construction-cost-card {
+    position: relative;
+    overflow: hidden;
+    border-inline-start: 4px solid var(--construction-orange);
+    background: linear-gradient(125deg, var(--construction-tint), var(--card-bg) 65%);
+    transition: transform 200ms ease, box-shadow 200ms ease;
+    animation: construction-enter 280ms ease backwards;
+    animation-delay: calc(var(--construction-card-index) * 35ms);
+}
+
+.construction-theme .construction-cost-cards > :nth-child(2) .construction-cost-card,
+.construction-theme .construction-cost-cards > :nth-child(5) .construction-cost-card {
+    border-inline-start-color: var(--construction-teal);
+}
+
+.construction-theme .construction-cost-cards > :nth-child(4) .construction-cost-card {
+    border-inline-start-color: var(--construction-blue);
+}
+
+.construction-theme .construction-cost-cards .construction-cost-card.construction-over-budget {
+    border-inline-start-color: var(--red-600);
+    background: linear-gradient(125deg,
+        color-mix(in srgb, var(--red-600) 12%, var(--card-bg)), var(--card-bg) 65%);
+}
+
+.construction-theme .construction-cost-card .h4 {
+    margin-block-start: 8px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.construction-theme .construction-spending-chart {
+    padding: 10px;
+    margin-block-end: 20px;
+    background: var(--card-bg);
+    border: 1px solid var(--construction-border);
+    border-radius: 14px;
+    animation: construction-enter 280ms ease backwards;
+}
+
+.construction-theme .construction-cost-tabs {
+    gap: 6px;
+    padding: 6px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--control-bg);
+}
+
+.construction-theme .construction-cost-tabs .nav-link {
+    border: 0;
+    border-radius: 8px;
+    color: var(--text-muted);
+}
+
+.construction-theme .construction-cost-tabs .nav-link.active {
+    background: var(--card-bg);
+    color: var(--construction-orange);
+    box-shadow: var(--construction-shadow);
+}
+
+.construction-theme .construction-project-dashboard .table {
+    border-color: var(--construction-border);
+}
+
+.construction-theme .construction-project-dashboard th {
+    background: var(--control-bg);
+    border-color: var(--construction-border);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .construction-home .widget.shortcut-widget-box:hover,
+    .construction-home .widget.links-widget-box:hover,
+    .construction-theme .construction-cost-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgb(89 54 15 / 12%);
+    }
+}
+
+@keyframes construction-enter {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .construction-theme *,
+    .construction-theme *::before,
+    .construction-theme *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media print {
+    html.construction-theme {
+        --bg-color: #fff;
+        --card-bg: #fff;
+        --text-color: #000;
+        --text-muted: #444;
+    }
+
+    .construction-theme .construction-cost-card {
+        background: #fff;
+        box-shadow: none;
+        animation: none;
+    }
+}

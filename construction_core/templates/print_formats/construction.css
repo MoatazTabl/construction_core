@@ -1,0 +1,39 @@
+.print-format { margin-top: 15mm; margin-bottom: 25mm; padding: 0; font-family: "DejaVu Sans", Arial, sans-serif; font-size: 9pt; color: #292823; line-height: 1.5; }
+.construction-print { color: #292823; }
+.construction-print .brand-header { width: 100%; border-bottom: 3px solid #ad803b; margin-bottom: 22px; }
+.construction-print .brand-header td { border: 0; padding: 0 0 14px; vertical-align: middle; }
+.construction-print .brand-logo { width: 68px; height: 68px; object-fit: contain; }
+.construction-print .brand-name { font-size: 22pt; font-weight: bold; letter-spacing: -.5px; color: #30291f; }
+.construction-print .brand-contact { font-size: 8pt; color: #6c675d; }
+.construction-print .document-title { margin: 0 0 3px; color: #8b642d; font-size: 18pt; font-weight: bold; }
+.construction-print .document-number { color: #6c675d; font-size: 8pt; margin-bottom: 14px; }
+.construction-print .status { display: inline-block; padding: 3px 10px; border: 1px solid #c7b28e; color: #73572f; font-size: 8pt; margin-bottom: 12px; }
+.construction-print .document-warning { border: 2px solid #a13c32; padding: 7px 12px; margin: 12px 0; color: #a13c32; font-weight: bold; }
+.construction-print .details { width: 100%; table-layout: fixed; margin: 0 0 20px; border-collapse: collapse; }
+.construction-print .details td { padding: 7px 10px; border: 0; border-bottom: 1px solid #e5dfd5; vertical-align: top; width: 50%; }
+.construction-print .print-label { display: block; padding: 0; color: #797164; font-weight: normal; font-size: 8pt; text-align: start; white-space: normal; }
+.construction-print .value { font-weight: bold; overflow-wrap: break-word; }
+.construction-print h3 { font-size: 11pt; text-transform: uppercase; letter-spacing: .7px; color: #71572e; border-bottom: 1px solid #d9c9ad; padding-bottom: 7px; margin: 22px 0 10px; }
+.construction-print .lines { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 15px; }
+.construction-print .lines thead { display: table-header-group; }
+.construction-print .lines th { background: #36332c !important; color: #fff !important; font-size: 8pt; padding: 9px 8px; border: 0; text-align: start; }
+.construction-print .lines td { padding: 8px; border: 0; border-bottom: 1px solid #e5dfd5; vertical-align: top; word-wrap: break-word; }
+.construction-print .lines tbody tr:nth-child(even) td { background: #f7f4ed !important; }
+.construction-print .lines tr, .construction-print .details tr, .construction-print .totals tr { page-break-inside: avoid; }
+.construction-print .numeric { text-align: right !important; font-variant-numeric: tabular-nums; }
+.construction-print .muted { color: #797164; font-size: 8pt; }
+.construction-print .totals { width: 64%; margin: 16px 0 20px auto; border-collapse: collapse; }
+.construction-print .totals td { padding: 7px 10px; border: 0; border-bottom: 1px solid #e5dfd5; }
+.construction-print .totals .grand td { background: #eee3cd !important; font-size: 12pt; font-weight: bold; border-top: 2px solid #ad803b; }
+.construction-print .totals .balance td { font-weight: bold; color: #73572f; }
+.construction-print .note { white-space: pre-wrap; font-size: 8pt; color: #5f5a50; border-left: 3px solid #ad803b; padding: 8px 12px; margin-top: 14px; }
+.construction-print .metrics { width: 100%; border-collapse: separate; border-spacing: 4px; margin: 14px 0; table-layout: fixed; }
+.construction-print .metrics td { background: #f4efe5 !important; padding: 12px; vertical-align: top; border: 0; }
+.construction-print .metrics strong { display: block; font-size: 13pt; margin-top: 5px; }
+.construction-print h3 { page-break-after: avoid; }
+.construction-print .totals, .construction-print .metrics { page-break-inside: avoid; }
+[dir="rtl"] .construction-print .totals { margin-left: 0; margin-right: auto; }
+[dir="rtl"] .construction-print .numeric { text-align: left !important; }
+[dir="rtl"] .construction-print .note { border-left: 0; border-right: 3px solid #ad803b; }
+@media screen { .print-format { margin: auto; padding: 14mm; } }
+@media print { .print-format { margin: 0; } .construction-print { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

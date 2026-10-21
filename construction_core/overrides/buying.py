@@ -4,6 +4,8 @@ from frappe.query_builder import DocType
 
 
 def validate_project_buying(doc, method=None):
+    if doc.doctype == "Purchase Invoice":
+        validate_material_buyer(doc)
     if not doc.project:
         frappe.throw(_("Please select a Construction Site (Project) first."))
 
@@ -27,6 +29,20 @@ def validate_project_buying(doc, method=None):
         row.project = doc.project
         if proj_data and proj_data.cost_center:
             row.cost_center = proj_data.cost_center
+
+
+def validate_material_buyer(doc):
+    # Historical submitted invoices can still be updated/cancelled without inventing a buyer.
+    previous = doc.get_doc_before_save()
+    if doc.docstatus == 2 or (previous and previous.docstatus == 1):
+        return
+    if not doc.get("custom_bought_by"):
+        frappe.throw(_("Please select the employee who bought these materials (Bought By)."))
+    employee = frappe.get_doc("Employee", doc.custom_bought_by)
+    employee.check_permission("read")
+    if employee.company != doc.company or employee.status != "Active":
+        frappe.throw(_("Bought By must be an active employee of the invoice company."))
+    doc.custom_bought_by_name = employee.employee_name
 
 
 @frappe.whitelist()

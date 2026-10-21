@@ -35,7 +35,7 @@
    "fieldname": "uom",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "UOM",
+   "label": "Unit",
    "options": "UOM",
    "read_only": 1
   },

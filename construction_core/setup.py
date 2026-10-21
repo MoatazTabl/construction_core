@@ -1,15 +1,47 @@
 import frappe
+from frappe import N_
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 from frappe.custom.doctype.property_setter.property_setter import make_property_setter
+
+from construction_core.units import setup_unit_labels
+from construction_core.purchase_invoice_setup import setup_material_purchase_form
+from construction_core.printing import setup_construction_print_formats
 
 
 def after_install():
     create_allowed_item_doctype()
     seed_project_types()
     create_custom_fields_on_core()
+    setup_project_employees()
     declutter_erpnext_ui()
+    setup_material_purchase_form()
+    setup_construction_print_formats()
+    setup_unit_labels()
     setup_construction_workspace()
     frappe.db.commit()
+
+
+def setup_project_employees():
+    frappe.reload_doc("construction_core", "doctype", "project_employee")
+    create_custom_fields({
+        "Project": [
+            {
+                "fieldname": "custom_project_team_tab",
+                "label": N_("Project Team"),
+                "fieldtype": "Tab Break",
+                "insert_after": "actual_end_date",
+            },
+            {
+                "fieldname": "custom_project_employees",
+                "label": N_("Assigned Employees"),
+                "fieldtype": "Table",
+                "options": "Project Employee",
+                "insert_after": "custom_project_team_tab",
+                "no_copy": 1,
+            },
+        ],
+    }, update=True)
+
 
 def setup_construction_workspace():
     """Sync the app's workspace and grouped navigation."""
@@ -32,7 +64,7 @@ def create_allowed_item_doctype():
         "fields": [
             {
                 "fieldname": "item_code",
-                "label": "Material / Item",
+                "label": N_("Material / Item"),
                 "fieldtype": "Link",
                 "options": "Item",
                 "reqd": 1,
@@ -40,7 +72,7 @@ def create_allowed_item_doctype():
             },
             {
                 "fieldname": "item_name",
-                "label": "Material Name",
+                "label": N_("Material Name"),
                 "fieldtype": "Data",
                 "fetch_from": "item_code.item_name",
                 "read_only": 1,
@@ -48,7 +80,7 @@ def create_allowed_item_doctype():
             },
             {
                 "fieldname": "uom",
-                "label": "UOM",
+                "label": N_("Unit"),
                 "fieldtype": "Link",
                 "options": "UOM",
                 "fetch_from": "item_code.stock_uom",
@@ -57,14 +89,14 @@ def create_allowed_item_doctype():
             },
             {
                 "fieldname": "rate",
-                "label": "Agreed Site Rate",
+                "label": N_("Agreed Site Rate"),
                 "fieldtype": "Currency",
                 "reqd": 1,
                 "in_list_view": 1,
             },
             {
                 "fieldname": "estimated_qty",
-                "label": "Estimated Max Qty",
+                "label": N_("Estimated Max Qty"),
                 "fieldtype": "Float",
                 "in_list_view": 1,
             },
@@ -84,7 +116,7 @@ def create_custom_fields_on_core():
         "Address": [
             {
                 "fieldname": "is_your_company_address",
-                "label": "Is Your Company Address",
+                "label": N_("Is Your Company Address"),
                 "fieldtype": "Check",
                 "default": "0",
                 "insert_after": "address_title"
@@ -93,13 +125,13 @@ def create_custom_fields_on_core():
         "Project": [
             {
                 "fieldname": "custom_materials_sec",
-                "label": "Site Materials & Pricing",
+                "label": N_("Site Materials & Pricing"),
                 "fieldtype": "Section Break",
                 "insert_after": "estimated_costing",
             },
             {
                 "fieldname": "custom_project_materials",
-                "label": "Allowed Site Materials",
+                "label": N_("Allowed Site Materials"),
                 "fieldtype": "Table",
                 "options": "Project Allowed Item",
                 "insert_after": "custom_materials_sec",
@@ -108,7 +140,7 @@ def create_custom_fields_on_core():
         "Expense Claim": [
             {
                 "fieldname": "custom_seamless_pay_from",
-                "label": "Paid From Account (Cash / Bank / Custody)",
+                "label": N_("Paid From Account (Cash / Bank / Custody)"),
                 "fieldtype": "Link",
                 "options": "Account",
                 "insert_after": "project",
@@ -142,15 +174,15 @@ def declutter_erpnext_ui():
     for visible_field in ["expected_start_date", "expected_end_date", "estimated_costing"]:
         make_property_setter("Project", visible_field, "hidden", 0, "Check")
 
-    make_property_setter("Project", "expected_start_date", "label", "Project Start Date", "Data")
-    make_property_setter("Project", "expected_end_date", "label", "Expected Finish Date", "Data")
-    make_property_setter("Project", "estimated_costing", "label", "Estimated Project Cost (Budget)", "Data")
-    make_property_setter("Project", "connections_tab", "label", "Dashboard", "Data")
+    make_property_setter("Project", "expected_start_date", "label", N_("Project Start Date"), "Data")
+    make_property_setter("Project", "expected_end_date", "label", N_("Expected Finish Date"), "Data")
+    make_property_setter("Project", "estimated_costing", "label", N_("Estimated Project Cost (Budget)"), "Data")
+    make_property_setter("Project", "connections_tab", "label", N_("Dashboard"), "Data")
 
     # Optional: Hide our duplicate custom_contract_value if you prefer using native estimated_costing
     make_property_setter("Project", "custom_contract_value", "hidden", 1, "Check")
 
-    make_property_setter("Project", "project_type", "label", "Construction Site Type", "Data")
+    make_property_setter("Project", "project_type", "label", N_("Construction Site Type"), "Data")
     make_property_setter("Project", "project_type", "reqd", 1, "Check")
 
     # 3. Clean up ITEM form

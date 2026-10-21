@@ -88,13 +88,16 @@ def get_site_live_summary(project):
     doc, currency, entries = get_project_cost_entries(project)
     materials = {}
     monthly = defaultdict(lambda: {"materials_cost": 0, "site_expenses": 0})
-    materials_cost = site_expenses = 0
+    materials_cost = materials_before_tax = site_expenses = 0
 
     for entry in entries:
         month = getdate(entry.posting_date).strftime("%Y-%m")
         if entry.cost_type == "Materials":
             materials_cost += entry.amount
             monthly[month]["materials_cost"] += entry.amount
+            if entry.is_invoice_adjustment:
+                continue
+            materials_before_tax += entry.amount
             key = (entry.item_code, entry.uom)
             material = materials.setdefault(key, {
                 "item_code": entry.item_code, "item_name": entry.description,
@@ -113,6 +116,7 @@ def get_site_live_summary(project):
         "currency": currency,
         "contract_value": budget,
         "materials_cost": materials_cost,
+        "materials_before_tax": materials_before_tax,
         "site_expenses": site_expenses,
         "total_spent": total_spent,
         "remaining_budget": budget - total_spent,
@@ -144,6 +148,7 @@ def get_project_cost_entries(project, from_date=None, to_date=None):
             "supplier as party", "items.name as line_name", "items.project as line_project",
             "items.item_code as item_code", "items.item_name as description",
             "items.stock_qty as qty", "items.stock_uom as uom", "items.base_net_amount as amount",
+            "base_net_total", "base_grand_total", "base_rounded_total", "disable_rounded_total",
         ]),
         ("Expense Claim", "Expense Claim Detail", "Expenses", [
             "employee as party", "expenses.name as line_name", "expenses.project as line_project",
@@ -178,5 +183,57 @@ def get_project_cost_entries(project, from_date=None, to_date=None):
                 category=row.category or "", qty=flt(row.qty) if cost_type == "Materials" else None,
                 uom=row.uom or "", amount=flt(row.amount), currency=currency,
             ))
+        if doctype == "Purchase Invoice":
+            entries.extend(get_project_invoice_adjustments(rows, project, currency))
     entries.sort(key=lambda row: (getdate(row.posting_date), row.voucher_no), reverse=True)
     return doc, currency, entries
+
+
+def get_project_invoice_adjustments(rows, project, currency):
+    """Add invoice-level charges once, without changing the material price breakdown."""
+    invoices = {}
+    for row in rows:
+        if not row.line_name or (row.line_project or row.project) != project:
+            continue
+        total = (row.base_grand_total if row.disable_rounded_total else
+                 row.base_rounded_total or row.base_grand_total)
+        if flt(total) != flt(row.base_net_total):
+            invoices[row.name] = row
+    if not invoices:
+        return []
+
+    # Parent invoice access was checked by get_list; fetch complete rows to split shared invoices fairly.
+    items = frappe.get_all("Purchase Invoice Item", filters={
+        "parent": ["in", list(invoices)], "parenttype": "Purchase Invoice",
+    }, fields=["parent", "project", "base_net_amount"], order_by="parent, idx")
+    weights = defaultdict(lambda: defaultdict(float))
+    counts = defaultdict(lambda: defaultdict(int))
+    for item in items:
+        site = item.project or invoices[item.parent].project or ""
+        weights[item.parent][site] += abs(flt(item.base_net_amount))
+        counts[item.parent][site] += 1
+
+    precision = frappe.get_precision("Purchase Invoice", "base_grand_total", currency=currency)
+    adjustments = []
+    for name, invoice in invoices.items():
+        shares = weights[name] if sum(weights[name].values()) else counts[name]
+        total_weight = sum(shares.values())
+        if not total_weight:
+            continue
+        total = (invoice.base_grand_total if invoice.disable_rounded_total else
+                 invoice.base_rounded_total or invoice.base_grand_total)
+        difference = flt(flt(total) - flt(invoice.base_net_total), precision)
+        sites = sorted(shares)
+        allocated = 0
+        for index, site in enumerate(sites):
+            amount = (flt(difference - allocated, precision) if index == len(sites) - 1 else
+                      flt(difference * shares[site] / total_weight, precision))
+            allocated += amount
+            if site == project and amount:
+                adjustments.append(frappe._dict(
+                    posting_date=invoice.posting_date, cost_type="Materials",
+                    voucher_type="Purchase Invoice", voucher_no=name, party=invoice.party,
+                    item_code="", description=_("Invoice Taxes & Adjustments"), category="",
+                    qty=None, uom="", amount=amount, currency=currency, is_invoice_adjustment=True,
+                ))
+    return adjustments

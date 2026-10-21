@@ -1,0 +1,51 @@
+<style>{% include "templates/print_formats/construction.css" %}</style>
+{%
+    const brand = report.construction_print_branding;
+    const escape = value => frappe.utils.escape_html(String(value == null ? "" : value));
+    const rows = data.filter(row => !row.is_total_row);
+    const currency = rows[0]?.currency || brand.currency;
+    const money = value => escape(format_currency(value, currency));
+    const materials = rows.filter(row => row.cost_type === "Materials").reduce((sum, row) => sum + flt(row.amount), 0);
+    const expenses = rows.filter(row => row.cost_type === "Expenses").reduce((sum, row) => sum + flt(row.amount), 0);
+%}
+<div class="construction-print">
+    <table class="brand-header"><tr>
+        <td style="width:82px"><img class="brand-logo" src="{%= escape(brand.logo) %}" alt="{%= escape(brand.company) %}"></td>
+        <td><div class="brand-name">{%= escape(brand.company) %}</div>
+            <div class="brand-contact">{% if (brand.tax_id) { %}{%= __("Tax ID") %}: {%= escape(brand.tax_id) %}{% } %}</div>
+            <div class="brand-contact">{%= escape([brand.phone, brand.email, brand.website].filter(Boolean).join(" · ")) %}</div>
+        </td>
+    </tr></table>
+    <h1 class="document-title">{%= __("Project Cost Detail") %}</h1>
+    <div class="document-number">{%= escape(brand.project_name) %} · {%= escape(filters.project) %}</div>
+    <table class="details"><tr>
+        <td><span class="print-label">{%= __("From Date") %}</span><span class="value">{%= filters.from_date ? escape(frappe.datetime.str_to_user(filters.from_date)) : "—" %}</span></td>
+        <td><span class="print-label">{%= __("To Date") %}</span><span class="value">{%= filters.to_date ? escape(frappe.datetime.str_to_user(filters.to_date)) : "—" %}</span></td>
+    </tr><tr>
+        <td><span class="print-label">{%= __("Cost Type") %}</span><span class="value">{%= filters.cost_type ? escape(__(filters.cost_type)) : __("All Costs") %}</span></td>
+        <td><span class="print-label">{%= __("Currency") %}</span><span class="value">{%= escape(currency) %}</span></td>
+    </tr></table>
+    <table class="metrics"><tr>
+        <td><span class="print-label">{%= __("Materials Including Tax") %}</span><strong>{%= money(materials) %}</strong></td>
+        <td><span class="print-label">{%= __("Site Expenses") %}</span><strong>{%= money(expenses) %}</strong></td>
+        <td><span class="print-label">{%= __("Total Recorded Cost") %}</span><strong>{%= money(materials + expenses) %}</strong></td>
+    </tr></table>
+    <table class="lines"><thead><tr>
+        <th style="width:14%">{%= __("Date") %}</th><th style="width:23%">{%= __("Document") %}</th><th style="width:29%">{%= __("Description") %}</th>
+        <th style="width:10%" class="numeric">{%= __("Quantity") %}</th><th style="width:7%">{%= __("Unit") %}</th><th style="width:17%" class="numeric">{%= __("Recorded Cost") %}</th>
+    </tr></thead><tbody>
+    {% for (const row of rows) { %}<tr>
+        <td style="white-space:nowrap">{%= escape(frappe.datetime.str_to_user(row.posting_date)) %}</td>
+        <td>{%= escape(row.voucher_no) %}<div class="muted">{%= escape(__(row.cost_type)) %}</div></td>
+        <td>{%= escape(row.description) %}<div class="muted">{%= escape(row.party) %}</div></td>
+        <td class="numeric">{%= row.qty == null ? "—" : escape(format_number(row.qty, null, 3)) %}</td>
+        <td>{%= escape(row.uom ? __(row.uom) : "") %}</td><td class="numeric">{%= money(row.amount) %}</td>
+    </tr>{% } %}
+    </tbody></table>
+    <p class="muted">{%= __("Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows.") %}</p>
+</div>
+<div id="footer-html" class="visible-pdf" style="font-family:DejaVu Sans,sans-serif;font-size:8pt;color:#797164;border-top:1px solid #d9c9ad;padding-top:6px;">
+    {%= escape(brand.company) %} · {%= escape(filters.project) %}
+    <span style="float:right">{%= __("Page") %} <span class="page"></span> / <span class="topage"></span></span>
+    <div style="font-size:7pt">{%= __("Prepared On") %} {%= escape(frappe.datetime.str_to_user(frappe.datetime.get_today())) %}</div>
+</div>

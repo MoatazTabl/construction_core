@@ -1,0 +1,256 @@
+A transaction reference is required for a bank payment.,Per un pagamento bancario è richiesto un riferimento della transazione.
+A valid payment amount and request ID are required.,Sono richiesti un importo di pagamento valido e un identificativo della richiesta.
+Accounts & Payments,Contabilità e pagamenti
+Advance Applied,Anticipo applicato
+Agreed Site Rate,Prezzo concordato per il cantiere
+All Costs,Tutti i costi
+"All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read.","Tutti gli importi sono espressi in {0}. Gli acquisti includono imposte, sconti e arrotondamenti; le spese riportano gli importi approvati. Sono incluse le fatture confermate non pagate, al netto dei resi. Le righe dei materiali riportano i valori al netto delle imposte. I totali riflettono i documenti che puoi consultare."
+Allocated Amount,Importo allocato
+Allowed Site Materials,Materiali consentiti in cantiere
+Amount,Importo
+Amount Due,Importo da pagare
+Amount Paid,Importo pagato
+Amount Paid on the Spot,Importo pagato subito
+Amount Received,Importo ricevuto
+Approval Status,Stato approvazione
+Assigned Employees,Dipendenti assegnati
+Average Unit Cost,Costo medio unitario
+Bag,Sacco
+Bought By,Acquistato da
+Bought By must be an active employee of the invoice company.,L'acquirente deve essere un dipendente attivo dell'azienda indicata in fattura.
+Box,Scatola
+Budget Used,Budget utilizzato
+Buyer Name,Nome dell'acquirente
+Cancelled,Annullato
+Category,Categoria
+Centimeter,Centimetro
+Chart of Accounts,Piano dei conti
+Claimed Amount,Importo richiesto
+Confirm & Submit Payment,Conferma e registra il pagamento
+Construction Core,Gestione costruzioni
+Construction Expense Voucher,Giustificativo spese di cantiere
+Construction Hub,Centro costruzioni
+Construction Management,Gestione delle costruzioni
+Construction Material Invoice,Fattura materiali di cantiere
+Construction Payment Voucher,Ricevuta di pagamento di cantiere
+Construction Project Summary,Riepilogo del progetto edile
+Construction Purchase Order,Ordine di acquisto di cantiere
+Construction Site,Cantiere
+Construction Site Type,Tipo di cantiere
+Cost,Costo
+Cost Before Tax,Costo al netto delle imposte
+Cost Centers,Centri di costo
+Cost Type,Tipo di costo
+"Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.","I costi includono le fatture confermate, al netto dei resi. I totali degli acquisti includono le imposte; le righe dei materiali sono al netto delle imposte. Sono incluse le fatture non pagate. Gli acquisti in bozza sono elencati separatamente dai costi registrati."
+Create,Crea
+Credit / adjustment,Credito / rettifica
+Credits / Adjustments,Note di credito / Rettifiche
+Cubic Meter,Metro cubo
+Currency,Valuta
+Dashboard,Cruscotto
+Date,Data
+Day,Giorno
+Debit Note Issued,Nota di debito emessa
+Default Unit,Unità predefinita
+Description,Descrizione
+Document,Documento
+Document Type,Tipo di documento
+Draft,Bozza
+Due Date,Data di scadenza
+Employee,Dipendente
+Employee Name,Nome del dipendente
+Enter an amount greater than zero and no more than the amount due.,Inserisci un importo maggiore di zero e non superiore all'importo da pagare.
+Estimated Budget,Budget stimato
+Estimated Max Qty,Quantità massima stimata
+Estimated Project Cost (Budget),Costo stimato del progetto (budget)
+Event,Evento
+Exchange Rate,Tasso di cambio
+Expected Finish Date,Data di fine prevista
+Expense Categories,Categorie di spesa
+Expense Category,Categoria di spesa
+Expense Claim,Nota spese
+Expense Report,Report delle spese
+Expense recorded & paid ({0}),Spesa registrata e pagata ({0})
+Expenses,Spese
+Final Total,Totale finale
+"Final total after tax, discounts and rounding, less payments and applied credits.","Totale finale dopo imposte, sconti e arrotondamenti, al netto dei pagamenti e dei crediti applicati."
+From Date,Dalla data
+From Date cannot be after To Date.,La data iniziale non può essere successiva alla data finale.
+Full Expense Report,Report completo delle spese
+Full Materials Report,Report completo dei materiali
+General Ledger,Libro mastro
+Hour,Ora
+Invoice / Payment History,Fattura / cronologia pagamenti
+Invoice Discount Included,Sconto fattura già incluso
+Invoice Taxes & Adjustments,Imposte e rettifiche della fattura
+Invoice submitted,Fattura confermata
+Is Paid (Paid on the Spot),Pagato (pagamento immediato)
+Is Your Company Address,È l'indirizzo della tua azienda
+Item Groups,Gruppi di articoli
+Item Prices,Prezzi degli articoli
+Items & Materials,Articoli e materiali
+Items / Materials,Articoli / materiali
+Kg,Chilogrammo
+Kilogram,Chilogrammo
+Latest 20 expense lines. Open the report for the full history.,Ultime 20 righe di spesa. Apri il report per consultare la cronologia completa.
+Latest 20 transaction lines.,Ultime 20 righe di movimento.
+Litre,Litro
+Loading payment history…,Caricamento della cronologia pagamenti…
+Loading project costs…,Caricamento dei costi del progetto…
+Loading purchases…,Caricamento degli acquisti…
+Material,Materiale
+Material / Item,Materiale / articolo
+Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.,Il materiale <b>{0}</b> non è nell'elenco dei materiali consentiti per il cantiere <b>{1}</b>.
+Material Name,Nome del materiale
+Material Purchases & Payments,Acquisti di materiali e pagamenti
+Materials,Materiali
+Materials After Discounts,Materiali al netto degli sconti
+Materials Before Tax,Materiali al netto delle imposte
+Materials Bought,Materiali acquistati
+Materials Including Tax,Materiali imposte incluse
+Materials Report,Report dei materiali
+Meter,Metro
+Metric Ton,Tonnellata metrica
+Millimeter,Millimetro
+Monthly Spending — Latest 12 Active Months,Spese mensili — Ultimi 12 mesi con movimenti
+Must be Whole Number,Solo numeri interi
+Net Quantity,Quantità netta
+No budget set,Nessun budget impostato
+No material purchases for this project.,Nessun acquisto di materiali per questo progetto.
+No spending recorded yet.,Nessuna spesa ancora registrata.
+No submitted costs for this project.,Nessun costo confermato per questo progetto.
+No submitted material purchases for this project.,Nessun acquisto di materiali confermato per questo progetto.
+"No submitted, approved expense claims for this project.",Nessuna nota spese confermata e approvata per questo progetto.
+Nos,Pezzo
+Open Payment Entry,Apri la registrazione del pagamento
+Other adjustments / unavailable payment details,Altre rettifiche / dettagli di pagamento non disponibili
+Overdue,Scaduto
+Page,Pagina
+Paid,Pagato
+Paid From,Pagato da
+Paid From (Cash / Bank / Custody Account),Pagato da (cassa / banca / conto anticipi)
+Paid From (Cash / Bank),Pagato da (cassa / banca)
+Paid From Account (Cash / Bank / Custody),Conto di pagamento (cassa / banca / anticipi)
+Paid To,Pagato a
+Pair,Paio
+Partly Paid,Parzialmente pagato
+Payment,Pagamento
+Payment Allocation,Allocazione del pagamento
+Payment Date,Data di pagamento
+Payment History,Cronologia pagamenti
+Payment Method,Metodo di pagamento
+Payment Methods,Metodi di pagamento
+Payment Type,Tipo di pagamento
+Payment amount is below the currency precision.,L'importo del pagamento è inferiore alla precisione della valuta.
+Payment amount must be greater than zero.,L'importo del pagamento deve essere maggiore di zero.
+Payment amounts reduce the balance. Cancelled payments are shown for reference and do not reduce the current balance. History uses retained records and posting dates.,Gli importi pagati riducono il saldo. I pagamenti annullati sono mostrati solo come riferimento e non riducono il saldo attuale. La cronologia si basa sui documenti conservati e sulle date di registrazione.
+Payment cancelled,Pagamento annullato
+Payment date is required.,La data di pagamento è obbligatoria.
+Payment date must be between the purchase date and today.,La data di pagamento deve essere compresa tra la data di acquisto e oggi.
+Payment exceeds the latest amount due. Reload the invoice and try again.,Il pagamento supera l'importo attualmente dovuto. Ricarica la fattura e riprova.
+Payment history could not be loaded.,Impossibile caricare la cronologia pagamenti.
+Payment recorded: {0},Pagamento registrato: {0}
+Payment with invoice,Pagamento contestuale alla fattura
+Payments,Pagamenti
+Payments & History,Pagamenti e cronologia
+Payments Made,Pagamenti effettuati
+Piece,Pezzo
+Please select a Construction Site (Project) first.,Seleziona prima un cantiere (progetto).
+Please select a project.,Seleziona un progetto.
+Please select the employee who bought these materials (Bought By).,Seleziona il dipendente che ha acquistato questi materiali (Acquistato da).
+Prepared On,Preparato il
+Price Lists,Listini prezzi
+Project,Progetto
+Project Allowed Item,Materiale consentito del progetto
+Project Cost Detail,Dettaglio dei costi del progetto
+Project Cost Report,Report dei costi del progetto
+Project Dashboard,Cruscotto del progetto
+Project Employee,Dipendente del progetto
+Project Start Date,Data di inizio del progetto
+Project Team,Team del progetto
+Project Types,Tipi di progetto
+Project cost details,Dettagli dei costi del progetto
+"Project costs could not be loaded. Read access to this project, Purchase Invoices and Expense Claims is required.","Impossibile caricare i costi del progetto. È necessario il permesso di lettura per questo progetto, le fatture di acquisto e le note spese."
+Projects,Progetti
+Purchase Date,Data di acquisto
+Purchase Details,Dettagli dell'acquisto
+Purchase Invoices,Fatture di acquisto
+Purchase Orders,Ordini di acquisto
+Purchase Unit,Unità di acquisto
+Purchase payments could not be loaded.,Impossibile caricare i pagamenti degli acquisti.
+"Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows.","I totali degli acquisti includono imposte, sconti e arrotondamenti, al netto dei resi. Sono incluse le fatture confermate non pagate. I totali si riferiscono alle righe stampate."
+Purchasing,Acquisti
+Quantity,Quantità
+Quantity (net of returns),Quantità (al netto dei resi)
+Quick payments require a submitted supplier invoice.,Per i pagamenti rapidi è necessaria una fattura fornitore confermata.
+Recent Costs,Costi recenti
+Record Payment,Registra pagamento
+Record Site Expense (Auto-Approved & Paid),Registra spesa di cantiere (approvata e pagata automaticamente)
+Record Supplier Payment,Registra pagamento al fornitore
+Recorded Cost,Costo registrato
+Recording payment…,Registrazione del pagamento…
+Reference Date,Data del riferimento
+Reimbursed Amount,Importo rimborsato
+Remaining Balance,Saldo residuo
+Remaining Budget,Budget residuo
+Remaining to Pay,Importo residuo da pagare
+Reports,Report
+Required By,Richiesto entro
+Return,Reso
+Roll,Rotolo
+Rounding Adjustment,Arrotondamento
+Sanctioned Amount,Importo approvato
+Save & Pay Now,Salva e paga ora
+Select an enabled cash or bank account belonging to the invoice company.,Seleziona un conto cassa o bancario abilitato dell'azienda indicata in fattura.
+Select an enabled payment method.,Seleziona un metodo di pagamento abilitato.
+Set,Set
+Site Expenses,Spese di cantiere
+Site Materials & Pricing,Materiali e prezzi del cantiere
+Site Payment Request,Richiesta di pagamento del cantiere
+Sites (Projects),Cantieri (progetti)
+Some payment details are restricted by your permissions. The amount due is the current invoice balance.,Alcuni dettagli di pagamento non sono accessibili con i tuoi permessi. L'importo da pagare corrisponde al saldo attuale della fattura.
+Square Meter,Metro quadrato
+Status,Stato
+Stock Unit,Unità di magazzino
+Submit this invoice to record later or partial payments.,Conferma questa fattura per registrare pagamenti successivi o parziali.
+Submit this invoice to start its payment history.,Conferma questa fattura per avviare la cronologia pagamenti.
+Submitted,Confermato
+"Submitted purchases include tax, discounts and rounding, plus approved sanctioned expenses, net of returns. Includes unpaid invoices. Invoice-level adjustments on shared invoices are allocated by material value. Only records you can read are shown.","Gli acquisti confermati includono imposte, sconti e arrotondamenti, oltre alle spese approvate, al netto dei resi. Sono incluse le fatture non pagate. Le rettifiche delle fatture condivise vengono ripartite in proporzione al valore dei materiali. Sono mostrati solo i documenti che puoi consultare."
+Supplier,Fornitore
+Supplier / Employee,Fornitore / dipendente
+Supplier Invoice No,Numero fattura fornitore
+Suppliers,Fornitori
+Tasks,Attività
+Tax ID,Partita IVA / Codice fiscale
+Taxes & Charges,Imposte e oneri
+Taxes & Total,Imposte e totale
+This invoice has no amount due.,Questa fattura non presenta importi da pagare.
+This invoice is on hold.,Questa fattura è sospesa.
+This invoice requires the standard payment form.,Questa fattura richiede il modulo di pagamento standard.
+This payment request was already used. Reload the invoice before making another payment.,Questa richiesta di pagamento è già stata utilizzata. Ricarica la fattura prima di effettuare un altro pagamento.
+To Date,Alla data
+Tonne,Tonnellata
+Total,Totale
+Total Recorded Cost,Costo totale registrato
+Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.,I totali includono le imposte. Apri una fattura per consultarne la cronologia pagamenti. Le fatture condivise mostrano il saldo dell'intera fattura.
+Transaction Reference,Riferimento della transazione
+Type,Tipo
+UOM,Unità
+Unit,Unità
+Unit Conversions,Conversioni delle unità
+Unit Name,Nome dell'unità
+Unit Price,Prezzo unitario
+Units,Unità
+Units of Measure,Unità di misura
+Unpaid,Non pagato
+"Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries.","Usa il report dei costi per filtrare per data, stampare o esportare tutte le righe di movimento. Usa il libro mastro per le registrazioni contabili contabilizzate."
+"Use the standard Payment Entry for currency conversion, payment terms, or withholding.","Usa la registrazione di pagamento standard per conversioni di valuta, condizioni di pagamento o ritenute."
+Use the standard Payment Entry for this payment's allocations or deductions.,Usa la registrazione di pagamento standard per le allocazioni o le detrazioni di questo pagamento.
+Use the standard Payment Entry to pay from an account with a different currency.,Usa la registrazione di pagamento standard per pagare da un conto in una valuta diversa.
+Week,Settimana
+What was this expense for?,Per cosa è stata sostenuta questa spesa?
+Whole numbers only,Solo numeri interi
+Write-off,Stralcio
+{0} submitted invoices · {1} approved expense claims,{0} fatture confermate · {1} note spese approvate
+⚡ Log Site Expense,⚡ Registra spesa di cantiere
+🧱 Buy Site Materials,🧱 Acquista materiali per il cantiere

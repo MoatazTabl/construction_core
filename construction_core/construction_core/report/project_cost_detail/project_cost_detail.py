@@ -13,7 +13,7 @@ def execute(filters=None):
         entries = [row for row in entries if row.cost_type == filters.cost_type]
     columns = [
         {"fieldname": "posting_date", "label": _("Date"), "fieldtype": "Date", "width": 105},
-        {"fieldname": "cost_type", "label": _("Cost Type"), "fieldtype": "Data", "width": 100},
+        {"fieldname": "cost_type", "label": _("Cost Type"), "fieldtype": "Select", "options": "Materials\nExpenses", "width": 100},
         {"fieldname": "voucher_type", "label": _("Document Type"), "fieldtype": "Data", "hidden": 1},
         {"fieldname": "voucher_no", "label": _("Document"), "fieldtype": "Dynamic Link", "options": "voucher_type", "width": 195},
         {"fieldname": "party", "label": _("Supplier / Employee"), "fieldtype": "Data", "width": 160},
@@ -28,9 +28,10 @@ def execute(filters=None):
     materials = sum(row.amount for row in entries if row.cost_type == "Materials")
     expenses = sum(row.amount for row in entries if row.cost_type == "Expenses")
     summary = [
-        {"label": _("Materials Before Tax"), "value": materials, "datatype": "Currency", "currency": currency, "indicator": "Blue"},
+        {"label": _("Materials Including Tax"), "value": materials, "datatype": "Currency", "currency": currency, "indicator": "Blue"},
+        {"label": _("Materials Before Tax"), "value": sum(row.amount for row in entries if row.cost_type == "Materials" and not row.is_invoice_adjustment), "datatype": "Currency", "currency": currency, "indicator": "Blue"},
         {"label": _("Site Expenses"), "value": expenses, "datatype": "Currency", "currency": currency, "indicator": "Orange"},
         {"label": _("Total Recorded Cost"), "value": materials + expenses, "datatype": "Currency", "currency": currency, "indicator": "Green"},
     ]
-    message = _("Submitted purchase lines before taxes and approved sanctioned expenses, net of returns. Includes unpaid invoices. Only records you can read are shown.")
+    message = _("Submitted purchases include tax, discounts and rounding, plus approved sanctioned expenses, net of returns. Includes unpaid invoices. Invoice-level adjustments on shared invoices are allocated by material value. Only records you can read are shown.")
     return columns, entries, message, None, summary

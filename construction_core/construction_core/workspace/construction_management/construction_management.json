@@ -122,7 +122,7 @@
   },
   {
    "type": "Link",
-   "label": "Units of Measure",
+   "label": "Units",
    "link_type": "DocType",
    "link_to": "UOM"
   },
