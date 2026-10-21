@@ -51,6 +51,28 @@
   },
   {
    "type": "Section Break",
+   "label": "Employees",
+   "icon": "users",
+   "collapsible": 1,
+   "keep_closed": 0,
+   "indent": 1
+  },
+  {
+   "type": "Link",
+   "label": "Employee Profiles",
+   "link_type": "DocType",
+   "link_to": "Employee",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "General Attendance",
+   "link_type": "Page",
+   "link_to": "general-attendance",
+   "child": 1
+  },
+  {
+   "type": "Section Break",
    "label": "Expenses",
    "icon": "receipt",
    "collapsible": 1,

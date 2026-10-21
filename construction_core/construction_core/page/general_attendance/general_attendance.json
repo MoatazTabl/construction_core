@@ -1,0 +1,23 @@
+{
+ "doctype": "Page",
+ "name": "general-attendance",
+ "page_name": "General Attendance",
+ "title": "General Attendance",
+ "module": "Construction Core",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [
+  {
+   "role": "Projects User"
+  },
+  {
+   "role": "Projects Manager"
+  },
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}

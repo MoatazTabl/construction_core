@@ -1,21 +1,50 @@
+1 means the normal rate; 1.5 means one and a half times the normal rate.,1 means the normal rate; 1.5 means one and a half times the normal rate.
+A project with recorded attendance cannot change company. Create a new project instead.,A project with recorded attendance cannot change company. Create a new project instead.
+A selected visit is already checked out. Refresh the list.,A selected visit is already checked out. Refresh the list.
 A transaction reference is required for a bank payment.,A transaction reference is required for a bank payment.
+A user account is created with this email when you save the new employee.,A user account is created with this email when you save the new employee.
+A valid GPS location with accuracy of 50 metres or better is required. Retry outside.,A valid GPS location with accuracy of 50 metres or better is required. Retry outside.
 A valid payment amount and request ID are required.,A valid payment amount and request ID are required.
 Accounts & Payments,Accounts & Payments
+Active,Active
+Actual attendance cannot be in the future.,Actual attendance cannot be in the future.
+Actual finish,Actual finish
+Actual finishing time,Actual finishing time
+Actual start,Actual start
+Add each certificate with its issue and expiry dates.,Add each certificate with its issue and expiry dates.
+Add missed attendance,Add missed attendance
 Advance Applied,Advance Applied
 Agreed Site Rate,Agreed Site Rate
 All Costs,All Costs
 "All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read.","All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read."
 Allocated Amount,Allocated Amount
+"Allow location access in your browser, then retry.","Allow location access in your browser, then retry."
+Allowed Distance (metres),Allowed Distance (metres)
 Allowed Site Materials,Allowed Site Materials
+Allowed delay (minutes),Allowed delay (minutes)
+Already registered? Sign in,Already registered? Sign in
 Amount,Amount
 Amount Due,Amount Due
 Amount Paid,Amount Paid
 Amount Paid on the Spot,Amount Paid on the Spot
 Amount Received,Amount Received
+An active employee profile for this company is required. Contact your employer.,An active employee profile for this company is required. Contact your employer.
+Another browser is registered to you. Ask your employer to reset your attendance device.,Another browser is registered to you. Ask your employer to reset your attendance device.
 Approval Status,Approval Status
+Assign active employees from this company. An employee can work on more than one site.,Assign active employees from this company. An employee can work on more than one site.
 Assigned Employees,Assigned Employees
+Assigned employees must be active and belong to the project company.,Assigned employees must be active and belong to the project company.
+Attendance Device,Attendance Device
+Attendance Registration,Attendance Registration
+Attendance Request ID,Attendance Request ID
+Attendance could not be loaded. Check your project access and retry.,Attendance could not be loaded. Check your project access and retry.
+Attendance could not be saved. Check your connection and retry.,Attendance could not be saved. Check your connection and retry.
+Attendance is busy. Retry to record your time.,Attendance is busy. Retry to record your time.
+Attendance radius must be a positive whole number of meters.,Attendance radius must be a positive whole number of meters.
 Average Unit Cost,Average Unit Cost
 Bag,Bag
+Base Rate,Base Rate
+"Birth date must be before joining date, and joining date cannot be in the future.","Birth date must be before joining date, and joining date cannot be in the future."
 Bought By,Bought By
 Bought By must be an active employee of the invoice company.,Bought By must be an active employee of the invoice company.
 Box,Box
@@ -24,9 +53,43 @@ Buyer Name,Buyer Name
 Cancelled,Cancelled
 Category,Category
 Centimeter,Centimeter
+Certificate Name,Certificate Name
+Certificates,Certificates
 Chart of Accounts,Chart of Accounts
+Check In,Check In
+Check Out,Check Out
+Check in with your registered browser before checking out.,Check in with your registered browser before checking out.
+"Check your email to finish setting up your account, or sign in if already registered.","Check your email to finish setting up your account, or sign in if already registered."
+"Check your email to set your password. If you already have an account, sign in or reset your password.","Check your email to set your password. If you already have an account, sign in or reset your password."
+Check-in GPS Accuracy (metres),Check-in GPS Accuracy (metres)
+Check-in Latitude,Check-in Latitude
+Check-in Longitude,Check-in Longitude
+Check-in Source,Check-in Source
+Check-out GPS Accuracy (metres),Check-out GPS Accuracy (metres)
+Check-out Latitude,Check-out Latitude
+Check-out Longitude,Check-out Longitude
+Check-out Source,Check-out Source
+Check-out cannot be before check-in.,Check-out cannot be before check-in.
+Checked in,Checked in
+Checking your location…,Checking your location…
+Checkout Request ID,Checkout Request ID
+Choose Male or Female.,Choose Male or Female.
+Choose PDF or SVG for the QR download.,Choose PDF or SVG for the QR download.
+Choose a valid attendance date range.,Choose a valid attendance date range.
+Choose an active employee from this project's company.,Choose an active employee from this project's company.
+Choose how the base rate is measured. Leave blank if site pay is not configured.,Choose how the base rate is measured. Leave blank if site pay is not configured.
+Choose one site location on the map.,Choose one site location on the map.
+Choose valid attendance filters.,Choose valid attendance filters.
+Choose valid shift start and end times.,Choose valid shift start and end times.
 Claimed Amount,Claimed Amount
+Closed,Closed
+Company,Company
+Complete and confirm this employee's pay setup before calculating salary.,Complete and confirm this employee's pay setup before calculating salary.
+Complete the employee's pay details and confirm setup before calculating salary.,Complete the employee's pay details and confirm setup before calculating salary.
+Completed On,Completed On
 Confirm & Submit Payment,Confirm & Submit Payment
+Confirm checkout,Confirm checkout
+Confirm employee setup,Confirm employee setup
 Construction Core,Construction Core
 Construction Expense Voucher,Construction Expense Voucher
 Construction Hub,Construction Hub
@@ -43,23 +106,53 @@ Cost Centers,Cost Centers
 Cost Type,Cost Type
 "Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.","Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs."
 Create,Create
+Create Employee Account,Create Employee Account
+Create account and email setup link,Create account and email setup link
 Credit / adjustment,Credit / adjustment
 Credits / Adjustments,Credits / Adjustments
 Cubic Meter,Cubic Meter
 Currency,Currency
+Currently on site: {0} · Matching visits: {1},Currently on site: {0} · Matching visits: {1}
+Daily,Daily
 Dashboard,Dashboard
 Date,Date
+Date of Birth,Date of Birth
+Date of Joining,Date of Joining
 Day,Day
 Debit Note Issued,Debit Note Issued
 Default Unit,Default Unit
 Description,Description
+Device Token Hash,Device Token Hash
+Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.
 Document,Document
 Document Type,Document Type
+Download PDF,Download PDF
+Download QR,Download QR
 Draft,Draft
 Due Date,Due Date
+Duration (hours),Duration (hours)
 Employee,Employee
 Employee Name,Employee Name
+Employee Profiles,Employee Profiles
+Employee Worker Certificate,Employee Worker Certificate
+Employee profile was not found.,Employee profile was not found.
+Employee {0} is already assigned to this project.,Employee {0} is already assigned to this project.
+Employee {0} needs setup,Employee {0} needs setup
+Employees,Employees
+Employees must be within this distance of the pin to record attendance.,Employees must be within this distance of the pin to record attendance.
+Employer Entry,Employer Entry
+End now,End now
+End shift,End shift
+End your visit at {0} and check in at {1} now?,End your visit at {0} and check in at {1} now?
+Enter a reason for resetting the attendance device.,Enter a reason for resetting the attendance device.
+Enter a valid actual attendance date and time.,Enter a valid actual attendance date and time.
+Enter a valid employee name.,Enter a valid employee name.
 Enter an amount greater than zero and no more than the amount due.,Enter an amount greater than zero and no more than the amount due.
+Enter an attendance correction reason of up to 1000 characters.,Enter an attendance correction reason of up to 1000 characters.
+Enter one valid login email address.,Enter one valid login email address.
+"Enter the employee's pay type, base rate, and overtime multiplier first.","Enter the employee's pay type, base rate, and overtime multiplier first."
+Enter valid birth and joining dates.,Enter valid birth and joining dates.
+Enter your personal details. Your employer will complete your pay setup.,Enter your personal details. Your employer will complete your pay setup.
 Estimated Budget,Estimated Budget
 Estimated Max Qty,Estimated Max Qty
 Estimated Project Cost (Budget),Estimated Project Cost (Budget)
@@ -72,32 +165,49 @@ Expense Claim,Expense Claim
 Expense Report,Expense Report
 Expense recorded & paid ({0}),Expense recorded & paid ({0})
 Expenses,Expenses
+Expiry Date,Expiry Date
+Female,Female
 Final Total,Final Total
 "Final total after tax, discounts and rounding, less payments and applied credits.","Final total after tax, discounts and rounding, less payments and applied credits."
+First Name,First Name
 From Date,From Date
 From Date cannot be after To Date.,From Date cannot be after To Date.
 Full Expense Report,Full Expense Report
 Full Materials Report,Full Materials Report
+Gender,Gender
+General Attendance,General Attendance
 General Ledger,General Ledger
 Hour,Hour
+Hourly,Hourly
+Invalid attendance action. Refresh and try again.,Invalid attendance action. Refresh and try again.
 Invoice / Payment History,Invoice / Payment History
 Invoice Discount Included,Invoice Discount Included
 Invoice Taxes & Adjustments,Invoice Taxes & Adjustments
 Invoice submitted,Invoice submitted
 Is Paid (Paid on the Spot),Is Paid (Paid on the Spot)
 Is Your Company Address,Is Your Company Address
+Issue Date,Issue Date
 Item Groups,Item Groups
 Item Prices,Item Prices
 Items & Materials,Items & Materials
 Items / Materials,Items / Materials
 Kg,Kilogram
 Kilogram,Kilogram
+Last Name,Last Name
+Late allowance must be a non-negative whole number of minutes.,Late allowance must be a non-negative whole number of minutes.
 Latest 20 expense lines. Open the report for the full history.,Latest 20 expense lines. Open the report for the full history.
 Latest 20 transaction lines.,Latest 20 transaction lines.
 Litre,Litre
+Loading attendance…,Loading attendance…
 Loading payment history…,Loading payment history…
 Loading project costs…,Loading project costs…
 Loading purchases…,Loading purchases…
+Location check timed out. Move outdoors and retry.,Location check timed out. Move outdoors and retry.
+Location confirmed.,Location confirmed.
+Location is checked only when you record attendance.,Location is checked only when you record attendance.
+Location is unavailable in this browser. Use HTTPS and enable location access.,Location is unavailable in this browser. Use HTTPS and enable location access.
+Login Email,Login Email
+Male,Male
 Material,Material
 Material / Item,Material / Item
 Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.,Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.
@@ -112,19 +222,45 @@ Materials Report,Materials Report
 Meter,Meter
 Metric Ton,Metric Ton
 Millimeter,Millimeter
+Monthly,Monthly
 Monthly Spending — Latest 12 Active Months,Monthly Spending — Latest 12 Active Months
 Must be Whole Number,Whole numbers only
+Needs Employer Review,Needs Employer Review
+Needs employer review,Needs employer review
+Needs setup,Needs setup
 Net Quantity,Net Quantity
+"New crew assignments require an active, open project.","New crew assignments require an active, open project."
+"New worker: complete pay details, then confirm employee setup.","New worker: complete pay details, then confirm employee setup."
+Next,Next
+No attendance matches these filters.,No attendance matches these filters.
 No budget set,No budget set
 No material purchases for this project.,No material purchases for this project.
+No site attendance recorded yet.,No site attendance recorded yet.
+No site shift set. Employee default shifts apply when available.,No site shift set. Employee default shifts apply when available.
 No spending recorded yet.,No spending recorded yet.
 No submitted costs for this project.,No submitted costs for this project.
 No submitted material purchases for this project.,No submitted material purchases for this project.
 "No submitted, approved expense claims for this project.","No submitted, approved expense claims for this project."
 Nos,Piece
+Not in assigned crew,Not in assigned crew
+Nothing is confirmed until a saved time appears. Retry if needed.,Nothing is confirmed until a saved time appears. Retry if needed.
+One or more attendance visits no longer exist. Refresh the list.,One or more attendance visits no longer exist. Refresh the list.
+Only an authorized manager can replace the site QR code.,Only an authorized manager can replace the site QR code.
+Only an authorized project manager can correct attendance.,Only an authorized project manager can correct attendance.
+Only an authorized project manager can set planned shifts.,Only an authorized project manager can set planned shifts.
+Only an employee manager can confirm employee setup.,Only an employee manager can confirm employee setup.
+Only an employee manager can reset attendance devices.,Only an employee manager can reset attendance devices.
+Open,Open
 Open Payment Entry,Open Payment Entry
+Open Site QR once before printing or downloading it.,Open Site QR once before printing or downloading it.
+Open for over 12 hours,Open for over 12 hours
+Open the attendance page again to register this browser.,Open the attendance page again to register this browser.
+Open visits only,Open visits only
+Original Check In,Original Check In
+Original Check Out,Original Check Out
 Other adjustments / unavailable payment details,Other adjustments / unavailable payment details
 Overdue,Overdue
+Overtime Multiplier,Overtime Multiplier
 Page,Page
 Paid,Paid
 Paid From,Paid From
@@ -134,6 +270,7 @@ Paid From Account (Cash / Bank / Custody),Paid From Account (Cash / Bank / Custo
 Paid To,Paid To
 Pair,Pair
 Partly Paid,Partly Paid
+Pay Type,Pay Type
 Payment,Payment
 Payment Allocation,Payment Allocation
 Payment Date,Payment Date
@@ -155,17 +292,28 @@ Payments,Payments
 Payments & History,Payments & History
 Payments Made,Payments Made
 Piece,Piece
+Place one pin at the site entrance. Save before opening the site QR.,Place one pin at the site entrance. Save before opening the site QR.
+Planned End,Planned End
+Planned Late Allowance (minutes),Planned Late Allowance (minutes)
+Planned Shift,Planned Shift
+Planned Start,Planned Start
+Planned shift: {0}–{1} · Allowed delay: {2} min.,Planned shift: {0}–{1} · Allowed delay: {2} min.
+Planned: {0}–{1} · {2} min allowance,Planned: {0}–{1} · {2} min allowance
 Please select a Construction Site (Project) first.,Please select a Construction Site (Project) first.
 Please select a project.,Please select a project.
 Please select the employee who bought these materials (Bought By).,Please select the employee who bought these materials (Bought By).
+Please wait…,Please wait…
 Prepared On,Prepared On
+Previous,Previous
 Price Lists,Price Lists
+Print,Print
 Project,Project
 Project Allowed Item,Project Allowed Item
 Project Cost Detail,Project Cost Detail
 Project Cost Report,Project Cost Report
 Project Dashboard,Project Dashboard
 Project Employee,Project Employee
+Project Name,Project Name
 Project Start Date,Project Start Date
 Project Team,Project Team
 Project Types,Project Types
@@ -180,9 +328,15 @@ Purchase Unit,Purchase Unit
 Purchase payments could not be loaded.,Purchase payments could not be loaded.
 "Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows.","Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows."
 Purchasing,Purchasing
+QR,QR
+QR Token,QR Token
+QR Token Hash,QR Token Hash
 Quantity,Quantity
 Quantity (net of returns),Quantity (net of returns)
 Quick payments require a submitted supplier invoice.,Quick payments require a submitted supplier invoice.
+"Rate per hour, day, or month in the company currency.","Rate per hour, day, or month in the company currency."
+Ready to check in,Ready to check in
+Reason,Reason
 Recent Costs,Recent Costs
 Record Payment,Record Payment
 Record Site Expense (Auto-Approved & Paid),Record Site Expense (Auto-Approved & Paid)
@@ -190,27 +344,78 @@ Record Supplier Payment,Record Supplier Payment
 Recorded Cost,Recorded Cost
 Recording payment…,Recording payment…
 Reference Date,Reference Date
+Refresh,Refresh
+Registered through site QR,Registered through site QR
+Registration email could not be sent. Ask your employer to check outgoing email settings.,Registration email could not be sent. Ask your employer to check outgoing email settings.
 Reimbursed Amount,Reimbursed Amount
 Remaining Balance,Remaining Balance
 Remaining Budget,Remaining Budget
 Remaining to Pay,Remaining to Pay
+Replace QR,Replace QR
+Replace this site's QR? Previous posters will stop working.,Replace this site's QR? Previous posters will stop working.
 Reports,Reports
 Required By,Required By
+Reset,Reset
+Reset Reason,Reset Reason
+Reset attendance device,Reset attendance device
+Retry,Retry
 Return,Return
+Revoked,Revoked
+Revoked At,Revoked At
+Revoked By,Revoked By
 Roll,Roll
 Rounding Adjustment,Rounding Adjustment
 Sanctioned Amount,Sanctioned Amount
 Save & Pay Now,Save & Pay Now
+Save a site location before opening its QR code.,Save a site location before opening its QR code.
+Save a site location to create its attendance QR.,Save a site location to create its attendance QR.
+Save attendance,Save attendance
+Save shift,Save shift
+Save the employee's pay details first.,Save the employee's pay details first.
+Save the project before changing its planned shift.,Save the project before changing its planned shift.
+Save your project changes before opening the QR.,Save your project changes before opening the QR.
+Saved at {0}.,Saved at {0}.
+Scan the QR for your current site to check out.,Scan the QR for your current site to check out.
+Scan to check in or check out,Scan to check in or check out
+Scan with your phone camera to sign in and record site attendance.,Scan with your phone camera to sign in and record site attendance.
+Select,Select
+"Select Hourly, Daily, or Monthly as the Site Pay type.","Select Hourly, Daily, or Monthly as the Site Pay type."
 Select an enabled cash or bank account belonging to the invoice company.,Select an enabled cash or bank account belonging to the invoice company.
 Select an enabled payment method.,Select an enabled payment method.
+Select between 1 and 100 attendance visits.,Select between 1 and 100 attendance visits.
+Select open visits,Select open visits
+Select visit for {0},Select visit for {0}
 Set,Set
+Set planned shift,Set planned shift
+Shift ends,Shift ends
+Shift start and end times must be different.,Shift start and end times must be different.
+Shift starts,Shift starts
+Sign In,Sign In
+Sign Out,Sign Out
+Sign in before recording attendance.,Sign in before recording attendance.
+Sign in to record attendance.,Sign in to record attendance.
+"Sign in with your employee account, or create one on your first visit.","Sign in with your employee account, or create one on your first visit."
+Site & Team,Site & Team
+Site Attendance,Site Attendance
+Site Attendance QR,Site Attendance QR
 Site Expenses,Site Expenses
+Site Location,Site Location
+Site Location & QR,Site Location & QR
 Site Materials & Pricing,Site Materials & Pricing
+Site Pay,Site Pay
+Site Pay base rate must be a positive number.,Site Pay base rate must be a positive number.
+Site Pay overtime multiplier must be a number of at least 1.,Site Pay overtime multiplier must be a number of at least 1.
 Site Payment Request,Site Payment Request
+Site QR,Site QR
+Site Shift,Site Shift
+Site Work Session,Site Work Session
+Site attendance,Site attendance
+Site attendance QR,Site attendance QR
 Sites (Projects),Sites (Projects)
 Some payment details are restricted by your permissions. The amount due is the current invoice balance.,Some payment details are restricted by your permissions. The amount due is the current invoice balance.
 Square Meter,Square Meter
 Status,Status
+Still checked in,Still checked in
 Stock Unit,Stock Unit
 Submit this invoice to record later or partial payments.,Submit this invoice to record later or partial payments.
 Submit this invoice to start its payment history.,Submit this invoice to start its payment history.
@@ -224,16 +429,33 @@ Tasks,Tasks
 Tax ID,Tax ID
 Taxes & Charges,Taxes & Charges
 Taxes & Total,Taxes & Total
+The old browser will be revoked. Use the replacement phone or clear this site's browser data before checking in again.,The old browser will be revoked. Use the replacement phone or clear this site's browser data before checking in again.
+The planned shift was not found. Ask your employer to set it again.,The planned shift was not found. Ask your employer to set it again.
+The site's company changed. Refresh and contact your employer.,The site's company changed. Refresh and contact your employer.
+There is no open visit to check out or transfer.,There is no open visit to check out or transfer.
+This attendance overlaps another visit for the employee.,This attendance overlaps another visit for the employee.
+This attendance request was already used. Refresh and try again.,This attendance request was already used. Refresh and try again.
+This browser is registered to another employee.,This browser is registered to another employee.
+This browser registration was revoked. Contact your employer.,This browser registration was revoked. Contact your employer.
 This invoice has no amount due.,This invoice has no amount due.
 This invoice is on hold.,This invoice is on hold.
 This invoice requires the standard payment form.,This invoice requires the standard payment form.
 This payment request was already used. Reload the invoice before making another payment.,This payment request was already used. Reload the invoice before making another payment.
+This saved shift has changed. Ask your HR manager to review it.,This saved shift has changed. Ask your HR manager to review it.
+This site QR code is invalid or has been replaced.,This site QR code is invalid or has been replaced.
+This site has no attendance location. Contact your employer.,This site has no attendance location. Contact your employer.
+This site is closed for attendance.,This site is closed for attendance.
+This site is closed for check-in. Contact your employer.,This site is closed for check-in. Contact your employer.
+This site is not accepting attendance. Contact your employer.,This site is not accepting attendance. Contact your employer.
 To Date,To Date
+Today's visits,Today's visits
 Tonne,Metric Ton
 Total,Total
 Total Recorded Cost,Total Recorded Cost
 Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.,Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.
 Transaction Reference,Transaction Reference
+Transfer,Transfer
+Transfer to this site,Transfer to this site
 Type,Type
 UOM,Unit
 Unit,Unit
@@ -243,14 +465,40 @@ Unit Price,Unit Price
 Units,Units
 Units of Measure,Units
 Unpaid,Unpaid
+Use Confirm employee setup to change the review status.,Use Confirm employee setup to change the review status.
+Use Set Planned Shift to change the project's shift.,Use Set Planned Shift to change the project's shift.
+Use employee default shift,Use employee default shift
+Use the Site QR action to change this record.,Use the Site QR action to change this record.
+Use the attendance actions to change this record.,Use the attendance actions to change this record.
 "Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries.","Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries."
+Use the email link to set your password before recording attendance.,Use the email link to set your password before recording attendance.
+Use the site registration page to change this record.,Use the site registration page to change this record.
 "Use the standard Payment Entry for currency conversion, payment terms, or withholding.","Use the standard Payment Entry for currency conversion, payment terms, or withholding."
 Use the standard Payment Entry for this payment's allocations or deductions.,Use the standard Payment Entry for this payment's allocations or deductions.
 Use the standard Payment Entry to pay from an account with a different currency.,Use the standard Payment Entry to pay from an account with a different currency.
+Use your phone camera. Sign in and allow location access.,Use your phone camera. Sign in and allow location access.
+User,User
+We will email a link to verify your address and set your password.,We will email a link to verify your address and set your password.
 Week,Week
+Welcome to site attendance,Welcome to site attendance
 What was this expense for?,What was this expense for?
 Whole numbers only,Whole numbers only
+Worker Certificates,Worker Certificates
 Write-off,Write-off
+You are already checked in at this site.,You are already checked in at this site.
+You are already checked in. Check out or transfer to another site.,You are already checked in. Check out or transfer to another site.
+You are already signed in. Use your existing employee account.,You are already signed in. Use your existing employee account.
+You are outside this site's attendance area. Move closer and retry.,You are outside this site's attendance area. Move closer and retry.
+You do not have permission to view site attendance.,You do not have permission to view site attendance.
+You do not have permission to view this project's attendance.,You do not have permission to view this project's attendance.
+Your employee account belongs to another company.,Your employee account belongs to another company.
+Your employee account is inactive. Contact your employer.,Your employee account is inactive. Contact your employer.
+Your employee registration needs employer review.,Your employee registration needs employer review.
+Your location could not be found. Enable GPS and retry.,Your location could not be found. Enable GPS and retry.
+Your location reading has expired. Retry to get a fresh location.,Your location reading has expired. Retry to get a fresh location.
+Your time will be recorded at {0}.,Your time will be recorded at {0}.
 {0} submitted invoices · {1} approved expense claims,{0} submitted invoices · {1} approved expense claims
+{0} · since {1},{0} · since {1}
+{0}–{1} of {2},{0}–{1} of {2}
 ⚡ Log Site Expense,⚡ Log Site Expense
 🧱 Buy Site Materials,🧱 Buy Site Materials

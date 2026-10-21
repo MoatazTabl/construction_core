@@ -1,15 +1,41 @@
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import frappe
 from frappe import _
-from frappe.utils import flt, getdate
+from frappe.utils import escape_html, flt, getdate
 
 
 def setup_project_accounting_and_pricing(doc, method=None):
+    """Check crew assignments before creating project accounting and pricing records."""
+    validate_project_employees(doc)
     if not doc.cost_center and doc.company:
         create_project_cost_center(doc)
 
     sync_project_price_list(doc)
+
+
+def validate_project_employees(doc):
+    """Validate new/reassigned crew while retaining unchanged historical assignments."""
+    rows = doc.get("custom_project_employees") or []
+    previous = doc.get_doc_before_save()
+    # Changing the project's company makes every retained assignment a new company association.
+    old_rows = {
+        row.name: row.employee for row in (previous.get("custom_project_employees") or [])
+    } if previous and previous.company == doc.company else {}
+    counts = Counter(row.employee for row in rows)
+    for row in rows:
+        if row.name in old_rows and old_rows[row.name] == row.employee:
+            continue
+        if counts[row.employee] > 1:
+            frappe.throw(_("Employee {0} is already assigned to this project.").format(escape_html(row.employee)))
+        if doc.status != "Open" or doc.is_active != "Yes":
+            frappe.throw(_("New crew assignments require an active, open project."))
+        employee = frappe.get_doc("Employee", row.employee)
+        # Project users may select employees without access to their private profile or salary.
+        employee.check_permission("select")
+        if employee.company != doc.company or employee.status != "Active":
+            frappe.throw(_("Assigned employees must be active and belong to the project company."))
+        row.employee_name = employee.employee_name
 
 
 def create_project_cost_center(doc):

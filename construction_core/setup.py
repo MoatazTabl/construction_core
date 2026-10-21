@@ -1,3 +1,5 @@
+import json
+
 import frappe
 from frappe import N_
 from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
@@ -6,6 +8,7 @@ from frappe.custom.doctype.property_setter.property_setter import make_property_
 from construction_core.units import setup_unit_labels
 from construction_core.purchase_invoice_setup import setup_material_purchase_form
 from construction_core.printing import setup_construction_print_formats
+from construction_core.attendance_setup import setup_site_attendance
 
 
 def after_install():
@@ -13,6 +16,8 @@ def after_install():
     seed_project_types()
     create_custom_fields_on_core()
     setup_project_employees()
+    setup_employee_pay()
+    setup_site_attendance()
     declutter_erpnext_ui()
     setup_material_purchase_form()
     setup_construction_print_formats()
@@ -27,7 +32,7 @@ def setup_project_employees():
         "Project": [
             {
                 "fieldname": "custom_project_team_tab",
-                "label": N_("Project Team"),
+                "label": N_("Site & Team"),
                 "fieldtype": "Tab Break",
                 "insert_after": "actual_end_date",
             },
@@ -41,6 +46,85 @@ def setup_project_employees():
             },
         ],
     }, update=True)
+
+
+def setup_employee_pay():
+    """Keep Employee focused on site work with optional pay and certificate records."""
+    frappe.reload_doc("construction_core", "doctype", "employee_worker_certificate")
+    create_custom_fields({
+        "Employee": [
+            {
+                "fieldname": "custom_worker_certificates_section",
+                "label": N_("Worker Certificates"),
+                "fieldtype": "Section Break",
+                "insert_after": "create_user_automatically",
+            },
+            {
+                "fieldname": "custom_worker_certificates",
+                "label": N_("Certificates"),
+                "fieldtype": "Table",
+                "options": "Employee Worker Certificate",
+                "description": N_("Add each certificate with its issue and expiry dates."),
+                "insert_after": "custom_worker_certificates_section",
+                "no_copy": 1,
+            },
+            {
+                "fieldname": "custom_site_pay_section",
+                "label": N_("Site Pay"),
+                "fieldtype": "Section Break",
+                # A custom-field anchor keeps Frappe 16 from moving this section past the Salary tab.
+                "insert_after": "payroll_cost_center",
+            },
+            {
+                "fieldname": "custom_site_pay_type",
+                "label": N_("Pay Type"),
+                "fieldtype": "Select",
+                "options": "\n".join(("", N_("Hourly"), N_("Daily"), N_("Monthly"))),
+                "description": N_("Choose how the base rate is measured. Leave blank if site pay is not configured."),
+                "insert_after": "custom_site_pay_section",
+            },
+            {
+                "fieldname": "custom_site_base_rate",
+                "label": N_("Base Rate"),
+                "fieldtype": "Currency",
+                "options": "Company:company:default_currency",
+                "description": N_("Rate per hour, day, or month in the company currency."),
+                "mandatory_depends_on": "eval:doc.custom_site_pay_type",
+                "insert_after": "custom_site_pay_type",
+            },
+            {
+                "fieldname": "custom_site_overtime_multiplier",
+                "label": N_("Overtime Multiplier"),
+                "fieldtype": "Float",
+                "description": N_("1 means the normal rate; 1.5 means one and a half times the normal rate."),
+                "mandatory_depends_on": "eval:doc.custom_site_pay_type",
+                "insert_after": "custom_site_base_rate",
+            },
+        ],
+    }, update=True)
+    # Hide optional HR/contact details without deleting fields or weakening Company validation.
+    for fieldname in (
+        "employment_details", "exit", "profile_tab", "salutation", "company_details_section",
+        "company_email", "prefered_contact_email", "prefered_email", "unsubscribed",
+        "current_accommodation_type", "permanent_address", "permanent_accommodation_type",
+        "emergency_contact_details", "create_user_automatically", "user_id", "create_user_permission",
+        "health_insurance_section", "family_background", "health_details", "ctc", "payroll_cost_center",
+    ):
+        make_property_setter("Employee", fieldname, "hidden", 1, "Check")
+    make_property_setter("Employee", "create_user_automatically", "default", "1", "Text")
+    # Use the existing company default instead of asking for a separate cost center per worker.
+    make_property_setter("Employee", "payroll_cost_center", "fetch_from", "company.cost_center", "Small Text")
+    make_property_setter("Employee", "payroll_cost_center", "fetch_if_empty", 1, "Check")
+    make_property_setter("Employee", "personal_email", "hidden", 0, "Check")
+    make_property_setter("Employee", "personal_email", "label", N_("Login Email"), "Data")
+    make_property_setter("Employee", "personal_email", "depends_on", "eval:doc.__islocal", "Data")
+    make_property_setter("Employee", "personal_email", "mandatory_depends_on", "eval:doc.__islocal", "Data")
+    make_property_setter("Employee", "personal_email", "description",
+                         N_("A user account is created with this email when you save the new employee."), "Text")
+    # Reuse the standard email field so ERPNext can validate it before inserting the Employee.
+    order = [field.fieldname for field in frappe.get_meta("Employee").fields if field.fieldname != "personal_email"]
+    order.insert(order.index("user_id") + 1, "personal_email")
+    make_property_setter("Employee", None, "field_order", json.dumps(order), "Text", for_doctype=True)
 
 
 def setup_construction_workspace():

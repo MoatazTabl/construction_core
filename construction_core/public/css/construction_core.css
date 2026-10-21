@@ -258,6 +258,75 @@ html.construction-theme[data-theme="dark"] {
     border-color: var(--construction-border);
 }
 
+.construction-theme .grid-field {
+    --fg-color: var(--card-bg);
+    --subtle-fg: var(--construction-tint);
+    --subtle-accent: var(--card-bg);
+    --table-border-color: var(--construction-border);
+}
+
+.construction-theme .grid-field > .control-label {
+    color: var(--construction-heading);
+    font-weight: 600;
+}
+
+.construction-theme .form-grid {
+    border-radius: 12px;
+    box-shadow: var(--construction-shadow);
+}
+
+.construction-theme .grid-heading-row {
+    color: var(--construction-heading);
+    font-weight: 600;
+    border-block-start: 2px solid var(--construction-orange);
+    height: 34px;
+}
+
+.construction-theme .grid-heading-row.with-filter {
+    height: 68px;
+}
+
+.construction-theme .grid-empty {
+    --ink-gray-5: var(--text-muted);
+    height: auto;
+    min-height: 92px;
+    color: var(--text-muted);
+    background: linear-gradient(120deg, var(--construction-tint), var(--card-bg) 70%);
+}
+
+.construction-theme .grid-body .data-row {
+    color: var(--text-color);
+}
+
+.construction-theme .grid-body .grid-row:nth-child(even) {
+    --fg-color: color-mix(in srgb, var(--construction-tint) 35%, var(--card-bg));
+}
+
+.construction-theme .grid-body .editable-row {
+    /* Native editable cells otherwise force a white background in dark mode. */
+    --control-bg: var(--card-bg);
+}
+
+.construction-theme .grid-body .grid-static-col {
+    transition: background-color 180ms ease;
+}
+
+.construction-theme .grid-footer {
+    margin-block-start: 8px;
+    padding: 10px;
+    border: 1px solid var(--construction-border);
+    border-radius: 12px;
+    background: var(--construction-tint);
+}
+
+.construction-theme .grid-add-row:not([data-theme]) {
+    --bt-fill-bg: var(--card-bg);
+    --bt-fill-bg-hover: var(--control-bg);
+    --bt-fill-bg-active: var(--construction-tint);
+    --bt-fg: var(--construction-orange);
+    box-shadow: var(--construction-shadow);
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .construction-home .widget.shortcut-widget-box:hover,
     .construction-home .widget.links-widget-box:hover,

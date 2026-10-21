@@ -24,20 +24,39 @@ after_migrate = "construction_core.setup.after_install"
 
 jinja = {"methods": ["construction_core.printing.construction_print_context"]}
 
-doctype_list_js = {"UOM": "public/js/uom_list.js"}
+update_website_context = "construction_core.branding.update_website_context"
+
+doctype_list_js = {"UOM": "public/js/uom_list.js", "Employee": "public/js/employee_list.js"}
 
 doctype_js = {
+    "Employee": "public/js/employee.js",
     "Project": "public/js/project.js",
     "Purchase Order": "public/js/buying.js",
     "Purchase Invoice": "public/js/buying.js",
 }
 
 doc_events = {
+    "Employee": {
+        "before_validate": "construction_core.overrides.employee.protect_attendance_setup_flags",
+        "before_insert": "construction_core.overrides.employee.enable_employee_user_creation",
+        "validate": [
+            "construction_core.overrides.employee.validate_site_pay",
+            "construction_core.overrides.employee.validate_worker_certificates",
+        ],
+    },
+    "Salary Slip": {
+        "before_validate": "construction_core.overrides.employee.guard_salary_setup",
+    },
     "Item": {
         "before_validate": "construction_core.overrides.item.force_non_stock",
     },
     "Project": {
-        "validate": "construction_core.overrides.project.setup_project_accounting_and_pricing",
+        "validate": [
+            "construction_core.attendance_shifts.protect_project_shift",
+            "construction_core.site_qr.protect_attendance_company",
+            "construction_core.site_qr.validate_site_location",
+            "construction_core.overrides.project.setup_project_accounting_and_pricing",
+        ],
     },
     "Purchase Order": {
         "validate": "construction_core.overrides.buying.validate_project_buying",
@@ -49,6 +68,9 @@ doc_events = {
         "before_submit": "construction_core.overrides.expense_claim.process_seamless_expense_claim",
     },
 }
+
+permission_query_conditions = {"Site Work Session": "construction_core.attendance.session_query_conditions"}
+has_permission = {"Site Work Session": "construction_core.attendance.session_has_permission"}
 # Apps
 # ------------------
 
@@ -78,7 +100,8 @@ doc_events = {
 # ------------------
 
 # include js, css files in header of desk.html
-app_include_css = "/assets/construction_core/css/construction_core.css"
+# Version the plain stylesheet so existing browsers fetch the grid refresh on reload.
+app_include_css = "/assets/construction_core/css/construction_core.css?v=20261021.1"
 # Refresh cached plain scripts when rolling out the print-route correction.
 app_include_js = "/assets/construction_core/js/construction_core.js?v=20261021.2"
 

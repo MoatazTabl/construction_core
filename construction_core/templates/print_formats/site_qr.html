@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="{{ frappe.lang }}" dir="{{ 'rtl' if frappe.lang == 'ar' else 'ltr' }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ project.project_name | e }} — {{ _("Site QR") }}</title>
+    <style>
+        @page { size: A4 portrait; margin: 12mm; }
+        * { box-sizing: border-box; }
+        body { margin: 0; color: #111; background: white; font-family: "DejaVu Sans", sans-serif; text-align: center; }
+        .poster { width: 180mm; margin: 0 auto; }
+        .logo { max-width: 46mm; max-height: 18mm; }
+        h1 { font-size: 22pt; margin: 6mm 0 2mm; }
+        .company { font-size: 11pt; margin: 0 0 2mm; }
+        .qr { display: block; width: 175mm; height: 175mm; margin: 3mm auto; background: white; }
+        p { font-size: 12pt; margin: 3mm 0; }
+        .hint { font-size: 10pt; color: #444; }
+        .print-action { margin: 18px; padding: 10px 24px; cursor: pointer; }
+        @media print { .print-action { display: none; } }
+        @media screen { body { padding: 18px; } .poster { max-width: 100%; } .qr { max-width: 100%; height: auto; } }
+    </style>
+</head>
+<body>
+    {% if not pdf %}<button class="print-action" type="button" onclick="window.print()">{{ _("Print") }}</button>{% endif %}
+    <main class="poster">
+        <img class="logo" src="{{ brand.logo | e }}" alt="{{ brand.company | e }}">
+        <div class="company">{{ brand.company | e }}</div>
+        <h1>{{ project.project_name | e }}</h1>
+        <p>{{ _("Site attendance") }}</p>
+        <img class="qr" src="{{ qr_image | e }}" alt="{{ _("Site attendance QR") }}">
+        <p>{{ _("Scan to check in or check out") }}</p>
+        <p class="hint">{{ _("Use your phone camera. Sign in and allow location access.") }}</p>
+    </main>
+</body>
+</html>

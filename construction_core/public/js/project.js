@@ -1,9 +1,30 @@
 frappe.ui.form.on("Project", {
+    setup: function (frm) {
+        setup_site_map(frm);
+        frm.set_query("employee", "custom_project_employees", () => ({
+            filters: { company: frm.doc.company, status: "Active" },
+        }));
+    },
     refresh: function (frm) {
+        render_site_qr_action(frm);
+        render_site_shift(frm);
+        // The grid creates its help element before form hooks run; reuse it on every refresh.
+        frm.fields_dict.custom_project_employees.grid.wrapper.find(".grid-description").text(__(
+            "Assign active employees from this company. An employee can work on more than one site."
+        )).show();
         frm.construction_cost_chart?.destroy();
         if (frm.is_new()) return;
 
         const project = frm.doc.name;
+        const attendance = frm.fields_dict.custom_site_attendance?.$wrapper;
+        if (attendance) {
+            attendance.empty();
+            frappe.require("/assets/construction_core/js/attendance_management.js").then(() => {
+                if (attendance[0].isConnected && frm.doc.name === project) {
+                    construction_attendance.mount(attendance, {project});
+                }
+            });
+        }
         const dashboard = frm.dashboard.add_section(
             `<p class="text-muted">${__("Loading project costs…")}</p>`,
             __("Project Dashboard")
@@ -103,6 +124,108 @@ frappe.ui.form.on("Project", {
         });
     },
 });
+
+function setup_site_map(frm) {
+    const field = frm.fields_dict.custom_site_location;
+    if (!field) return;
+    // Limit this map instance; other Frappe maps retain their normal drawing tools.
+    field.get_leaflet_controls = function () {
+        return new L.Control.Draw({
+            draw: {marker: {}, polyline: false, polygon: false, circle: false, rectangle: false, circlemarker: false},
+            edit: {featureGroup: this.editableLayers, remove: true},
+        });
+    };
+    field.bind_leaflet_event_listeners = function () {
+        this.bound_event_listeners = true;
+        this.map.on("draw:created", (event) => {
+            this.clear_editable_layers();
+            this.editableLayers.addLayer(event.layer);
+            this.set_value(JSON.stringify(this.editableLayers.toGeoJSON()));
+        });
+        this.map.on("draw:edited draw:deleted", () => {
+            this.set_value(JSON.stringify(this.editableLayers.toGeoJSON()));
+        });
+    };
+}
+
+function render_site_qr_action(frm) {
+    const field = frm.fields_dict.custom_site_qr_actions;
+    if (!field) return;
+    field.$wrapper.empty();
+    if (frm.is_new() || !frm.doc.custom_site_location) {
+        field.$wrapper.append($("<p class='text-muted'>").text(__("Save a site location to create its attendance QR.")));
+        return;
+    }
+    const open = () => {
+        if (frm.is_dirty()) {
+            frappe.msgprint(__("Save your project changes before opening the QR."));
+            return;
+        }
+        show_site_qr(frm);
+    };
+    $("<button class='btn btn-primary' type='button'>").text(__("Site QR")).on("click", open).appendTo(field.$wrapper);
+    frm.add_custom_button(__("Site QR"), open);
+}
+
+async function show_site_qr(frm) {
+    const {message: data} = await frappe.call({
+        method: "construction_core.site_qr.get_site_qr", args: {project: frm.doc.name}, type: "POST", freeze: true,
+    });
+    if (!data) return;
+    const dialog = new frappe.ui.Dialog({title: __("Site QR"), fields: [{fieldtype: "HTML", fieldname: "poster"}]});
+    const body = dialog.fields_dict.poster.$wrapper;
+    $("<h4>").text(frm.doc.project_name).appendTo(body);
+    $("<img>").attr({src: data.qr_image, alt: __("Site attendance QR")}).css({display: "block", width: "100%", maxWidth: "340px", margin: "12px auto"}).appendTo(body);
+    $("<p class='text-muted'>").text(__("Scan with your phone camera to sign in and record site attendance." )).appendTo(body);
+    const url = (method, extra = {}) => "/api/method/construction_core.site_qr." + method + "?" + new URLSearchParams({project: frm.doc.name, ...extra});
+    const actions = $("<div class='d-flex flex-wrap' style='gap:8px'>").appendTo(body);
+    [[__("Open"), data.url], [__("Download PDF"), url("download_site_qr", {format: "pdf"})],
+        [__("Download QR"), url("download_site_qr", {format: "svg"})], [__("Print"), url("print_site_qr")]].forEach(([label, href]) => {
+        $("<a class='btn btn-default' target='_blank' rel='noopener'>").text(label).attr("href", href).appendTo(actions);
+    });
+    if (data.can_replace) {
+        $("<button type='button' class='btn btn-link text-danger mt-3'>").text(__("Replace QR")).appendTo(body).on("click", () => {
+            frappe.confirm(__("Replace this site's QR? Previous posters will stop working."), async () => {
+                await frappe.call({method: "construction_core.site_qr.replace_site_qr", args: {project: frm.doc.name}, type: "POST", freeze: true});
+                dialog.hide();
+                show_site_qr(frm);
+            });
+        });
+    }
+    dialog.show();
+}
+
+async function render_site_shift(frm) {
+    const wrapper = frm.fields_dict.custom_site_shift_summary?.$wrapper;
+    if (!wrapper || frm.is_new()) return;
+    const project = frm.doc.name;
+    const {message: plan} = await frappe.call({method: "construction_core.attendance_shifts.get_project_shift", args: {project}});
+    if (!plan || frm.doc.name !== project || !wrapper[0].isConnected) return;
+    wrapper.empty();
+    $("<p class='text-muted'>").text(plan.shift
+        ? __("Planned shift: {0}–{1} · Allowed delay: {2} min.", [plan.start_time, plan.end_time, plan.grace_minutes])
+        : __("No site shift set. Employee default shifts apply when available.")).appendTo(wrapper);
+    if (!plan.can_manage) return;
+    $("<button class='btn btn-default btn-sm mb-3' type='button'>").text(__("Set planned shift")).appendTo(wrapper).on("click", () => {
+        if (frm.is_dirty()) { frappe.msgprint(__("Save the project before changing its planned shift.")); return; }
+        const dialog = new frappe.ui.Dialog({title: __("Set planned shift"), fields: [
+            {fieldname: "use_employee_default", fieldtype: "Check", label: __("Use employee default shift"), default: 0},
+            {fieldname: "start_time", fieldtype: "Time", label: __("Shift starts"), default: plan.start_time || "08:00:00", depends_on: "eval:!doc.use_employee_default", mandatory_depends_on: "eval:!doc.use_employee_default"},
+            {fieldname: "end_time", fieldtype: "Time", label: __("Shift ends"), default: plan.end_time || "17:00:00", depends_on: "eval:!doc.use_employee_default", mandatory_depends_on: "eval:!doc.use_employee_default"},
+            {fieldname: "grace_minutes", fieldtype: "Int", label: __("Allowed delay (minutes)"), default: plan.grace_minutes ?? 15, depends_on: "eval:!doc.use_employee_default"},
+        ], primary_action_label: __("Save shift"), async primary_action(values) {
+            dialog.disable_primary_action();
+            try {
+                await frappe.call({method: "construction_core.attendance_shifts.set_project_shift", type: "POST", args: {
+                    project, start_time: values.use_employee_default ? "" : values.start_time,
+                    end_time: values.use_employee_default ? "" : values.end_time, grace_minutes: values.grace_minutes,
+                }, freeze: true});
+                dialog.hide(); frm.reload_doc();
+            } finally { dialog.enable_primary_action(); }
+        }});
+        dialog.show();
+    });
+}
 
 function render_project_cost_dashboard(frm, data, dashboard) {
     const escape = (value) => frappe.utils.escape_html(String(value ?? ""));

@@ -1,0 +1,37 @@
+{
+ "doctype": "DocType",
+ "name": "Site Attendance QR",
+ "module": "Construction Core",
+ "autoname": "field:project",
+ "engine": "InnoDB",
+ "track_changes": 1,
+ "field_order": [
+  "project",
+  "token",
+  "token_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "project",
+   "fieldtype": "Link",
+   "options": "Project",
+   "label": "Project",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "token",
+   "fieldtype": "Password",
+   "label": "QR Token",
+   "reqd": 1
+  },
+  {
+   "fieldname": "token_hash",
+   "fieldtype": "Data",
+   "label": "QR Token Hash",
+   "reqd": 1,
+   "unique": 1
+  }
+ ],
+ "permissions": []
+}

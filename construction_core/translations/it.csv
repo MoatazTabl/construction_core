@@ -1,21 +1,50 @@
+1 means the normal rate; 1.5 means one and a half times the normal rate.,1 indica la tariffa ordinaria; 1.5 indica una volta e mezza la tariffa ordinaria.
+A project with recorded attendance cannot change company. Create a new project instead.,Un progetto con presenze registrate non può cambiare azienda. Crea un nuovo progetto.
+A selected visit is already checked out. Refresh the list.,Una presenza selezionata ha già un’uscita registrata. Aggiorna l’elenco.
 A transaction reference is required for a bank payment.,Per un pagamento bancario è richiesto un riferimento della transazione.
+A user account is created with this email when you save the new employee.,"Quando si salva il nuovo dipendente, viene creato un account utente con questa email."
+A valid GPS location with accuracy of 50 metres or better is required. Retry outside.,È richiesta una posizione GPS valida con precisione di 50 metri o migliore. Riprova all’aperto.
 A valid payment amount and request ID are required.,Sono richiesti un importo di pagamento valido e un identificativo della richiesta.
 Accounts & Payments,Contabilità e pagamenti
+Active,Attivo
+Actual attendance cannot be in the future.,Le presenze effettive non possono essere nel futuro.
+Actual finish,Fine effettiva
+Actual finishing time,Orario di fine effettivo
+Actual start,Inizio effettivo
+Add each certificate with its issue and expiry dates.,Aggiungere ogni certificato con le date di rilascio e scadenza.
+Add missed attendance,Aggiungi presenza mancante
 Advance Applied,Anticipo applicato
 Agreed Site Rate,Prezzo concordato per il cantiere
 All Costs,Tutti i costi
 "All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read.","Tutti gli importi sono espressi in {0}. Gli acquisti includono imposte, sconti e arrotondamenti; le spese riportano gli importi approvati. Sono incluse le fatture confermate non pagate, al netto dei resi. Le righe dei materiali riportano i valori al netto delle imposte. I totali riflettono i documenti che puoi consultare."
 Allocated Amount,Importo allocato
+"Allow location access in your browser, then retry.","Consenti l’accesso alla posizione nel browser, poi riprova."
+Allowed Distance (metres),Distanza consentita (metri)
 Allowed Site Materials,Materiali consentiti in cantiere
+Allowed delay (minutes),Tolleranza di ritardo (minuti)
+Already registered? Sign in,Già registrato? Accedi
 Amount,Importo
 Amount Due,Importo da pagare
 Amount Paid,Importo pagato
 Amount Paid on the Spot,Importo pagato subito
 Amount Received,Importo ricevuto
+An active employee profile for this company is required. Contact your employer.,È richiesto un profilo dipendente attivo di questa azienda. Contatta il datore di lavoro.
+Another browser is registered to you. Ask your employer to reset your attendance device.,Un altro browser è già registrato a tuo nome. Chiedi al datore di lavoro di reimpostare il dispositivo presenze.
 Approval Status,Stato approvazione
+Assign active employees from this company. An employee can work on more than one site.,Assegnare dipendenti attivi di questa azienda. Un dipendente può lavorare in più cantieri.
 Assigned Employees,Dipendenti assegnati
+Assigned employees must be active and belong to the project company.,I dipendenti assegnati devono essere attivi e appartenere all’azienda del progetto.
+Attendance Device,Dispositivo presenze
+Attendance Registration,Registrazione presenze
+Attendance Request ID,ID richiesta presenze
+Attendance could not be loaded. Check your project access and retry.,Impossibile caricare le presenze. Verifica l’accesso al progetto e riprova.
+Attendance could not be saved. Check your connection and retry.,Impossibile salvare la presenza. Controlla la connessione e riprova.
+Attendance is busy. Retry to record your time.,Il sistema presenze è occupato. Riprova per registrare l’orario.
+Attendance radius must be a positive whole number of meters.,Il raggio delle presenze deve essere un numero intero positivo di metri.
 Average Unit Cost,Costo medio unitario
 Bag,Sacco
+Base Rate,Tariffa base
+"Birth date must be before joining date, and joining date cannot be in the future.",La data di nascita deve precedere la data di assunzione e la data di assunzione non può essere futura.
 Bought By,Acquistato da
 Bought By must be an active employee of the invoice company.,L'acquirente deve essere un dipendente attivo dell'azienda indicata in fattura.
 Box,Scatola
@@ -24,9 +53,43 @@ Buyer Name,Nome dell'acquirente
 Cancelled,Annullato
 Category,Categoria
 Centimeter,Centimetro
+Certificate Name,Nome del certificato
+Certificates,Certificati
 Chart of Accounts,Piano dei conti
+Check In,Registra entrata
+Check Out,Registra uscita
+Check in with your registered browser before checking out.,"Registra prima l’entrata con il browser registrato, poi l’uscita."
+"Check your email to finish setting up your account, or sign in if already registered.","Controlla la tua email per completare l’account, oppure accedi se sei già registrato."
+"Check your email to set your password. If you already have an account, sign in or reset your password.","Controlla la tua email per impostare la password. Se hai già un account, accedi o reimposta la password."
+Check-in GPS Accuracy (metres),Precisione GPS entrata (metri)
+Check-in Latitude,Latitudine entrata
+Check-in Longitude,Longitudine entrata
+Check-in Source,Origine entrata
+Check-out GPS Accuracy (metres),Precisione GPS uscita (metri)
+Check-out Latitude,Latitudine uscita
+Check-out Longitude,Longitudine uscita
+Check-out Source,Origine uscita
+Check-out cannot be before check-in.,L’uscita non può precedere l’entrata.
+Checked in,Entrata registrata
+Checking your location…,Verifica della posizione…
+Checkout Request ID,ID richiesta uscita
+Choose Male or Female.,Scegli Maschio o Femmina.
+Choose PDF or SVG for the QR download.,Scegli PDF o SVG per scaricare il QR.
+Choose a valid attendance date range.,Scegli un intervallo di date valido per le presenze.
+Choose an active employee from this project's company.,Scegli un dipendente attivo dell’azienda di questo progetto.
+Choose how the base rate is measured. Leave blank if site pay is not configured.,Scegliere l’unità della tariffa base. Lasciare vuoto se la retribuzione in cantiere non è configurata.
+Choose one site location on the map.,Scegli una sola posizione del cantiere sulla mappa.
+Choose valid attendance filters.,Scegli filtri validi per le presenze.
+Choose valid shift start and end times.,Scegli orari validi di inizio e fine turno.
 Claimed Amount,Importo richiesto
+Closed,Chiuso
+Company,Azienda
+Complete and confirm this employee's pay setup before calculating salary.,Completa e conferma la configurazione retributiva di questo dipendente prima di calcolare lo stipendio.
+Complete the employee's pay details and confirm setup before calculating salary.,Completa i dati retributivi del dipendente e conferma la configurazione prima di calcolare lo stipendio.
+Completed On,Completato il
 Confirm & Submit Payment,Conferma e registra il pagamento
+Confirm checkout,Conferma uscita
+Confirm employee setup,Conferma configurazione dipendente
 Construction Core,Gestione costruzioni
 Construction Expense Voucher,Giustificativo spese di cantiere
 Construction Hub,Centro costruzioni
@@ -43,23 +106,53 @@ Cost Centers,Centri di costo
 Cost Type,Tipo di costo
 "Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.","I costi includono le fatture confermate, al netto dei resi. I totali degli acquisti includono le imposte; le righe dei materiali sono al netto delle imposte. Sono incluse le fatture non pagate. Gli acquisti in bozza sono elencati separatamente dai costi registrati."
 Create,Crea
+Create Employee Account,Crea account dipendente
+Create account and email setup link,Crea account e invia il link di configurazione
 Credit / adjustment,Credito / rettifica
 Credits / Adjustments,Note di credito / Rettifiche
 Cubic Meter,Metro cubo
 Currency,Valuta
+Currently on site: {0} · Matching visits: {1},Attualmente in cantiere: {0} · Presenze corrispondenti: {1}
+Daily,Giornaliera
 Dashboard,Cruscotto
 Date,Data
+Date of Birth,Data di nascita
+Date of Joining,Data di assunzione
 Day,Giorno
 Debit Note Issued,Nota di debito emessa
 Default Unit,Unità predefinita
 Description,Descrizione
+Device Token Hash,Hash del token dispositivo
+Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,Dispositivo reimpostato. Il dipendente può registrare l’entrata con un altro browser. Il datore di lavoro deve prima chiudere eventuali presenze aperte.
 Document,Documento
 Document Type,Tipo di documento
+Download PDF,Scarica PDF
+Download QR,Scarica QR
 Draft,Bozza
 Due Date,Data di scadenza
+Duration (hours),Durata (ore)
 Employee,Dipendente
 Employee Name,Nome del dipendente
+Employee Profiles,Profili dipendenti
+Employee Worker Certificate,Certificato del dipendente
+Employee profile was not found.,Profilo dipendente non trovato.
+Employee {0} is already assigned to this project.,Il dipendente {0} è già assegnato a questo progetto.
+Employee {0} needs setup,Il dipendente {0} richiede la configurazione
+Employees,Dipendenti
+Employees must be within this distance of the pin to record attendance.,I dipendenti devono trovarsi entro questa distanza dal segnaposto per registrare la presenza.
+Employer Entry,Inserimento del datore di lavoro
+End now,Termina ora
+End shift,Termina turno
+End your visit at {0} and check in at {1} now?,Terminare la presenza in {0} e registrare l’entrata in {1} ora?
+Enter a reason for resetting the attendance device.,Inserisci il motivo della reimpostazione del dispositivo presenze.
+Enter a valid actual attendance date and time.,Inserisci una data e un orario di presenza effettiva validi.
+Enter a valid employee name.,Inserisci un nome dipendente valido.
 Enter an amount greater than zero and no more than the amount due.,Inserisci un importo maggiore di zero e non superiore all'importo da pagare.
+Enter an attendance correction reason of up to 1000 characters.,"Inserisci un motivo per la correzione delle presenze, fino a 1000 caratteri."
+Enter one valid login email address.,Inserisci un solo indirizzo email di accesso valido.
+"Enter the employee's pay type, base rate, and overtime multiplier first.","Inserisci prima il tipo di retribuzione, la tariffa base e il moltiplicatore degli straordinari del dipendente."
+Enter valid birth and joining dates.,Inserisci date di nascita e assunzione valide.
+Enter your personal details. Your employer will complete your pay setup.,Inserisci i tuoi dati personali. Il datore di lavoro completerà la configurazione retributiva.
 Estimated Budget,Budget stimato
 Estimated Max Qty,Quantità massima stimata
 Estimated Project Cost (Budget),Costo stimato del progetto (budget)
@@ -72,32 +165,49 @@ Expense Claim,Nota spese
 Expense Report,Report delle spese
 Expense recorded & paid ({0}),Spesa registrata e pagata ({0})
 Expenses,Spese
+Expiry Date,Data di scadenza
+Female,Femmina
 Final Total,Totale finale
 "Final total after tax, discounts and rounding, less payments and applied credits.","Totale finale dopo imposte, sconti e arrotondamenti, al netto dei pagamenti e dei crediti applicati."
+First Name,Nome
 From Date,Dalla data
 From Date cannot be after To Date.,La data iniziale non può essere successiva alla data finale.
 Full Expense Report,Report completo delle spese
 Full Materials Report,Report completo dei materiali
+Gender,Genere
+General Attendance,Presenze generali
 General Ledger,Libro mastro
 Hour,Ora
+Hourly,Oraria
+Invalid attendance action. Refresh and try again.,Azione presenze non valida. Aggiorna la pagina e riprova.
 Invoice / Payment History,Fattura / cronologia pagamenti
 Invoice Discount Included,Sconto fattura già incluso
 Invoice Taxes & Adjustments,Imposte e rettifiche della fattura
 Invoice submitted,Fattura confermata
 Is Paid (Paid on the Spot),Pagato (pagamento immediato)
 Is Your Company Address,È l'indirizzo della tua azienda
+Issue Date,Data di rilascio
 Item Groups,Gruppi di articoli
 Item Prices,Prezzi degli articoli
 Items & Materials,Articoli e materiali
 Items / Materials,Articoli / materiali
 Kg,Chilogrammo
 Kilogram,Chilogrammo
+Last Name,Cognome
+Late allowance must be a non-negative whole number of minutes.,La tolleranza di ritardo deve essere un numero intero di minuti non negativo.
 Latest 20 expense lines. Open the report for the full history.,Ultime 20 righe di spesa. Apri il report per consultare la cronologia completa.
 Latest 20 transaction lines.,Ultime 20 righe di movimento.
 Litre,Litro
+Loading attendance…,Caricamento presenze…
 Loading payment history…,Caricamento della cronologia pagamenti…
 Loading project costs…,Caricamento dei costi del progetto…
 Loading purchases…,Caricamento degli acquisti…
+Location check timed out. Move outdoors and retry.,Tempo scaduto per la verifica della posizione. Vai all’aperto e riprova.
+Location confirmed.,Posizione confermata.
+Location is checked only when you record attendance.,La posizione viene verificata solo quando registri la presenza.
+Location is unavailable in this browser. Use HTTPS and enable location access.,Posizione non disponibile in questo browser. Usa HTTPS e abilita l’accesso alla posizione.
+Login Email,Email di accesso
+Male,Maschio
 Material,Materiale
 Material / Item,Materiale / articolo
 Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.,Il materiale <b>{0}</b> non è nell'elenco dei materiali consentiti per il cantiere <b>{1}</b>.
@@ -112,19 +222,45 @@ Materials Report,Report dei materiali
 Meter,Metro
 Metric Ton,Tonnellata metrica
 Millimeter,Millimetro
+Monthly,Mensile
 Monthly Spending — Latest 12 Active Months,Spese mensili — Ultimi 12 mesi con movimenti
 Must be Whole Number,Solo numeri interi
+Needs Employer Review,Da verificare dal datore di lavoro
+Needs employer review,Da verificare dal datore di lavoro
+Needs setup,Da configurare
 Net Quantity,Quantità netta
+"New crew assignments require an active, open project.",Le nuove assegnazioni del personale richiedono un progetto attivo e aperto.
+"New worker: complete pay details, then confirm employee setup.","Nuovo lavoratore: completa i dati retributivi, poi conferma la configurazione del dipendente."
+Next,Avanti
+No attendance matches these filters.,Nessuna presenza corrisponde a questi filtri.
 No budget set,Nessun budget impostato
 No material purchases for this project.,Nessun acquisto di materiali per questo progetto.
+No site attendance recorded yet.,Nessuna presenza registrata in cantiere.
+No site shift set. Employee default shifts apply when available.,"Nessun turno impostato per il cantiere. Si applicano i turni predefiniti dei dipendenti, se disponibili."
 No spending recorded yet.,Nessuna spesa ancora registrata.
 No submitted costs for this project.,Nessun costo confermato per questo progetto.
 No submitted material purchases for this project.,Nessun acquisto di materiali confermato per questo progetto.
 "No submitted, approved expense claims for this project.",Nessuna nota spese confermata e approvata per questo progetto.
 Nos,Pezzo
+Not in assigned crew,Non nella squadra assegnata
+Nothing is confirmed until a saved time appears. Retry if needed.,La registrazione è confermata solo quando appare l’orario salvato. Riprova se necessario.
+One or more attendance visits no longer exist. Refresh the list.,Una o più presenze non esistono più. Aggiorna l’elenco.
+Only an authorized manager can replace the site QR code.,Solo un responsabile autorizzato può sostituire il QR del cantiere.
+Only an authorized project manager can correct attendance.,Solo un responsabile di progetto autorizzato può correggere le presenze.
+Only an authorized project manager can set planned shifts.,Solo un responsabile di progetto autorizzato può impostare i turni previsti.
+Only an employee manager can confirm employee setup.,Solo un responsabile del personale può confermare la configurazione del dipendente.
+Only an employee manager can reset attendance devices.,Solo un responsabile del personale può reimpostare i dispositivi presenze.
+Open,Apri
 Open Payment Entry,Apri la registrazione del pagamento
+Open Site QR once before printing or downloading it.,"Apri prima il QR del cantiere, poi stampalo o scaricalo."
+Open for over 12 hours,Aperta da oltre 12 ore
+Open the attendance page again to register this browser.,Riapri la pagina presenze per registrare questo browser.
+Open visits only,Solo presenze aperte
+Original Check In,Entrata originale
+Original Check Out,Uscita originale
 Other adjustments / unavailable payment details,Altre rettifiche / dettagli di pagamento non disponibili
 Overdue,Scaduto
+Overtime Multiplier,Moltiplicatore degli straordinari
 Page,Pagina
 Paid,Pagato
 Paid From,Pagato da
@@ -134,6 +270,7 @@ Paid From Account (Cash / Bank / Custody),Conto di pagamento (cassa / banca / an
 Paid To,Pagato a
 Pair,Paio
 Partly Paid,Parzialmente pagato
+Pay Type,Tipo di retribuzione
 Payment,Pagamento
 Payment Allocation,Allocazione del pagamento
 Payment Date,Data di pagamento
@@ -155,17 +292,28 @@ Payments,Pagamenti
 Payments & History,Pagamenti e cronologia
 Payments Made,Pagamenti effettuati
 Piece,Pezzo
+Place one pin at the site entrance. Save before opening the site QR.,Posiziona un solo segnaposto all’ingresso del cantiere. Salva prima di aprire il QR del cantiere.
+Planned End,Fine prevista
+Planned Late Allowance (minutes),Tolleranza di ritardo prevista (minuti)
+Planned Shift,Turno previsto
+Planned Start,Inizio previsto
+Planned shift: {0}–{1} · Allowed delay: {2} min.,Turno previsto: {0}–{1} · Tolleranza di ritardo: {2} min.
+Planned: {0}–{1} · {2} min allowance,Previsto: {0}–{1} · Tolleranza di {2} min
 Please select a Construction Site (Project) first.,Seleziona prima un cantiere (progetto).
 Please select a project.,Seleziona un progetto.
 Please select the employee who bought these materials (Bought By).,Seleziona il dipendente che ha acquistato questi materiali (Acquistato da).
+Please wait…,Attendere…
 Prepared On,Preparato il
+Previous,Indietro
 Price Lists,Listini prezzi
+Print,Stampa
 Project,Progetto
 Project Allowed Item,Materiale consentito del progetto
 Project Cost Detail,Dettaglio dei costi del progetto
 Project Cost Report,Report dei costi del progetto
 Project Dashboard,Cruscotto del progetto
 Project Employee,Dipendente del progetto
+Project Name,Nome progetto
 Project Start Date,Data di inizio del progetto
 Project Team,Team del progetto
 Project Types,Tipi di progetto
@@ -180,9 +328,15 @@ Purchase Unit,Unità di acquisto
 Purchase payments could not be loaded.,Impossibile caricare i pagamenti degli acquisti.
 "Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows.","I totali degli acquisti includono imposte, sconti e arrotondamenti, al netto dei resi. Sono incluse le fatture confermate non pagate. I totali si riferiscono alle righe stampate."
 Purchasing,Acquisti
+QR,QR
+QR Token,Token QR
+QR Token Hash,Hash del token QR
 Quantity,Quantità
 Quantity (net of returns),Quantità (al netto dei resi)
 Quick payments require a submitted supplier invoice.,Per i pagamenti rapidi è necessaria una fattura fornitore confermata.
+"Rate per hour, day, or month in the company currency.","Tariffa oraria, giornaliera o mensile nella valuta aziendale."
+Ready to check in,Pronto per registrare l’entrata
+Reason,Motivo
 Recent Costs,Costi recenti
 Record Payment,Registra pagamento
 Record Site Expense (Auto-Approved & Paid),Registra spesa di cantiere (approvata e pagata automaticamente)
@@ -190,27 +344,78 @@ Record Supplier Payment,Registra pagamento al fornitore
 Recorded Cost,Costo registrato
 Recording payment…,Registrazione del pagamento…
 Reference Date,Data del riferimento
+Refresh,Aggiorna
+Registered through site QR,Registrato tramite QR del cantiere
+Registration email could not be sent. Ask your employer to check outgoing email settings.,Impossibile inviare l’email di registrazione. Chiedi al datore di lavoro di verificare la posta in uscita.
 Reimbursed Amount,Importo rimborsato
 Remaining Balance,Saldo residuo
 Remaining Budget,Budget residuo
 Remaining to Pay,Importo residuo da pagare
+Replace QR,Sostituisci QR
+Replace this site's QR? Previous posters will stop working.,Sostituire il QR di questo cantiere? I poster precedenti non saranno più validi.
 Reports,Report
 Required By,Richiesto entro
+Reset,Reimposta
+Reset Reason,Motivo della reimpostazione
+Reset attendance device,Reimposta dispositivo presenze
+Retry,Riprova
 Return,Reso
+Revoked,Revocato
+Revoked At,Revocato il
+Revoked By,Revocato da
 Roll,Rotolo
 Rounding Adjustment,Arrotondamento
 Sanctioned Amount,Importo approvato
 Save & Pay Now,Salva e paga ora
+Save a site location before opening its QR code.,Salva la posizione del cantiere prima di aprire il relativo QR.
+Save a site location to create its attendance QR.,Salva la posizione del cantiere per creare il QR delle presenze.
+Save attendance,Salva presenza
+Save shift,Salva turno
+Save the employee's pay details first.,Salva prima i dati retributivi del dipendente.
+Save the project before changing its planned shift.,Salva il progetto prima di modificarne il turno previsto.
+Save your project changes before opening the QR.,Salva le modifiche al progetto prima di aprire il QR.
+Saved at {0}.,Salvato alle {0}.
+Scan the QR for your current site to check out.,Scansiona il QR del cantiere attuale per registrare l’uscita.
+Scan to check in or check out,Scansiona per registrare entrata o uscita
+Scan with your phone camera to sign in and record site attendance.,Scansiona con la fotocamera del telefono per accedere e registrare la presenza in cantiere.
+Select,Seleziona
+"Select Hourly, Daily, or Monthly as the Site Pay type.","Selezionare Oraria, Giornaliera o Mensile come tipo di retribuzione in cantiere."
 Select an enabled cash or bank account belonging to the invoice company.,Seleziona un conto cassa o bancario abilitato dell'azienda indicata in fattura.
 Select an enabled payment method.,Seleziona un metodo di pagamento abilitato.
+Select between 1 and 100 attendance visits.,Seleziona da 1 a 100 presenze.
+Select open visits,Seleziona presenze aperte
+Select visit for {0},Seleziona la presenza di {0}
 Set,Set
+Set planned shift,Imposta turno previsto
+Shift ends,Fine turno
+Shift start and end times must be different.,Gli orari di inizio e fine turno devono essere diversi.
+Shift starts,Inizio turno
+Sign In,Accedi
+Sign Out,Esci
+Sign in before recording attendance.,Accedi prima di registrare la presenza.
+Sign in to record attendance.,Accedi per registrare la presenza.
+"Sign in with your employee account, or create one on your first visit.",Accedi con il tuo account dipendente o creane uno al primo accesso.
+Site & Team,Cantiere e squadra
+Site Attendance,Presenze in cantiere
+Site Attendance QR,QR presenze in cantiere
 Site Expenses,Spese di cantiere
+Site Location,Posizione del cantiere
+Site Location & QR,Posizione del cantiere e QR
 Site Materials & Pricing,Materiali e prezzi del cantiere
+Site Pay,Retribuzione in cantiere
+Site Pay base rate must be a positive number.,La tariffa base della retribuzione in cantiere deve essere un numero positivo.
+Site Pay overtime multiplier must be a number of at least 1.,Il moltiplicatore degli straordinari in cantiere deve essere un numero maggiore o uguale a 1.
 Site Payment Request,Richiesta di pagamento del cantiere
+Site QR,QR del cantiere
+Site Shift,Turno del cantiere
+Site Work Session,Presenza in cantiere
+Site attendance,Presenze in cantiere
+Site attendance QR,QR presenze in cantiere
 Sites (Projects),Cantieri (progetti)
 Some payment details are restricted by your permissions. The amount due is the current invoice balance.,Alcuni dettagli di pagamento non sono accessibili con i tuoi permessi. L'importo da pagare corrisponde al saldo attuale della fattura.
 Square Meter,Metro quadrato
 Status,Stato
+Still checked in,Entrata ancora aperta
 Stock Unit,Unità di magazzino
 Submit this invoice to record later or partial payments.,Conferma questa fattura per registrare pagamenti successivi o parziali.
 Submit this invoice to start its payment history.,Conferma questa fattura per avviare la cronologia pagamenti.
@@ -224,16 +429,33 @@ Tasks,Attività
 Tax ID,Partita IVA / Codice fiscale
 Taxes & Charges,Imposte e oneri
 Taxes & Total,Imposte e totale
+The old browser will be revoked. Use the replacement phone or clear this site's browser data before checking in again.,Il vecchio browser verrà revocato. Usa il nuovo telefono o cancella i dati di questo sito nel browser prima di registrare nuovamente l’entrata.
+The planned shift was not found. Ask your employer to set it again.,Turno previsto non trovato. Chiedi al datore di lavoro di impostarlo nuovamente.
+The site's company changed. Refresh and contact your employer.,L’azienda del cantiere è cambiata. Aggiorna la pagina e contatta il datore di lavoro.
+There is no open visit to check out or transfer.,Non c’è una presenza aperta da chiudere o trasferire.
+This attendance overlaps another visit for the employee.,Questa presenza si sovrappone a un’altra presenza del dipendente.
+This attendance request was already used. Refresh and try again.,Questa richiesta presenze è già stata utilizzata. Aggiorna la pagina e riprova.
+This browser is registered to another employee.,Questo browser è registrato a un altro dipendente.
+This browser registration was revoked. Contact your employer.,La registrazione di questo browser è stata revocata. Contatta il datore di lavoro.
 This invoice has no amount due.,Questa fattura non presenta importi da pagare.
 This invoice is on hold.,Questa fattura è sospesa.
 This invoice requires the standard payment form.,Questa fattura richiede il modulo di pagamento standard.
 This payment request was already used. Reload the invoice before making another payment.,Questa richiesta di pagamento è già stata utilizzata. Ricarica la fattura prima di effettuare un altro pagamento.
+This saved shift has changed. Ask your HR manager to review it.,Questo turno salvato è cambiato. Chiedi al responsabile del personale di verificarlo.
+This site QR code is invalid or has been replaced.,Questo QR del cantiere non è valido o è stato sostituito.
+This site has no attendance location. Contact your employer.,Questo cantiere non ha una posizione per le presenze. Contatta il datore di lavoro.
+This site is closed for attendance.,Questo cantiere non accetta presenze.
+This site is closed for check-in. Contact your employer.,Questo cantiere non accetta entrate. Contatta il datore di lavoro.
+This site is not accepting attendance. Contact your employer.,Questo cantiere non accetta presenze. Contatta il datore di lavoro.
 To Date,Alla data
+Today's visits,Presenze di oggi
 Tonne,Tonnellata
 Total,Totale
 Total Recorded Cost,Costo totale registrato
 Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.,I totali includono le imposte. Apri una fattura per consultarne la cronologia pagamenti. Le fatture condivise mostrano il saldo dell'intera fattura.
 Transaction Reference,Riferimento della transazione
+Transfer,Trasferimento
+Transfer to this site,Trasferisciti a questo cantiere
 Type,Tipo
 UOM,Unità
 Unit,Unità
@@ -243,14 +465,40 @@ Unit Price,Prezzo unitario
 Units,Unità
 Units of Measure,Unità di misura
 Unpaid,Non pagato
+Use Confirm employee setup to change the review status.,Usa Conferma configurazione dipendente per cambiare lo stato di verifica.
+Use Set Planned Shift to change the project's shift.,Usa Imposta turno previsto per modificare il turno del progetto.
+Use employee default shift,Usa turno predefinito del dipendente
+Use the Site QR action to change this record.,Usa l’azione QR del cantiere per modificare questo record.
+Use the attendance actions to change this record.,Usa le azioni presenze per modificare questo record.
 "Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries.","Usa il report dei costi per filtrare per data, stampare o esportare tutte le righe di movimento. Usa il libro mastro per le registrazioni contabili contabilizzate."
+Use the email link to set your password before recording attendance.,Usa il link nell’email per impostare la password prima di registrare la presenza.
+Use the site registration page to change this record.,Usa la pagina di registrazione del cantiere per modificare questo record.
 "Use the standard Payment Entry for currency conversion, payment terms, or withholding.","Usa la registrazione di pagamento standard per conversioni di valuta, condizioni di pagamento o ritenute."
 Use the standard Payment Entry for this payment's allocations or deductions.,Usa la registrazione di pagamento standard per le allocazioni o le detrazioni di questo pagamento.
 Use the standard Payment Entry to pay from an account with a different currency.,Usa la registrazione di pagamento standard per pagare da un conto in una valuta diversa.
+Use your phone camera. Sign in and allow location access.,Usa la fotocamera del telefono. Accedi e consenti l’accesso alla posizione.
+User,Utente
+We will email a link to verify your address and set your password.,Ti invieremo un link via email per verificare l’indirizzo e impostare la password.
 Week,Settimana
+Welcome to site attendance,Benvenuto alle presenze in cantiere
 What was this expense for?,Per cosa è stata sostenuta questa spesa?
 Whole numbers only,Solo numeri interi
+Worker Certificates,Certificati dei lavoratori
 Write-off,Stralcio
+You are already checked in at this site.,La tua entrata in questo cantiere è già registrata.
+You are already checked in. Check out or transfer to another site.,La tua entrata è già registrata. Registra l’uscita o trasferisciti a un altro cantiere.
+You are already signed in. Use your existing employee account.,Hai già effettuato l’accesso. Usa il tuo account dipendente esistente.
+You are outside this site's attendance area. Move closer and retry.,Sei fuori dall’area presenze del cantiere. Avvicinati e riprova.
+You do not have permission to view site attendance.,Non hai il permesso di visualizzare le presenze in cantiere.
+You do not have permission to view this project's attendance.,Non hai il permesso di visualizzare le presenze di questo progetto.
+Your employee account belongs to another company.,Il tuo account dipendente appartiene a un’altra azienda.
+Your employee account is inactive. Contact your employer.,Il tuo account dipendente non è attivo. Contatta il datore di lavoro.
+Your employee registration needs employer review.,La tua registrazione come dipendente richiede la verifica del datore di lavoro.
+Your location could not be found. Enable GPS and retry.,Impossibile trovare la posizione. Abilita il GPS e riprova.
+Your location reading has expired. Retry to get a fresh location.,La lettura della posizione è scaduta. Riprova per rilevare una nuova posizione.
+Your time will be recorded at {0}.,L’orario sarà registrato per {0}.
 {0} submitted invoices · {1} approved expense claims,{0} fatture confermate · {1} note spese approvate
+{0} · since {1},{0} · dalle {1}
+{0}–{1} of {2},{0}–{1} di {2}
 ⚡ Log Site Expense,⚡ Registra spesa di cantiere
 🧱 Buy Site Materials,🧱 Acquista materiali per il cantiere

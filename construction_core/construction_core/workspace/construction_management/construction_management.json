@@ -9,7 +9,7 @@
  "standard": 1,
  "type": "Workspace",
  "sequence_id": 1,
- "content": "[{\"type\":\"header\",\"data\":{\"text\":\"Construction Hub\",\"level\":2,\"col\":12}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sites (Projects)\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Site Expenses\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Items / Materials\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Invoices\",\"col\":3}},{\"type\":\"spacer\",\"data\":{\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Projects\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Expenses\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Items & Materials\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Purchasing\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Accounts & Payments\",\"col\":4}}]",
+ "content": "[{\"type\":\"header\",\"data\":{\"text\":\"Construction Hub\",\"level\":2,\"col\":12}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Sites (Projects)\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Site Expenses\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Items / Materials\",\"col\":3}},{\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Purchase Invoices\",\"col\":3}},{\"type\":\"spacer\",\"data\":{\"col\":12}},{\"type\":\"card\",\"data\":{\"card_name\":\"Projects\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Employees\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Expenses\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Items & Materials\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Purchasing\",\"col\":4}},{\"type\":\"card\",\"data\":{\"card_name\":\"Accounts & Payments\",\"col\":4}}]",
  "shortcuts": [
   {
    "label": "Sites (Projects)",
@@ -71,6 +71,24 @@
    "link_type": "Report",
    "link_to": "Project Cost Detail",
    "is_query_report": 1
+  },
+  {
+   "type": "Card Break",
+   "label": "Employees",
+   "icon": "users",
+   "link_count": 2
+  },
+  {
+   "type": "Link",
+   "label": "Employee Profiles",
+   "link_type": "DocType",
+   "link_to": "Employee"
+  },
+  {
+   "type": "Link",
+   "label": "General Attendance",
+   "link_type": "Page",
+   "link_to": "general-attendance"
   },
   {
    "type": "Card Break",

@@ -1,0 +1,23 @@
+{
+ "doctype": "DocType",
+ "name": "Attendance Registration",
+ "module": "Construction Core",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "field_order": ["email", "first_name", "last_name", "gender", "date_of_birth", "date_of_joining", "project", "company", "employee", "completed_on"],
+ "fields": [
+  {"fieldname": "email", "fieldtype": "Data", "label": "Login Email", "options": "Email", "reqd": 1, "unique": 1},
+  {"fieldname": "first_name", "fieldtype": "Data", "label": "First Name", "reqd": 1},
+  {"fieldname": "last_name", "fieldtype": "Data", "label": "Last Name"},
+  {"fieldname": "gender", "fieldtype": "Select", "label": "Gender", "options": "Male\nFemale", "reqd": 1},
+  {"fieldname": "date_of_birth", "fieldtype": "Date", "label": "Date of Birth", "reqd": 1},
+  {"fieldname": "date_of_joining", "fieldtype": "Date", "label": "Date of Joining", "reqd": 1},
+  {"fieldname": "project", "fieldtype": "Link", "label": "Project", "options": "Project", "reqd": 1},
+  {"fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "reqd": 1},
+  {"fieldname": "employee", "fieldtype": "Link", "label": "Employee", "options": "Employee"},
+  {"fieldname": "completed_on", "fieldtype": "Datetime", "label": "Completed On"}
+ ],
+ "permissions": [],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}
