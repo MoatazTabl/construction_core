@@ -758,3 +758,11 @@ Append future entries using the same fields, recording actual checks and rollout
   temporary business records were removed; unverified orphan credential/audit metadata remains
   untouched. This does not block attendance features. A read-only reference list is at
   `/tmp/attendance-cleanup-review.json` for a separate cleanup decision; it contains no credentials.
+
+### 2026-10-24 — Apply 8-token brand color palette globally across Frappe Desk
+
+- **Files:** `construction_core/public/css/construction_core.css`, `construction_core/public/css/site_attendance.css`, `construction_core/hooks.py`, `construction_core/tests/test_palette.cjs`, `DOCUMENTATION.md`.
+- **Change and reason:** Applied the brand's 8-token color palette (`primary: #12223C`, `secondary: #FC811B`, `accent: #FFB21B`, `background: #FFFFFF`, `surface: #F6F6F6`, `textPrimary: #12223C`, `textOnDark: #FFFFFF`, `border: #E5E5E5`) globally across Frappe Desk at `:root` and `[data-theme="light"]`, rather than restricting styling only when the active sidebar app is `construction_core`. Added comprehensive styling for standard HTML tables (`table.table`), child tables (`.form-grid`), and report datatables (`.datatable`) with safety-orange header accent borders, soft gray headers, zebra striping, and cell dividers. Bumped asset cache versions to `?v=20261024.2` in `hooks.py`. Provided dark mode mappings for `[data-theme="dark"]`.
+- **Behavior:** All Desk modules, forms, child tables, reports, lists, buttons, inputs, and sidebar navigation share the cohesive brand palette. Construction-specific workspace components (header gradient, cost cards, shortcuts) retain their customized layout while adopting the new navy/orange/gold tokens. Native Frappe core files remain 100% untouched.
+- **Validation:** 16 Node.js unit tests passed across all suites (`test_palette.cjs`, `test_branding.cjs`, `test_print_templates.cjs`, `test_purchase_invoice_actions.cjs`). Token HEX codes, table rules, and framework variable mappings verified.
+- **Rollout and limits:** Bumped asset query versions in `hooks.py`. Changes apply on browser reload or bench cache-clear. No schema changes or data migrations required.

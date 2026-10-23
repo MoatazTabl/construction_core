@@ -16,6 +16,16 @@ add_to_apps_screen = [
     }
 ]
 
+fixtures = [
+    {
+        "dt": "Property Setter",
+        "filters": [
+            ["doc_type", "=", "Project"],
+            ["property", "=", "quick_entry"]
+        ]
+    }
+]
+
 
 export_python_type_annotations = True
 
@@ -100,10 +110,9 @@ has_permission = {"Site Work Session": "construction_core.attendance.session_has
 # ------------------
 
 # include js, css files in header of desk.html
-# Version the plain stylesheet so existing browsers fetch the grid refresh on reload.
-app_include_css = "/assets/construction_core/css/construction_core.css?v=20261021.1"
-# Refresh cached plain scripts when rolling out the print-route correction.
-app_include_js = "/assets/construction_core/js/construction_core.js?v=20261021.2"
+# Version the stylesheet and scripts so browsers fetch the global brand palette on reload.
+app_include_css = "/assets/construction_core/css/construction_core.css?v=20261024.2"
+app_include_js = "/assets/construction_core/js/construction_core.js?v=20261024.1"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/construction_core/css/construction_core.css"

@@ -1,127 +1,558 @@
+/* ==========================================================================
+   Construction Core — Design System & Global Desk Theme Tokens
+   ========================================================================== */
+
+:root,
+[data-theme="light"],
 html.construction-theme {
-    --construction-orange: #b84a0b;
-    --construction-accent: var(--construction-orange);
-    --construction-teal: #0f766e;
-    --construction-blue: #2563a1;
-    --construction-gold: #9a6700;
-    --construction-heading: #65320c;
-    --construction-tint: #fff0dc;
-    --construction-border: #eadfce;
-    --construction-shadow: 0 6px 22px rgb(89 54 15 / 6%);
-    --bg-color: #fffaf2;
-    --card-bg: #fff;
-    --control-bg: #f7f3ed;
-    --desk-sidebar-bg: #fff4e3;
-    --surface-sidebar: #fff4e3;
-    --outline-gray-1: var(--construction-border);
-    --primary: var(--construction-orange);
-    --btn-primary: var(--construction-orange);
-    --text-color: #30281f;
-    --text-muted: #716455;
+    /* Brand Design Tokens (Light Theme Source of Truth) */
+    --brand-primary: #12223C;
+    --brand-secondary: #FC811B;
+    --brand-accent: #FFB21B;
+    --brand-background: #FFFFFF;
+    --brand-surface: #F6F6F6;
+    --brand-text-primary: #12223C;
+    --brand-text-on-dark: #FFFFFF;
+    --brand-border: #E5E5E5;
+
+    /* Semantic Framework Variables (Frappe Desk & Espresso) */
+    --primary: var(--brand-primary);
+    --btn-primary: var(--brand-primary);
+    --btn-primary-text: var(--brand-text-on-dark);
+    --btn-primary-color: var(--brand-text-on-dark);
+
+    --bg-color: var(--brand-background);
+    --card-bg: var(--brand-background);
+    --surface-base: var(--brand-background);
+    --modal-bg: var(--brand-background);
+    --popover-bg: var(--brand-background);
+    --fg-color: var(--brand-background);
+
+    --control-bg: var(--brand-surface);
+    --control-bg-on-gray: var(--brand-surface);
+    --subtle-accent: var(--brand-surface);
+    --subtle-fg: var(--brand-surface);
+    --surface-gray-1: var(--brand-surface);
+    --surface-gray-2: #EFEFEF;
+    --surface-gray-3: var(--brand-border);
+    --surface-sidebar: var(--brand-surface);
+    --desk-sidebar-bg: var(--brand-surface);
+    --navbar-bg: var(--brand-background);
+
+    --text-color: var(--brand-text-primary);
+    --heading-color: var(--brand-text-primary);
+    --text-muted: #5B6B82;
+    --text-light: #7E8B9B;
+
+    --border-color: var(--brand-border);
+    --outline-gray-1: var(--brand-border);
+    --outline-gray-2: var(--brand-border);
+    --table-border-color: var(--brand-border);
+
+    /* Datatable Tokens */
+    --dt-primary-color: var(--brand-primary);
+    --dt-header-cell-bg: var(--brand-surface);
+    --dt-cell-bg: var(--brand-background);
+    --dt-border-color: var(--brand-border);
+    --dt-selection-highlight-color: var(--construction-tint);
+
+    /* Construction & Backward-Compatible Aliases */
+    --construction-primary: var(--brand-primary);
+    --construction-secondary: var(--brand-secondary);
+    --construction-accent: var(--brand-secondary);
+    --construction-orange: var(--brand-secondary);
+    --construction-gold: var(--brand-accent);
+    --construction-teal: #0F766E;
+    --construction-blue: var(--brand-primary);
+    --construction-heading: var(--brand-primary);
+    --construction-tint: #FFF4EB;
+    --construction-border: var(--brand-border);
+    --construction-shadow: 0 4px 18px rgb(18 34 60 / 6%);
 }
 
+[data-theme="dark"],
 html.construction-theme[data-theme="dark"] {
-    --construction-orange: #ffba77;
-    --construction-teal: #5eead4;
-    --construction-blue: #93c5fd;
-    --construction-gold: #fcd34d;
-    --construction-heading: #ffe0ad;
-    --construction-tint: #3d2b1c;
-    --construction-border: #483a2e;
-    --construction-shadow: 0 6px 22px rgb(0 0 0 / 16%);
-    --bg-color: #211e1a;
-    --card-bg: #2a2520;
-    --control-bg: #342d26;
-    --desk-sidebar-bg: #282119;
-    --surface-sidebar: #282119;
-    --btn-primary: #b84a0b;
-    --text-color: #f5ede2;
-    --text-muted: #c4b6a6;
+    /* Brand Design Tokens (Dark Theme Inversion) */
+    --brand-primary: #1E3A66;
+    --brand-secondary: #FC811B;
+    --brand-accent: #FFB21B;
+    --brand-background: #0C1524;
+    --brand-surface: #132035;
+    --brand-text-primary: #E6EDF8;
+    --brand-text-on-dark: #FFFFFF;
+    --brand-border: #1F3352;
+
+    /* Semantic Framework Variables (Dark Theme) */
+    --primary: var(--brand-secondary);
+    --btn-primary: var(--brand-secondary);
+    --btn-primary-text: var(--brand-text-on-dark);
+    --btn-primary-color: var(--brand-text-on-dark);
+
+    --bg-color: var(--brand-background);
+    --card-bg: var(--brand-surface);
+    --surface-base: var(--brand-background);
+    --modal-bg: var(--brand-surface);
+    --popover-bg: var(--brand-surface);
+    --fg-color: var(--brand-surface);
+
+    --control-bg: #1A2B45;
+    --control-bg-on-gray: #1A2B45;
+    --subtle-accent: #1A2B45;
+    --subtle-fg: #1A2B45;
+    --surface-gray-1: var(--brand-surface);
+    --surface-gray-2: #1A2B45;
+    --surface-gray-3: var(--brand-border);
+    --surface-sidebar: #0E182A;
+    --desk-sidebar-bg: #0E182A;
+    --navbar-bg: #0E182A;
+
+    --text-color: var(--brand-text-primary);
+    --heading-color: #F0F4FA;
+    --text-muted: #8FA4C2;
+    --text-light: #7187A5;
+
+    --border-color: var(--brand-border);
+    --outline-gray-1: var(--brand-border);
+    --outline-gray-2: var(--brand-border);
+    --table-border-color: var(--brand-border);
+
+    /* Datatable Tokens */
+    --dt-primary-color: var(--brand-secondary);
+    --dt-header-cell-bg: #1A2B45;
+    --dt-cell-bg: var(--brand-surface);
+    --dt-border-color: var(--brand-border);
+    --dt-selection-highlight-color: #2B1E14;
+
+    /* Construction & Backward-Compatible Aliases */
+    --construction-primary: var(--brand-primary);
+    --construction-secondary: var(--brand-secondary);
+    --construction-accent: var(--brand-secondary);
+    --construction-orange: var(--brand-secondary);
+    --construction-gold: var(--brand-accent);
+    --construction-teal: #5EEAD4;
+    --construction-blue: #93C5FD;
+    --construction-heading: #F0F4FA;
+    --construction-tint: #2B1E14;
+    --construction-border: var(--brand-border);
+    --construction-shadow: 0 4px 18px rgb(0 0 0 / 25%);
 }
 
-.construction-theme .layout-main-section,
-.construction-theme .frappe-card,
-.construction-theme .widget.shortcut-widget-box,
-.construction-theme .widget.links-widget-box {
-    border: 1px solid var(--construction-border);
+/* ==========================================================================
+   Global Desk Elements (Layout, Headings, Cards)
+   ========================================================================== */
+
+.layout-main-section,
+.frappe-card,
+.widget.shortcut-widget-box,
+.widget.links-widget-box {
+    border: 1px solid var(--border-color);
     border-radius: 14px;
     box-shadow: var(--construction-shadow);
 }
 
-.construction-theme .page-head,
-.construction-theme .layout-main-section {
+.page-head,
+.layout-main-section {
     background-color: var(--card-bg);
 }
 
-.construction-theme .page-head {
-    border-block-end: 1px solid var(--construction-border);
+.page-head {
+    border-block-end: 1px solid var(--border-color);
 }
 
-.construction-theme .body-sidebar .section-break {
-    color: var(--construction-orange);
-    --icon-stroke: var(--construction-orange);
+.navbar {
+    border-block-end: 1px solid var(--border-color);
 }
 
-.construction-theme .body-sidebar .section-break .sidebar-item-label {
-    color: var(--construction-orange);
+/* ==========================================================================
+   Global Sidebar
+   ========================================================================== */
+
+.body-sidebar .section-break {
+    color: var(--brand-primary);
+    --icon-stroke: var(--brand-primary);
 }
 
-.construction-theme .body-sidebar .standard-sidebar-item {
+.body-sidebar .section-break .sidebar-item-label {
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+.body-sidebar .standard-sidebar-item {
     transition: background-color 180ms ease, color 180ms ease;
+    border-radius: 8px;
+    margin: 2px 6px;
 }
 
-.construction-theme .body-sidebar .active-sidebar {
+.body-sidebar .active-sidebar {
     background-color: var(--construction-tint);
-    color: var(--construction-orange);
-    box-shadow: inset 3px 0 var(--construction-orange);
-    --icon-stroke: var(--construction-orange);
+    color: var(--brand-secondary);
+    box-shadow: inset 3px 0 var(--brand-secondary);
+    --icon-stroke: var(--brand-secondary);
+    font-weight: 600;
 }
 
-[dir="rtl"].construction-theme .body-sidebar .active-sidebar {
-    box-shadow: inset -3px 0 var(--construction-orange);
+[dir="rtl"] .body-sidebar .active-sidebar {
+    box-shadow: inset -3px 0 var(--brand-secondary);
 }
 
-.construction-theme .btn,
-.construction-theme .es-button,
-.construction-theme .form-control,
-.construction-theme .list-row {
-    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-}
+/* ==========================================================================
+   Global Interactive States & Buttons
+   ========================================================================== */
 
-.construction-theme .btn-primary:not([data-theme]):not(.btn-danger) {
-    background: linear-gradient(115deg, #a94308, #bc500c);
-    color: #fff;
-    box-shadow: 0 3px 9px rgb(169 67 8 / 16%);
-}
-
-.construction-theme .es-button:not([data-theme]) {
-    --bt-solid-bg: #b84a0b;
-    --bt-solid-bg-hover: #993b08;
-    --bt-solid-bg-active: #7a2e05;
-    --bt-solid-fg: #fff;
-}
-
-.construction-theme :is(a, button, [tabindex]):not([aria-invalid="true"]):not([data-theme="red"]):focus-visible {
-    /* Workspace focus rules otherwise remove the keyboard outline. */
-    outline: 2px solid var(--construction-orange) !important;
+:is(a, button, [tabindex]):not([aria-invalid="true"]):not([data-theme="red"]):focus-visible {
+    outline: 2px solid var(--brand-secondary) !important;
     outline-offset: 3px;
 }
 
-.construction-theme .form-control:focus:not([aria-invalid="true"]):not(.is-invalid):not(.has-error *) {
-    border-color: var(--construction-orange);
-    box-shadow: 0 0 0 2px color-mix(in srgb, var(--construction-orange) 18%, transparent);
+.btn,
+.es-button,
+.form-control,
+.list-row {
+    transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
+
+.btn-primary:not([data-theme]):not(.btn-danger) {
+    background: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: var(--brand-text-on-dark) !important;
+    box-shadow: 0 2px 6px rgb(18 34 60 / 16%);
+}
+
+.btn-primary:not([data-theme]):not(.btn-danger):hover {
+    background: color-mix(in srgb, var(--brand-primary) 85%, white);
+    border-color: color-mix(in srgb, var(--brand-primary) 85%, white);
+    color: var(--brand-text-on-dark) !important;
+}
+
+.btn-primary:not([data-theme]):not(.btn-danger):active,
+.btn-primary:not([data-theme]):not(.btn-danger):focus-visible {
+    background: color-mix(in srgb, var(--brand-primary) 90%, black);
+    border-color: color-mix(in srgb, var(--brand-primary) 90%, black);
+    color: var(--brand-text-on-dark) !important;
+}
+
+[data-theme="dark"] .btn-primary:not([data-theme]):not(.btn-danger) {
+    background: var(--brand-secondary);
+    border-color: var(--brand-secondary);
+    color: var(--brand-text-on-dark) !important;
+    box-shadow: 0 2px 6px rgb(252 129 27 / 20%);
+}
+
+[data-theme="dark"] .btn-primary:not([data-theme]):not(.btn-danger):hover {
+    background: color-mix(in srgb, var(--brand-secondary) 88%, white);
+    border-color: color-mix(in srgb, var(--brand-secondary) 88%, white);
+}
+
+.es-button:not([data-theme]) {
+    --bt-solid-bg: var(--brand-primary);
+    --bt-solid-bg-hover: color-mix(in srgb, var(--brand-primary) 85%, white);
+    --bt-solid-bg-active: color-mix(in srgb, var(--brand-primary) 90%, black);
+    --bt-solid-fg: var(--brand-text-on-dark);
+}
+
+[data-theme="dark"] .es-button:not([data-theme]) {
+    --bt-solid-bg: var(--brand-secondary);
+    --bt-solid-bg-hover: color-mix(in srgb, var(--brand-secondary) 88%, white);
+    --bt-solid-bg-active: color-mix(in srgb, var(--brand-secondary) 90%, black);
+    --bt-solid-fg: var(--brand-text-on-dark);
+}
+
+.form-control:focus:not([aria-invalid="true"]):not(.is-invalid):not(.has-error *) {
+    border-color: var(--brand-secondary);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand-secondary) 18%, transparent);
+}
+
+/* ==========================================================================
+   Global Standard HTML Tables (table, .table, .table-bordered)
+   ========================================================================== */
+
+table.table,
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    color: var(--brand-text-primary);
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--brand-border);
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: var(--brand-background);
+}
+
+.table th,
+table.table th {
+    background-color: var(--brand-surface) !important;
+    color: var(--brand-primary) !important;
+    font-weight: 600 !important;
+    font-size: 13px !important;
+    padding: 10px 14px !important;
+    border: 0 !important;
+    border-bottom: 2px solid var(--brand-secondary) !important;
+    border-right: 1px solid var(--brand-border) !important;
+    text-align: inherit;
+    vertical-align: middle;
+}
+
+.table th:last-child,
+table.table th:last-child {
+    border-right: none !important;
+}
+
+.table td,
+table.table td {
+    padding: 10px 14px !important;
+    vertical-align: middle;
+    border: 0 !important;
+    border-bottom: 1px solid var(--brand-border) !important;
+    border-right: 1px solid var(--brand-border) !important;
+    color: var(--brand-text-primary) !important;
+    background-color: inherit;
+    font-size: 13px !important;
+}
+
+.table td:last-child,
+table.table td:last-child {
+    border-right: none !important;
+}
+
+.table tbody tr:last-child td,
+table.table tbody tr:last-child td {
+    border-bottom: none !important;
+}
+
+.table tbody tr:nth-child(even),
+table.table tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--brand-surface) 60%, var(--brand-background)) !important;
+}
+
+.table tbody tr:hover,
+table.table tbody tr:hover {
+    background-color: var(--construction-tint) !important;
+}
+
+[data-theme="dark"] table.table,
+[data-theme="dark"] .table {
+    background-color: var(--brand-surface);
+    border-color: var(--brand-border);
+}
+
+[data-theme="dark"] .table th,
+[data-theme="dark"] table.table th {
+    background-color: #1A2B45 !important;
+    color: #F0F4FA !important;
+    border-bottom: 2px solid var(--brand-secondary) !important;
+    border-right-color: var(--brand-border) !important;
+}
+
+[data-theme="dark"] .table td,
+[data-theme="dark"] table.table td {
+    border-bottom-color: var(--brand-border) !important;
+    border-right-color: var(--brand-border) !important;
+    color: var(--brand-text-primary) !important;
+}
+
+[data-theme="dark"] .table tbody tr:nth-child(even),
+[data-theme="dark"] table.table tbody tr:nth-child(even) {
+    background-color: #16243A !important;
+}
+
+[data-theme="dark"] .table tbody tr:hover,
+[data-theme="dark"] table.table tbody tr:hover {
+    background-color: #2B1E14 !important;
+}
+
+/* ==========================================================================
+   Global Child Tables & Form Grids (.form-grid)
+   ========================================================================== */
+
+.grid-field {
+    --fg-color: var(--card-bg);
+    --subtle-fg: var(--brand-surface);
+    --subtle-accent: var(--brand-surface);
+    --table-border-color: var(--border-color);
+}
+
+.grid-field > .control-label {
+    color: var(--heading-color);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-grid {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    box-shadow: var(--construction-shadow);
+    background-color: var(--card-bg);
+}
+
+/* Header Row */
+.grid-heading-row {
+    color: var(--brand-primary) !important;
+    font-weight: 600 !important;
+    border-block-start: 3px solid var(--brand-secondary) !important;
+    border-block-end: 1px solid var(--border-color) !important;
+    background-color: var(--brand-surface) !important;
+    height: 36px !important;
+}
+
+.grid-heading-row.with-filter {
+    height: 68px !important;
+}
+
+.grid-heading-row .grid-row {
+    background-color: var(--brand-surface) !important;
+}
+
+.grid-heading-row .grid-static-col,
+.grid-heading-row .row-check,
+.grid-heading-row .row-index {
+    background-color: var(--brand-surface) !important;
+    color: var(--brand-primary) !important;
+    font-weight: 600 !important;
+    border-right: 1px solid var(--border-color) !important;
+    font-size: 12px !important;
+    letter-spacing: 0.3px;
+    padding: 6px 10px !important;
+}
+
+.grid-heading-row .grid-static-col .static-area {
+    color: var(--brand-primary) !important;
+    font-weight: 600 !important;
+}
+
+/* Data Rows */
+.grid-body .grid-row {
+    border-bottom: 1px solid var(--border-color) !important;
+    background-color: var(--card-bg);
+    transition: background-color 150ms ease;
+}
+
+.grid-body .data-row {
+    color: var(--text-color) !important;
+    min-height: 34px;
+}
+
+.grid-body .grid-row .col,
+.grid-body .grid-row .grid-static-col,
+.grid-body .grid-row .row-check,
+.grid-body .grid-row .row-index {
+    border-right: 1px solid var(--border-color) !important;
+    padding: 6px 10px !important;
+}
+
+.grid-body .grid-row:nth-child(even) {
+    background-color: color-mix(in srgb, var(--brand-surface) 65%, var(--card-bg)) !important;
+}
+
+.grid-body .grid-row:nth-child(even) .col,
+.grid-body .grid-row:nth-child(even) .grid-static-col,
+.grid-body .grid-row:nth-child(even) .row-check,
+.grid-body .grid-row:nth-child(even) .row-index {
+    background-color: color-mix(in srgb, var(--brand-surface) 65%, var(--card-bg)) !important;
+}
+
+.grid-body .grid-row:not(.grid-row-open):hover {
+    background-color: var(--construction-tint) !important;
+}
+
+.grid-body .grid-row:not(.grid-row-open):hover .col,
+.grid-body .grid-row:not(.grid-row-open):hover .grid-static-col,
+.grid-body .grid-row:not(.grid-row-open):hover .row-check,
+.grid-body .grid-row:not(.grid-row-open):hover .row-index {
+    background-color: var(--construction-tint) !important;
+}
+
+.grid-body .editable-row {
+    --control-bg: var(--card-bg);
+    background-color: var(--card-bg) !important;
+}
+
+.grid-body .grid-row.grid-row-open {
+    box-shadow: inset 0 0 0 1px var(--brand-secondary);
+}
+
+.grid-empty {
+    --ink-gray-5: var(--text-muted);
+    height: auto;
+    min-height: 92px;
+    padding: 24px;
+    color: var(--text-muted);
+    background: linear-gradient(120deg, var(--construction-tint), var(--card-bg) 70%);
+}
+
+.grid-footer {
+    margin-block-start: 8px;
+    padding: 10px 14px;
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px;
+    background: var(--control-bg);
+}
+
+.grid-add-row:not([data-theme]) {
+    --bt-fill-bg: var(--brand-primary);
+    --bt-fill-bg-hover: color-mix(in srgb, var(--brand-primary) 85%, white);
+    --bt-fill-bg-active: color-mix(in srgb, var(--brand-primary) 90%, black);
+    --bt-fg: var(--brand-text-on-dark);
+    box-shadow: var(--construction-shadow);
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Report Datatables (.datatable)
+   ========================================================================== */
+
+.datatable {
+    border: 1px solid var(--border-color) !important;
+    border-radius: 12px !important;
+    overflow: hidden !important;
+    background-color: var(--card-bg) !important;
+    box-shadow: var(--construction-shadow);
+}
+
+.datatable .dt-header {
+    background-color: var(--brand-surface) !important;
+    border-bottom: 2px solid var(--brand-secondary) !important;
+}
+
+.datatable .dt-cell--header,
+.datatable .dt-header .dt-row-header {
+    background-color: var(--brand-surface) !important;
+    color: var(--brand-primary) !important;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    text-transform: uppercase !important;
+}
+
+.datatable .dt-cell {
+    border-bottom: 1px solid var(--border-color) !important;
+    border-right: 1px solid var(--border-color) !important;
+    color: var(--text-color) !important;
+}
+
+.datatable .dt-row:nth-child(even) .dt-cell {
+    background-color: color-mix(in srgb, var(--brand-surface) 60%, var(--card-bg)) !important;
+}
+
+.datatable .dt-row:hover .dt-cell {
+    background-color: var(--construction-tint) !important;
+}
+
+/* ==========================================================================
+   Construction Core App Specific (Workspace & Dashboard)
+   ========================================================================== */
 
 .construction-home .ce-block:first-child .ce-header {
     --text-lg: 24px;
-    --text-light: var(--construction-heading);
+    --text-light: var(--brand-text-on-dark);
     position: relative;
     padding: 26px;
     padding-inline-end: 88px;
-    border: 1px solid #efc68c;
+    border: 1px solid var(--brand-primary);
     border-radius: 16px;
-    background: linear-gradient(115deg, #fff1ce, #ffe0ae 60%, #ffd5b8);
-    color: var(--construction-heading);
+    background: linear-gradient(120deg, #12223C 0%, #1A335A 70%, #203E6D 100%);
+    color: #FFFFFF;
 }
 
 .construction-home .ce-block:first-child .ce-header::after {
@@ -133,21 +564,21 @@ html.construction-theme[data-theme="dark"] {
     height: 46px;
     border-radius: 12px;
     background: url("/assets/construction_core/images/malek-icon.webp") center / cover;
-    box-shadow: 0 4px 12px rgb(130 69 0 / 12%);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 25%);
     transform: translateY(-50%);
 }
 
 .construction-home .ce-block:first-child .ce-header > span {
-    color: inherit;
+    color: #FFFFFF;
     font-size: 24px;
     font-weight: 650;
     line-height: 1.3;
 }
 
 .construction-home[data-theme="dark"] .ce-block:first-child .ce-header {
-    background: linear-gradient(115deg, #4b3018, #54341c 60%, #422b23);
-    border-color: #73502b;
-    color: #ffe0ad;
+    background: linear-gradient(120deg, #0C1524 0%, #132035 70%, #1A2B45 100%);
+    border-color: var(--brand-border);
+    color: #FFFFFF;
 }
 
 .construction-home .widget.shortcut-widget-box,
@@ -161,18 +592,18 @@ html.construction-theme[data-theme="dark"] {
 
 .construction-home [shortcut_name="Sites (Projects)"],
 .construction-home [card_name="Projects"] {
-    --construction-accent: var(--construction-blue);
+    --construction-accent: var(--brand-primary);
 }
 
 .construction-home [shortcut_name="Items / Materials"],
 .construction-home [card_name="Items & Materials"] {
-    --construction-accent: var(--construction-teal);
+    --construction-accent: var(--brand-secondary);
 }
 
 .construction-home [shortcut_name="Purchase Invoices"],
 .construction-home [card_name="Purchasing"],
 .construction-home [card_name="Accounts & Payments"] {
-    --construction-accent: var(--construction-gold);
+    --construction-accent: var(--brand-accent);
 }
 
 .construction-home .widget .widget-head .widget-label .widget-title {
@@ -182,54 +613,54 @@ html.construction-theme[data-theme="dark"] {
 .construction-home .widget.shortcut-widget-box {
     min-height: 88px;
     background: linear-gradient(125deg,
-        color-mix(in srgb, var(--construction-accent) 9%, var(--card-bg)), var(--card-bg));
+        color-mix(in srgb, var(--construction-accent) 7%, var(--card-bg)), var(--card-bg));
 }
 
 .construction-home .shortcut-widget-box .widget-title .ellipsis {
     white-space: normal;
 }
 
-.construction-theme .construction-cost-card {
+.construction-cost-card {
     position: relative;
     overflow: hidden;
-    border-inline-start: 4px solid var(--construction-orange);
+    border-inline-start: 4px solid var(--brand-secondary);
     background: linear-gradient(125deg, var(--construction-tint), var(--card-bg) 65%);
     transition: transform 200ms ease, box-shadow 200ms ease;
     animation: construction-enter 280ms ease backwards;
-    animation-delay: calc(var(--construction-card-index) * 35ms);
+    animation-delay: calc(var(--construction-card-index, 0) * 35ms);
 }
 
-.construction-theme .construction-cost-cards > :nth-child(2) .construction-cost-card,
-.construction-theme .construction-cost-cards > :nth-child(5) .construction-cost-card {
-    border-inline-start-color: var(--construction-teal);
+.construction-cost-cards > :nth-child(2) .construction-cost-card,
+.construction-cost-cards > :nth-child(5) .construction-cost-card {
+    border-inline-start-color: var(--brand-accent);
 }
 
-.construction-theme .construction-cost-cards > :nth-child(4) .construction-cost-card {
-    border-inline-start-color: var(--construction-blue);
+.construction-cost-cards > :nth-child(4) .construction-cost-card {
+    border-inline-start-color: var(--brand-primary);
 }
 
-.construction-theme .construction-cost-cards .construction-cost-card.construction-over-budget {
-    border-inline-start-color: var(--red-600);
+.construction-cost-cards .construction-cost-card.construction-over-budget {
+    border-inline-start-color: var(--red-600, #E03636);
     background: linear-gradient(125deg,
-        color-mix(in srgb, var(--red-600) 12%, var(--card-bg)), var(--card-bg) 65%);
+        color-mix(in srgb, #E03636 12%, var(--card-bg)), var(--card-bg) 65%);
 }
 
-.construction-theme .construction-cost-card .h4 {
+.construction-cost-card .h4 {
     margin-block-start: 8px;
     font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
 }
 
-.construction-theme .construction-spending-chart {
+.construction-spending-chart {
     padding: 10px;
     margin-block-end: 20px;
     background: var(--card-bg);
-    border: 1px solid var(--construction-border);
+    border: 1px solid var(--border-color);
     border-radius: 14px;
     animation: construction-enter 280ms ease backwards;
 }
 
-.construction-theme .construction-cost-tabs {
+.construction-cost-tabs {
     gap: 6px;
     padding: 6px;
     border: 0;
@@ -237,102 +668,29 @@ html.construction-theme[data-theme="dark"] {
     background: var(--control-bg);
 }
 
-.construction-theme .construction-cost-tabs .nav-link {
+.construction-cost-tabs .nav-link {
     border: 0;
     border-radius: 8px;
     color: var(--text-muted);
 }
 
-.construction-theme .construction-cost-tabs .nav-link.active {
+.construction-cost-tabs .nav-link.active {
     background: var(--card-bg);
-    color: var(--construction-orange);
+    color: var(--brand-secondary);
     box-shadow: var(--construction-shadow);
-}
-
-.construction-theme .construction-project-dashboard .table {
-    border-color: var(--construction-border);
-}
-
-.construction-theme .construction-project-dashboard th {
-    background: var(--control-bg);
-    border-color: var(--construction-border);
-}
-
-.construction-theme .grid-field {
-    --fg-color: var(--card-bg);
-    --subtle-fg: var(--construction-tint);
-    --subtle-accent: var(--card-bg);
-    --table-border-color: var(--construction-border);
-}
-
-.construction-theme .grid-field > .control-label {
-    color: var(--construction-heading);
     font-weight: 600;
 }
 
-.construction-theme .form-grid {
-    border-radius: 12px;
-    box-shadow: var(--construction-shadow);
-}
-
-.construction-theme .grid-heading-row {
-    color: var(--construction-heading);
-    font-weight: 600;
-    border-block-start: 2px solid var(--construction-orange);
-    height: 34px;
-}
-
-.construction-theme .grid-heading-row.with-filter {
-    height: 68px;
-}
-
-.construction-theme .grid-empty {
-    --ink-gray-5: var(--text-muted);
-    height: auto;
-    min-height: 92px;
-    color: var(--text-muted);
-    background: linear-gradient(120deg, var(--construction-tint), var(--card-bg) 70%);
-}
-
-.construction-theme .grid-body .data-row {
-    color: var(--text-color);
-}
-
-.construction-theme .grid-body .grid-row:nth-child(even) {
-    --fg-color: color-mix(in srgb, var(--construction-tint) 35%, var(--card-bg));
-}
-
-.construction-theme .grid-body .editable-row {
-    /* Native editable cells otherwise force a white background in dark mode. */
-    --control-bg: var(--card-bg);
-}
-
-.construction-theme .grid-body .grid-static-col {
-    transition: background-color 180ms ease;
-}
-
-.construction-theme .grid-footer {
-    margin-block-start: 8px;
-    padding: 10px;
-    border: 1px solid var(--construction-border);
-    border-radius: 12px;
-    background: var(--construction-tint);
-}
-
-.construction-theme .grid-add-row:not([data-theme]) {
-    --bt-fill-bg: var(--card-bg);
-    --bt-fill-bg-hover: var(--control-bg);
-    --bt-fill-bg-active: var(--construction-tint);
-    --bt-fg: var(--construction-orange);
-    box-shadow: var(--construction-shadow);
-}
+/* ==========================================================================
+   Motion, Accessibility & Print
+   ========================================================================== */
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     .construction-home .widget.shortcut-widget-box:hover,
     .construction-home .widget.links-widget-box:hover,
-    .construction-theme .construction-cost-card:hover {
+    .construction-cost-card:hover {
         transform: translateY(-3px);
-        box-shadow: 0 10px 25px rgb(89 54 15 / 12%);
+        box-shadow: 0 10px 25px rgb(18 34 60 / 12%);
     }
 }
 
@@ -342,15 +700,18 @@ html.construction-theme[data-theme="dark"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .construction-theme *,
-    .construction-theme *::before,
-    .construction-theme *::after {
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
     }
 }
 
 @media print {
+    :root,
+    [data-theme="light"],
+    [data-theme="dark"],
     html.construction-theme {
         --bg-color: #fff;
         --card-bg: #fff;
@@ -358,7 +719,7 @@ html.construction-theme[data-theme="dark"] {
         --text-muted: #444;
     }
 
-    .construction-theme .construction-cost-card {
+    .construction-cost-card {
         background: #fff;
         box-shadow: none;
         animation: none;

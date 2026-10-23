@@ -252,7 +252,8 @@ def declutter_erpnext_ui():
         "message",
     ]
     for field in project_fields_to_hide:
-        make_property_setter("Project", field, "hidden", 1, "Check")
+        make_property_setter("Project", field, "reqd", 0, "Check", validate_fields_for_doctype=False)
+        make_property_setter("Project", field, "hidden", 1, "Check", validate_fields_for_doctype=False)
 
     # 2. Explicitly unhide and label Start Date, Expected Finish Date, and Project Cost
     for visible_field in ["expected_start_date", "expected_end_date", "estimated_costing"]:
