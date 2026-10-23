@@ -175,7 +175,7 @@ def gps_position(project, latitude, longitude, accuracy, captured_at):
     except (ValueError, TypeError, OverflowError):
         frappe.throw(_("A valid GPS location with accuracy of 50 metres or better is required. Retry outside."))
     age = time.time() - captured_at / 1000
-    if not -10 <= age <= 60:
+    if not -15 <= age <= 90:
         frappe.throw(_("Your location reading has expired. Retry to get a fresh location."))
     point = get_site_coordinates(project)
     if point is None:
@@ -223,6 +223,7 @@ def _status(project, employee, token):
         "sessions": [_session_payload(visit) for visit in visits],
         "device_ready": not bool(device_error), "device_message": device_error,
         "site_open": project.status == "Open" and project.is_active == "Yes",
+        "server_time": time.time(),
     }
 
 

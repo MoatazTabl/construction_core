@@ -12,8 +12,9 @@ from construction_core.construction_core.doctype.attendance_registration.attenda
 
 class TestRegistration(TestCase):
     def setUp(self):
-        self.details = dict(first_name="Ada", last_name="Worker", email="ada@example.com", gender="Female",
-                            date_of_birth="1990-01-01", date_of_joining="2026-10-21")
+        self.details = dict(first_name="Ada", last_name="Worker", email="ada@example.com",
+                            password="securepassword123", confirm_password="securepassword123",
+                            gender="Female", date_of_birth="1990-01-01", date_of_joining="2026-10-21")
         self.project = frappe._dict(name="SITE-A", company="Company A", status="Open", is_active="Yes")
         self.user = Mock(name="User")
         self.user.name = self.details["email"]
@@ -76,16 +77,15 @@ class TestRegistration(TestCase):
             "REG-1" if doctype == "Attendance Registration" else None
         )
 
-    def test_signup_creates_only_pending_website_account_without_known_password(self):
+    def test_signup_creates_website_account_with_password(self):
         result = self.register(email=" Ada@Example.com ")
-        self.assertIn("Check your email", result["message"])
+        self.assertTrue(result.get("logged_in"))
         user, pending = self.created
         self.assertEqual(user["email"], "ada@example.com")
         self.assertEqual(user["user_type"], "Website User")
-        self.assertEqual(user["send_welcome_email"], 1)
-        self.assertNotIn("new_password", user)
+        self.assertEqual(user["send_welcome_email"], 0)
+        self.assertEqual(user["new_password"], "securepassword123")
         self.assertNotIn("roles", user)
-        self.assertEqual(user["redirect_url"], "/site-attendance?site=site-token")
         self.assertEqual(pending["company"], self.project.company)
         self.assertEqual(pending["date_of_birth"], date(1990, 1, 1))
         self.assertEqual(frappe.form_dict.email, "ada@example.com")
@@ -93,26 +93,26 @@ class TestRegistration(TestCase):
         self.assertEqual(self.flags.site_registration_write, "registration before")
         self.assertEqual(self.flags.site_attendance_write, "before")
 
-    def test_existing_email_has_identical_response_without_account_or_employee_changes(self):
-        new_result = self.register()
+    def test_existing_email_returns_message_without_account_or_employee_changes(self):
+        expected = registration._registration_message()
         for exists in [(True,), (False, True), (False, False, True)]:
             self.created.clear()
             self.db.exists.side_effect = list(exists)
-            self.assertEqual(self.register(), new_result)
+            self.assertEqual(self.register(), expected)
             self.assertEqual(self.created, [])
         registration._notify_employer.assert_not_called()
 
     def test_signup_race_rolls_back_before_returning_generic_message(self):
         self.user.insert.side_effect = frappe.DuplicateEntryError("User", self.user.name)
-        self.assertIn("Check your email", self.register()["message"])
+        self.assertIn("already registered", self.register()["message"])
         self.db.rollback.assert_called_once_with(save_point="site_registration")
         self.pending.insert.assert_not_called()
 
-    def test_failed_welcome_email_never_claims_registration_succeeded(self):
-        self.user.flags.email_sent = 0
-        with self.assertRaisesRegex(frappe.ValidationError, "outgoing email"):
-            self.register()
-        self.pending.insert.assert_not_called()
+    def test_password_validation(self):
+        with self.assertRaisesRegex(frappe.ValidationError, "at least 6 characters"):
+            self.register(password="12345", confirm_password="12345")
+        with self.assertRaisesRegex(frappe.ValidationError, "Passwords do not match"):
+            self.register(password="secret123", confirm_password="differentpass")
 
     def test_identity_validation_rejects_html_multiple_emails_invalid_dates_and_gender(self):
         invalid = [
@@ -141,14 +141,8 @@ class TestRegistration(TestCase):
             self.project[field] = previous
         self.assertEqual(self.created, [])
 
-    def test_finish_requires_verified_email_and_company_match(self):
+    def test_finish_requires_company_match(self):
         self.sign_in_pending()
-        for field, value in [("last_password_reset_date", None), ("reset_password_key", "unused-key")]:
-            previous = getattr(self.user, field)
-            setattr(self.user, field, value)
-            with self.assertRaisesRegex(frappe.PermissionError, "email link"):
-                registration.finish_registration("site-token")
-            setattr(self.user, field, previous)
         self.pending.company = "Company B"
         with self.assertRaisesRegex(frappe.PermissionError, "another company"):
             registration.finish_registration("site-token")

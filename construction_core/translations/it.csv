@@ -5,7 +5,11 @@ A transaction reference is required for a bank payment.,Per un pagamento bancari
 A user account is created with this email when you save the new employee.,"Quando si salva il nuovo dipendente, viene creato un account utente con questa email."
 A valid GPS location with accuracy of 50 metres or better is required. Retry outside.,È richiesta una posizione GPS valida con precisione di 50 metri o migliore. Riprova all’aperto.
 A valid payment amount and request ID are required.,Sono richiesti un importo di pagamento valido e un identificativo della richiesta.
+Account created successfully.,Account creato con successo.
+Account created successfully. Sign in with your email and password.,Account creato con successo. Accedi con email e password.
 Accounts & Payments,Contabilità e pagamenti
+Accuracy,Precisione
+Acquiring GPS…,Acquisizione GPS…
 Active,Attivo
 Actual attendance cannot be in the future.,Le presenze effettive non possono essere nel futuro.
 Actual finish,Fine effettiva
@@ -20,6 +24,7 @@ All Costs,Tutti i costi
 Allocated Amount,Importo allocato
 "Allow location access in your browser, then retry.","Consenti l’accesso alla posizione nel browser, poi riprova."
 Allowed Distance (metres),Distanza consentita (metri)
+Allowed Radius,Raggio consentito
 Allowed Site Materials,Materiali consentiti in cantiere
 Allowed delay (minutes),Tolleranza di ritardo (minuti)
 Already registered? Sign in,Già registrato? Accedi
@@ -88,6 +93,7 @@ Complete and confirm this employee's pay setup before calculating salary.,Comple
 Complete the employee's pay details and confirm setup before calculating salary.,Completa i dati retributivi del dipendente e conferma la configurazione prima di calcolare lo stipendio.
 Completed On,Completato il
 Confirm & Submit Payment,Conferma e registra il pagamento
+Confirm Password,Conferma password
 Confirm checkout,Conferma uscita
 Confirm employee setup,Conferma configurazione dipendente
 Construction Core,Gestione costruzioni
@@ -124,6 +130,7 @@ Default Unit,Unità predefinita
 Description,Descrizione
 Device Token Hash,Hash del token dispositivo
 Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,Dispositivo reimpostato. Il dipendente può registrare l’entrata con un altro browser. Il datore di lavoro deve prima chiudere eventuali presenze aperte.
+Distance to Site,Distanza dal cantiere
 Document,Documento
 Document Type,Tipo di documento
 Download PDF,Scarica PDF
@@ -174,11 +181,18 @@ From Date,Dalla data
 From Date cannot be after To Date.,La data iniziale non può essere successiva alla data finale.
 Full Expense Report,Report completo delle spese
 Full Materials Report,Report completo dei materiali
+GPS Location,Posizione GPS
+GPS accuracy is {0}m (must be 50m or better). Please step outside under open sky and retry.,La precisione del GPS è di {0}m (deve essere di 50m o migliore). Spostati all'aperto e riprova.
+GPS signal ready (±{0}m).,Segnale GPS pronto (±{0}m).
 Gender,Genere
 General Attendance,Presenze generali
 General Ledger,Libro mastro
+Good Accuracy (±{0}m),Buona precisione (±{0}m)
+High Precision (±{0}m),Alta precisione (±{0}m)
 Hour,Ora
 Hourly,Oraria
+"If this email is already registered, please sign in with your password. Otherwise, your account has been created.","Se questa email è già registrata, accedi con la tua password. In caso contrario, il tuo account è stato creato."
+Inside attendance area,All'interno dell'area presenze
 Invalid attendance action. Refresh and try again.,Azione presenze non valida. Aggiorna la pagina e riprova.
 Invoice / Payment History,Fattura / cronologia pagamenti
 Invoice Discount Included,Sconto fattura già incluso
@@ -204,9 +218,11 @@ Loading project costs…,Caricamento dei costi del progetto…
 Loading purchases…,Caricamento degli acquisti…
 Location check timed out. Move outdoors and retry.,Tempo scaduto per la verifica della posizione. Vai all’aperto e riprova.
 Location confirmed.,Posizione confermata.
+Location is checked in real time for precise check-in.,La posizione viene verificata in tempo reale per una registrazione precisa.
 Location is checked only when you record attendance.,La posizione viene verificata solo quando registri la presenza.
 Location is unavailable in this browser. Use HTTPS and enable location access.,Posizione non disponibile in questo browser. Usa HTTPS e abilita l’accesso alla posizione.
 Login Email,Email di accesso
+Low Accuracy (±{0}m) · Step Outside,Bassa precisione (±{0}m) · Spostati all'aperto
 Male,Maschio
 Material,Materiale
 Material / Item,Materiale / articolo
@@ -259,6 +275,7 @@ Open visits only,Solo presenze aperte
 Original Check In,Entrata originale
 Original Check Out,Uscita originale
 Other adjustments / unavailable payment details,Altre rettifiche / dettagli di pagamento non disponibili
+Outside area · Move {0}m closer,Fuori area · Avvicinati di {0}m
 Overdue,Scaduto
 Overtime Multiplier,Moltiplicatore degli straordinari
 Page,Pagina
@@ -270,6 +287,10 @@ Paid From Account (Cash / Bank / Custody),Conto di pagamento (cassa / banca / an
 Paid To,Pagato a
 Pair,Paio
 Partly Paid,Parzialmente pagato
+Password,Password
+Password is too long.,La password è troppo lunga.
+Password must be at least 6 characters.,La password deve contenere almeno 6 caratteri.
+Passwords do not match.,Le password non coincidono.
 Pay Type,Tipo di retribuzione
 Payment,Pagamento
 Payment Allocation,Allocazione del pagamento
@@ -292,6 +313,7 @@ Payments,Pagamenti
 Payments & History,Pagamenti e cronologia
 Payments Made,Pagamenti effettuati
 Piece,Pezzo
+Pinpointing location…,Rilevamento della posizione esatta…
 Place one pin at the site entrance. Save before opening the site QR.,Posiziona un solo segnaposto all’ingresso del cantiere. Salva prima di aprire il QR del cantiere.
 Planned End,Fine prevista
 Planned Late Allowance (minutes),Tolleranza di ritardo prevista (minuti)
@@ -307,6 +329,7 @@ Prepared On,Preparato il
 Previous,Indietro
 Price Lists,Listini prezzi
 Print,Stampa
+Print or export attendance poster for this site.,Stampa o esporta il poster delle presenze per questo cantiere.
 Project,Progetto
 Project Allowed Item,Materiale consentito del progetto
 Project Cost Detail,Dettaglio dei costi del progetto
@@ -344,7 +367,9 @@ Record Supplier Payment,Registra pagamento al fornitore
 Recorded Cost,Costo registrato
 Recording payment…,Registrazione del pagamento…
 Reference Date,Data del riferimento
+Refining GPS (±{0}m)…,Ottimizzazione GPS (±{0}m)…
 Refresh,Aggiorna
+Refresh GPS,Aggiorna GPS
 Registered through site QR,Registrato tramite QR del cantiere
 Registration email could not be sent. Ask your employer to check outgoing email settings.,Impossibile inviare l’email di registrazione. Chiedi al datore di lavoro di verificare la posta in uscita.
 Reimbursed Amount,Importo rimborsato
@@ -375,6 +400,7 @@ Save the employee's pay details first.,Salva prima i dati retributivi del dipend
 Save the project before changing its planned shift.,Salva il progetto prima di modificarne il turno previsto.
 Save your project changes before opening the QR.,Salva le modifiche al progetto prima di aprire il QR.
 Saved at {0}.,Salvato alle {0}.
+Saving attendance…,Salvataggio presenza…
 Scan the QR for your current site to check out.,Scansiona il QR del cantiere attuale per registrare l’uscita.
 Scan to check in or check out,Scansiona per registrare entrata o uscita
 Scan with your phone camera to sign in and record site attendance.,Scansiona con la fotocamera del telefono per accedere e registrare la presenza in cantiere.
@@ -478,6 +504,7 @@ Use the standard Payment Entry for this payment's allocations or deductions.,Usa
 Use the standard Payment Entry to pay from an account with a different currency.,Usa la registrazione di pagamento standard per pagare da un conto in una valuta diversa.
 Use your phone camera. Sign in and allow location access.,Usa la fotocamera del telefono. Accedi e consenti l’accesso alla posizione.
 User,Utente
+Waiting for location…,In attesa della posizione…
 We will email a link to verify your address and set your password.,Ti invieremo un link via email per verificare l’indirizzo e impostare la password.
 Week,Settimana
 Welcome to site attendance,Benvenuto alle presenze in cantiere

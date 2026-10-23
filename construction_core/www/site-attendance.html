@@ -2,18 +2,31 @@
 {% block navbar %}{% endblock %}
 {% block footer %}{% endblock %}
 {% block style %}
-<link rel="stylesheet" href="/assets/construction_core/css/site_attendance.css?v=20261021.1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<link rel="stylesheet" href="/assets/construction_core/css/site_attendance.css?v=20261024.2">
 {% endblock %}
 {% block page_content %}
 <main class="attendance-shell" data-site="{{ site_token | e }}" data-logged-in="{{ 1 if logged_in else 0 }}">
     <header class="attendance-header">
-        <img src="/assets/construction_core/images/malek-icon.webp" alt="{{ _("Construction Hub") }}">
-        <div><div class="attendance-eyebrow">{{ _("Site attendance") }}</div><h1>{{ site_name | e }}</h1></div>
+        <div class="attendance-brand">
+            <img src="/assets/construction_core/images/malek-icon.webp" alt="{{ _("Construction Hub") }}">
+            <div class="attendance-brand-info">
+                <span class="attendance-badge-pill">{{ _("Site attendance") }}</span>
+                <h1>{{ site_name | e }}</h1>
+            </div>
+        </div>
     </header>
+
     {% if site_error %}
-    <div class="attendance-message is-error" role="alert">{{ site_error | e }}</div>
+    <div class="attendance-message is-error" role="alert">
+        <svg class="attendance-msg-icon" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+        </svg>
+        <span>{{ site_error | e }}</span>
+    </div>
     {% else %}
     <div id="attendance-message" class="attendance-message" role="status" aria-live="polite" hidden></div>
+
     {% if not logged_in %}
     <section class="attendance-card" id="attendance-welcome">
         <h2>{{ _("Welcome to site attendance") }}</h2>
@@ -21,6 +34,7 @@
         <a class="attendance-button primary" href="{{ login_url | e }}">{{ _("Sign In") }}</a>
         <button class="attendance-button secondary" id="show-registration" type="button">{{ _("Create Employee Account") }}</button>
     </section>
+
     <section class="attendance-card" id="attendance-registration" hidden>
         <h2>{{ _("Create Employee Account") }}</h2>
         <p>{{ _("Enter your personal details. Your employer will complete your pay setup.") }}</p>
@@ -31,6 +45,10 @@
             <input id="last_name" name="last_name" autocomplete="family-name" maxlength="140">
             <label for="email">{{ _("Login Email") }}</label>
             <input id="email" name="email" type="email" autocomplete="email" maxlength="140" required>
+            <label for="password">{{ _("Password") }}</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" minlength="6" maxlength="140" required>
+            <label for="confirm_password">{{ _("Confirm Password") }}</label>
+            <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" minlength="6" maxlength="140" required>
             <label for="gender">{{ _("Gender") }}</label>
             <select id="gender" name="gender" required>
                 <option value="">{{ _("Select") }}</option>
@@ -41,28 +59,117 @@
                 <div><label for="date_of_birth">{{ _("Date of Birth") }}</label><input id="date_of_birth" name="date_of_birth" type="date" max="{{ today }}" required></div>
                 <div><label for="date_of_joining">{{ _("Date of Joining") }}</label><input id="date_of_joining" name="date_of_joining" type="date" max="{{ today }}" required></div>
             </div>
-            <p class="attendance-help">{{ _("We will email a link to verify your address and set your password.") }}</p>
-            <button class="attendance-button primary" type="submit">{{ _("Create account and email setup link") }}</button>
+            <button class="attendance-button primary" type="submit">{{ _("Create Employee Account") }}</button>
             <a class="attendance-button secondary" href="{{ login_url | e }}">{{ _("Already registered? Sign in") }}</a>
         </form>
     </section>
     {% else %}
     <section class="attendance-card" id="attendance-current" aria-busy="true">
-        <div id="attendance-employee" class="attendance-eyebrow"></div>
-        <h2 id="attendance-state">{{ _("Loading attendance…") }}</h2>
-        <p id="attendance-detail" class="attendance-help"></p>
-        <p id="attendance-gps" class="attendance-help" aria-live="polite">{{ _("Location is checked only when you record attendance.") }}</p>
-        <button class="attendance-button primary" id="attendance-action" type="button" disabled>{{ _("Please wait…") }}</button>
+        <div class="attendance-user-header">
+            <div class="attendance-user-avatar">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </div>
+            <div class="attendance-user-info">
+                <div id="attendance-employee" class="attendance-employee-name"></div>
+                <div class="attendance-status-row">
+                    <span class="status-indicator-dot" id="attendance-status-dot"></span>
+                    <h2 id="attendance-state">{{ _("Loading attendance…") }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div id="attendance-detail-box" class="attendance-detail-box" hidden>
+            <svg class="detail-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <p id="attendance-detail" class="attendance-detail-text"></p>
+        </div>
+
+        <!-- Live GPS & Geofence Status Widget -->
+        <div class="attendance-gps-card" id="attendance-gps-box">
+            <div class="gps-card-header">
+                <div class="gps-header-title">
+                    <span class="gps-pulse-beacon" id="gps-pulse-beacon"></span>
+                    <svg class="gps-satellite-icon" viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a10 10 0 0 1 10 10c0 5.5-4.5 10-10 10S2 17.5 2 12 6.5 2 12 2zm0 4a6 6 0 0 1 6 6c0 3.3-2.7 6-6 6s-6-2.7-6-6 2.7-6 6-6zm0 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"></path>
+                    </svg>
+                    <span class="gps-header-label">{{ _("GPS Location") }}</span>
+                </div>
+                <span id="gps-accuracy-badge" class="gps-badge gps-badge-searching">
+                    <span class="gps-badge-dot"></span>
+                    <span id="gps-badge-text">{{ _("Acquiring GPS…") }}</span>
+                </span>
+            </div>
+
+            <div class="gps-metrics-grid">
+                <div class="gps-metric-card">
+                    <span class="gps-metric-label">{{ _("Distance to Site") }}</span>
+                    <span class="gps-metric-value" id="gps-distance-val">--</span>
+                </div>
+                <div class="gps-metric-card">
+                    <span class="gps-metric-label">{{ _("Allowed Radius") }}</span>
+                    <span class="gps-metric-value" id="gps-radius-val">--</span>
+                </div>
+                <div class="gps-metric-card">
+                    <span class="gps-metric-label">{{ _("Accuracy") }}</span>
+                    <span class="gps-metric-value" id="gps-accuracy-val">--</span>
+                </div>
+            </div>
+
+            <div class="gps-zone-bar" id="gps-zone-banner">
+                <div class="gps-zone-text-group">
+                    <svg class="gps-zone-icon" id="gps-zone-icon" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+                    </svg>
+                    <span id="gps-zone-status">{{ _("Waiting for location…") }}</span>
+                </div>
+                <button type="button" class="gps-refresh-btn" id="gps-refresh-btn" title="{{ _("Refresh GPS") }}">
+                    <svg class="gps-refresh-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.2" fill="none">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                    <span class="gps-refresh-text">{{ _("Refresh GPS") }}</span>
+                </button>
+            </div>
+
+            <p id="attendance-gps" class="attendance-help" aria-live="polite">{{ _("Location is checked in real time for precise check-in.") }}</p>
+        </div>
+
+        <!-- Action Button -->
+        <button class="attendance-button primary" id="attendance-action" type="button" disabled>
+            <span class="btn-spinner" id="attendance-spinner" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="3" fill="none">
+                    <circle cx="12" cy="12" r="10" stroke-opacity="0.25"></circle>
+                    <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"></path>
+                </svg>
+            </span>
+            <span id="attendance-action-text">{{ _("Please wait…") }}</span>
+        </button>
         <button class="attendance-button secondary" id="attendance-retry" type="button" hidden>{{ _("Retry") }}</button>
     </section>
+
     <section class="attendance-card" id="attendance-history" hidden>
-        <h2>{{ _("Today's visits") }}</h2><div id="attendance-visits"></div>
+        <div class="attendance-history-header">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            <h2>{{ _("Today's visits") }}</h2>
+        </div>
+        <div id="attendance-visits" class="attendance-visits-list"></div>
     </section>
+
     <a class="attendance-signout" href="/logout">{{ _("Sign Out") }}</a>
     {% endif %}
     {% endif %}
 </main>
 {% endblock %}
 {% block script %}
-<script src="/assets/construction_core/js/site_attendance.js?v=20261021.1"></script>
+<script src="/assets/construction_core/js/site_attendance.js?v=20261024.2"></script>
 {% endblock %}

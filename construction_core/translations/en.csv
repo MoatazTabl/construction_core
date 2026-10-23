@@ -5,7 +5,11 @@ A transaction reference is required for a bank payment.,A transaction reference 
 A user account is created with this email when you save the new employee.,A user account is created with this email when you save the new employee.
 A valid GPS location with accuracy of 50 metres or better is required. Retry outside.,A valid GPS location with accuracy of 50 metres or better is required. Retry outside.
 A valid payment amount and request ID are required.,A valid payment amount and request ID are required.
+Account created successfully.,Account created successfully.
+Account created successfully. Sign in with your email and password.,Account created successfully. Sign in with your email and password.
 Accounts & Payments,Accounts & Payments
+Accuracy,Accuracy
+Acquiring GPS…,Acquiring GPS…
 Active,Active
 Actual attendance cannot be in the future.,Actual attendance cannot be in the future.
 Actual finish,Actual finish
@@ -20,6 +24,7 @@ All Costs,All Costs
 Allocated Amount,Allocated Amount
 "Allow location access in your browser, then retry.","Allow location access in your browser, then retry."
 Allowed Distance (metres),Allowed Distance (metres)
+Allowed Radius,Allowed Radius
 Allowed Site Materials,Allowed Site Materials
 Allowed delay (minutes),Allowed delay (minutes)
 Already registered? Sign in,Already registered? Sign in
@@ -88,6 +93,7 @@ Complete and confirm this employee's pay setup before calculating salary.,Comple
 Complete the employee's pay details and confirm setup before calculating salary.,Complete the employee's pay details and confirm setup before calculating salary.
 Completed On,Completed On
 Confirm & Submit Payment,Confirm & Submit Payment
+Confirm Password,Confirm Password
 Confirm checkout,Confirm checkout
 Confirm employee setup,Confirm employee setup
 Construction Core,Construction Core
@@ -124,6 +130,7 @@ Default Unit,Default Unit
 Description,Description
 Device Token Hash,Device Token Hash
 Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.
+Distance to Site,Distance to Site
 Document,Document
 Document Type,Document Type
 Download PDF,Download PDF
@@ -174,11 +181,18 @@ From Date,From Date
 From Date cannot be after To Date.,From Date cannot be after To Date.
 Full Expense Report,Full Expense Report
 Full Materials Report,Full Materials Report
+GPS Location,GPS Location
+GPS accuracy is {0}m (must be 50m or better). Please step outside under open sky and retry.,GPS accuracy is {0}m (must be 50m or better). Please step outside under open sky and retry.
+GPS signal ready (±{0}m).,GPS signal ready (±{0}m).
 Gender,Gender
 General Attendance,General Attendance
 General Ledger,General Ledger
+Good Accuracy (±{0}m),Good Accuracy (±{0}m)
+High Precision (±{0}m),High Precision (±{0}m)
 Hour,Hour
 Hourly,Hourly
+"If this email is already registered, please sign in with your password. Otherwise, your account has been created.","If this email is already registered, please sign in with your password. Otherwise, your account has been created."
+Inside attendance area,Inside attendance area
 Invalid attendance action. Refresh and try again.,Invalid attendance action. Refresh and try again.
 Invoice / Payment History,Invoice / Payment History
 Invoice Discount Included,Invoice Discount Included
@@ -204,9 +218,11 @@ Loading project costs…,Loading project costs…
 Loading purchases…,Loading purchases…
 Location check timed out. Move outdoors and retry.,Location check timed out. Move outdoors and retry.
 Location confirmed.,Location confirmed.
+Location is checked in real time for precise check-in.,Location is checked in real time for precise check-in.
 Location is checked only when you record attendance.,Location is checked only when you record attendance.
 Location is unavailable in this browser. Use HTTPS and enable location access.,Location is unavailable in this browser. Use HTTPS and enable location access.
 Login Email,Login Email
+Low Accuracy (±{0}m) · Step Outside,Low Accuracy (±{0}m) · Step Outside
 Male,Male
 Material,Material
 Material / Item,Material / Item
@@ -259,6 +275,7 @@ Open visits only,Open visits only
 Original Check In,Original Check In
 Original Check Out,Original Check Out
 Other adjustments / unavailable payment details,Other adjustments / unavailable payment details
+Outside area · Move {0}m closer,Outside area · Move {0}m closer
 Overdue,Overdue
 Overtime Multiplier,Overtime Multiplier
 Page,Page
@@ -270,6 +287,10 @@ Paid From Account (Cash / Bank / Custody),Paid From Account (Cash / Bank / Custo
 Paid To,Paid To
 Pair,Pair
 Partly Paid,Partly Paid
+Password,Password
+Password is too long.,Password is too long.
+Password must be at least 6 characters.,Password must be at least 6 characters.
+Passwords do not match.,Passwords do not match.
 Pay Type,Pay Type
 Payment,Payment
 Payment Allocation,Payment Allocation
@@ -292,6 +313,7 @@ Payments,Payments
 Payments & History,Payments & History
 Payments Made,Payments Made
 Piece,Piece
+Pinpointing location…,Pinpointing location…
 Place one pin at the site entrance. Save before opening the site QR.,Place one pin at the site entrance. Save before opening the site QR.
 Planned End,Planned End
 Planned Late Allowance (minutes),Planned Late Allowance (minutes)
@@ -307,6 +329,7 @@ Prepared On,Prepared On
 Previous,Previous
 Price Lists,Price Lists
 Print,Print
+Print or export attendance poster for this site.,Print or export attendance poster for this site.
 Project,Project
 Project Allowed Item,Project Allowed Item
 Project Cost Detail,Project Cost Detail
@@ -344,7 +367,9 @@ Record Supplier Payment,Record Supplier Payment
 Recorded Cost,Recorded Cost
 Recording payment…,Recording payment…
 Reference Date,Reference Date
+Refining GPS (±{0}m)…,Refining GPS (±{0}m)…
 Refresh,Refresh
+Refresh GPS,Refresh GPS
 Registered through site QR,Registered through site QR
 Registration email could not be sent. Ask your employer to check outgoing email settings.,Registration email could not be sent. Ask your employer to check outgoing email settings.
 Reimbursed Amount,Reimbursed Amount
@@ -375,6 +400,7 @@ Save the employee's pay details first.,Save the employee's pay details first.
 Save the project before changing its planned shift.,Save the project before changing its planned shift.
 Save your project changes before opening the QR.,Save your project changes before opening the QR.
 Saved at {0}.,Saved at {0}.
+Saving attendance…,Saving attendance…
 Scan the QR for your current site to check out.,Scan the QR for your current site to check out.
 Scan to check in or check out,Scan to check in or check out
 Scan with your phone camera to sign in and record site attendance.,Scan with your phone camera to sign in and record site attendance.
@@ -478,6 +504,7 @@ Use the standard Payment Entry for this payment's allocations or deductions.,Use
 Use the standard Payment Entry to pay from an account with a different currency.,Use the standard Payment Entry to pay from an account with a different currency.
 Use your phone camera. Sign in and allow location access.,Use your phone camera. Sign in and allow location access.
 User,User
+Waiting for location…,Waiting for location…
 We will email a link to verify your address and set your password.,We will email a link to verify your address and set your password.
 Week,Week
 Welcome to site attendance,Welcome to site attendance

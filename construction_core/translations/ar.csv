@@ -5,7 +5,11 @@ A transaction reference is required for a bank payment.,يلزم إدخال مر
 A user account is created with this email when you save the new employee.,يُنشأ حساب مستخدم بهذا البريد الإلكتروني عند حفظ الموظف الجديد.
 A valid GPS location with accuracy of 50 metres or better is required. Retry outside.,يلزم موقع GPS صالح بدقة 50 مترًا أو أفضل. أعد المحاولة في الخارج.
 A valid payment amount and request ID are required.,يلزم إدخال مبلغ دفع ومعرّف طلب صالحين.
+Account created successfully.,تم إنشاء الحساب بنجاح.
+Account created successfully. Sign in with your email and password.,تم إنشاء الحساب بنجاح. سجّل الدخول بالبريد الإلكتروني وكلمة المرور.
 Accounts & Payments,الحسابات والمدفوعات
+Accuracy,دقة التحديد
+Acquiring GPS…,جارٍ التقاط GPS…
 Active,نشط
 Actual attendance cannot be in the future.,لا يمكن تسجيل حضور فعلي في وقت مستقبلي.
 Actual finish,النهاية الفعلية
@@ -20,6 +24,7 @@ All Costs,جميع التكاليف
 Allocated Amount,المبلغ المخصص
 "Allow location access in your browser, then retry.",اسمح للمتصفح بالوصول إلى الموقع الجغرافي، ثم أعد المحاولة.
 Allowed Distance (metres),المسافة المسموح بها (متر)
+Allowed Radius,النطاق المسموح
 Allowed Site Materials,المواد المسموح بها للموقع
 Allowed delay (minutes),فترة السماح بالتأخير (دقائق)
 Already registered? Sign in,هل لديك حساب؟ سجّل الدخول
@@ -88,6 +93,7 @@ Complete and confirm this employee's pay setup before calculating salary.,أكم
 Complete the employee's pay details and confirm setup before calculating salary.,أكمل بيانات أجر الموظف وأكّد الإعداد قبل احتساب الراتب.
 Completed On,تاريخ الإكمال
 Confirm & Submit Payment,تأكيد الدفعة واعتمادها
+Confirm Password,تأكيد كلمة المرور
 Confirm checkout,تأكيد الانصراف
 Confirm employee setup,تأكيد إعداد الموظف
 Construction Core,نظام إدارة الإنشاءات
@@ -124,6 +130,7 @@ Default Unit,الوحدة الافتراضية
 Description,الوصف
 Device Token Hash,بصمة رمز وصول الجهاز
 Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,أُعيد تعيين الجهاز. يمكن للموظف تسجيل الحضور باستخدام متصفح بديل. يجب أن يغلق صاحب العمل أي فترة حضور مفتوحة أولًا.
+Distance to Site,المسافة إلى الموقع
 Document,المستند
 Document Type,نوع المستند
 Download PDF,تنزيل PDF
@@ -174,11 +181,18 @@ From Date,من تاريخ
 From Date cannot be after To Date.,لا يمكن أن يكون تاريخ البداية بعد تاريخ النهاية.
 Full Expense Report,تقرير المصروفات الكامل
 Full Materials Report,تقرير المواد الكامل
+GPS Location,موقع GPS
+GPS accuracy is {0}m (must be 50m or better). Please step outside under open sky and retry.,دقة GPS الحالية {0}م (يلزم 50م أو أفضل). يرجى الانتقال إلى مكان مكشوف وإعادة المحاولة.
+GPS signal ready (±{0}m).,إشارة GPS جاهزة بدقة (±{0}م).
 Gender,الجنس
 General Attendance,الحضور العام
 General Ledger,دفتر الأستاذ العام
+Good Accuracy (±{0}m),دقة جيدة (±{0}م)
+High Precision (±{0}m),دقة عالية (±{0}م)
 Hour,ساعة
 Hourly,بالساعة
+"If this email is already registered, please sign in with your password. Otherwise, your account has been created.",إذا كان هذا البريد مسجلاً بالفعل، يُرجى تسجيل الدخول بكلمة المرور. وإلا، فقد تم إنشاء حسابك.
+Inside attendance area,داخل نطاق الحضور للموقع
 Invalid attendance action. Refresh and try again.,إجراء الحضور غير صالح. حدّث الصفحة وأعد المحاولة.
 Invoice / Payment History,الفاتورة / سجل المدفوعات
 Invoice Discount Included,خصم الفاتورة مشمول بالفعل
@@ -204,9 +218,11 @@ Loading project costs…,جارٍ تحميل تكاليف المشروع…
 Loading purchases…,جارٍ تحميل المشتريات…
 Location check timed out. Move outdoors and retry.,انتهت مهلة التحقق من الموقع. انتقل إلى مكان مفتوح وأعد المحاولة.
 Location confirmed.,تم تأكيد الموقع.
+Location is checked in real time for precise check-in.,يتم التحقق من الموقع بدقة في الوقت الفعلي لتسجيل الحضور.
 Location is checked only when you record attendance.,يتم التحقق من موقعك فقط عند تسجيل الحضور أو الانصراف.
 Location is unavailable in this browser. Use HTTPS and enable location access.,الموقع الجغرافي غير متاح في هذا المتصفح. استخدم HTTPS وفعّل الوصول إلى الموقع.
 Login Email,البريد الإلكتروني لتسجيل الدخول
+Low Accuracy (±{0}m) · Step Outside,دقة منخفضة (±{0}م) · انتقل لمكان مكشوف
 Male,ذكر
 Material,المادة
 Material / Item,المادة / الصنف
@@ -259,6 +275,7 @@ Open visits only,فترات الحضور المفتوحة فقط
 Original Check In,وقت الحضور الأصلي
 Original Check Out,وقت الانصراف الأصلي
 Other adjustments / unavailable payment details,تسويات أخرى / تفاصيل دفع غير متاحة
+Outside area · Move {0}m closer,خارج النطاق · اقترب {0}م
 Overdue,متأخر السداد
 Overtime Multiplier,معامل أجر العمل الإضافي
 Page,صفحة
@@ -270,6 +287,10 @@ Paid From Account (Cash / Bank / Custody),حساب الدفع (النقدية / 
 Paid To,المدفوع إلى
 Pair,زوج
 Partly Paid,مدفوع جزئيًا
+Password,كلمة المرور
+Password is too long.,كلمة المرور طويلة جدًا.
+Password must be at least 6 characters.,يجب ألا تقل كلمة المرور عن 6 أحرف.
+Passwords do not match.,كلمتا المرور غير متطابقتين.
 Pay Type,نوع الأجر
 Payment,دفعة
 Payment Allocation,تخصيص الدفعة
@@ -292,6 +313,7 @@ Payments,المدفوعات
 Payments & History,المدفوعات والسجل
 Payments Made,الدفعات المسددة
 Piece,قطعة
+Pinpointing location…,جارٍ تحديد الموقع بدقة…
 Place one pin at the site entrance. Save before opening the site QR.,ضع علامة واحدة عند مدخل الموقع. احفظ قبل فتح رمز QR للموقع.
 Planned End,النهاية المخططة
 Planned Late Allowance (minutes),فترة السماح بالتأخير المخططة (دقائق)
@@ -307,6 +329,7 @@ Prepared On,أُعد في
 Previous,السابق
 Price Lists,قوائم الأسعار
 Print,طباعة
+Print or export attendance poster for this site.,طباعة ملصق الحضور أو تصديره لهذا الموقع.
 Project,المشروع
 Project Allowed Item,مادة مسموح بها للمشروع
 Project Cost Detail,تفاصيل تكاليف المشروع
@@ -344,7 +367,9 @@ Record Supplier Payment,تسجيل دفعة للمورد
 Recorded Cost,التكلفة المسجلة
 Recording payment…,جارٍ تسجيل الدفعة…
 Reference Date,تاريخ المرجع
+Refining GPS (±{0}m)…,جارٍ تحسين دقة GPS (±{0}م)…
 Refresh,تحديث
+Refresh GPS,تحديث GPS
 Registered through site QR,تم التسجيل عبر رمز QR للموقع
 Registration email could not be sent. Ask your employer to check outgoing email settings.,تعذّر إرسال بريد التسجيل. اطلب من صاحب العمل التحقق من إعدادات البريد الصادر.
 Reimbursed Amount,المبلغ المعوض
@@ -375,6 +400,7 @@ Save the employee's pay details first.,احفظ بيانات أجر الموظف
 Save the project before changing its planned shift.,احفظ المشروع قبل تغيير ورديته المخططة.
 Save your project changes before opening the QR.,احفظ تغييرات المشروع قبل فتح رمز QR.
 Saved at {0}.,تم الحفظ في {0}.
+Saving attendance…,جارٍ حفظ الحضور…
 Scan the QR for your current site to check out.,امسح رمز QR لموقعك الحالي لتسجيل الانصراف.
 Scan to check in or check out,امسح لتسجيل الحضور أو الانصراف
 Scan with your phone camera to sign in and record site attendance.,امسح بكاميرا هاتفك لتسجيل الدخول وتسجيل الحضور في الموقع.
@@ -478,6 +504,7 @@ Use the standard Payment Entry for this payment's allocations or deductions.,ا�
 Use the standard Payment Entry to pay from an account with a different currency.,استخدم سند الدفع القياسي للدفع من حساب بعملة مختلفة.
 Use your phone camera. Sign in and allow location access.,استخدم كاميرا هاتفك. سجّل الدخول واسمح بالوصول إلى الموقع الجغرافي.
 User,المستخدم
+Waiting for location…,بانتظار تحديد الموقع…
 We will email a link to verify your address and set your password.,سنرسل رابطًا إلى بريدك الإلكتروني للتحقق من العنوان وتعيين كلمة المرور.
 Week,أسبوع
 Welcome to site attendance,مرحبًا بك في حضور الموقع

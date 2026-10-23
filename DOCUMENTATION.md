@@ -341,9 +341,10 @@ and automatic payroll stay independent. Site sessions are the later project-cost
   ordinary role permissions; mutations require a request-local trusted scope. Poster download GETs
   never create tokens. Project read/print protects poster actions and manager/write protects rotation.
 - `registration.py` owns site-scoped signup and authenticated completion. Attendance Registration
-  is a private pending record. New Website Users receive standard Frappe password setup and only
-  gain Employee linkage/role after verified login. Existing emails are not reassigned or modified.
-  Manager notifications are deduplicated after commit and restricted by Employee/Project access.
+  is a private pending record. New Website Users are created directly with their chosen password,
+  bypassing emailed verification links, and gain Employee linkage/role upon sign-in. Existing emails
+  are not reassigned or modified. Manager notifications are deduplicated after commit and restricted
+  by Employee/Project access.
 - `attendance.py` owns status, GPS checks, browser hashes, sessions, atomic transfers, and resets.
   Site Work Session stores captured times/GPS/source, original times and Versions; Attendance
   Device stores unique credential hashes and revoked history. Employee row locks plus current-read
@@ -366,8 +367,9 @@ and automatic payroll stay independent. Site sessions are the later project-cost
   before QR workers enter Salary Slip calculation. Existing non-QR payroll stays unchanged.
 
 GPS is captured only at attendance actions; these browser controls do not prove physical-device
-identity or prevent forged browser GPS. Production requires HTTPS, reachable map tiles, and outgoing
-email for first-scan registration. No offline attendance is stored. Targeted rollout uses
+identity or prevent forged browser GPS. Production requires HTTPS and reachable map tiles.
+First-scan registration uses regular email and password setup without requiring email verification.
+No offline attendance is stored. Targeted rollout uses
 `bench --site impresamalek.localhost execute construction_core.attendance_setup.setup_site_attendance`
 and a site cache clear; no historical pay, attendance, or employee backfill is performed.
 

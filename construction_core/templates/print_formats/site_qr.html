@@ -4,30 +4,217 @@
     <meta charset="utf-8">
     <title>{{ project.project_name | e }} — {{ _("Site QR") }}</title>
     <style>
-        @page { size: A4 portrait; margin: 12mm; }
+        @page {
+            size: A4 portrait;
+            margin: {% if pdf %}12mm{% else %}0{% endif %};
+        }
         * { box-sizing: border-box; }
-        body { margin: 0; color: #111; background: white; font-family: "DejaVu Sans", sans-serif; text-align: center; }
-        .poster { width: 180mm; margin: 0 auto; }
-        .logo { max-width: 46mm; max-height: 18mm; }
-        h1 { font-size: 22pt; margin: 6mm 0 2mm; }
-        .company { font-size: 11pt; margin: 0 0 2mm; }
-        .qr { display: block; width: 175mm; height: 175mm; margin: 3mm auto; background: white; }
-        p { font-size: 12pt; margin: 3mm 0; }
-        .hint { font-size: 10pt; color: #444; }
-        .print-action { margin: 18px; padding: 10px 24px; cursor: pointer; }
-        @media print { .print-action { display: none; } }
-        @media screen { body { padding: 18px; } .poster { max-width: 100%; } .qr { max-width: 100%; height: auto; } }
+        html, body {
+            margin: 0;
+            padding: 0;
+            color: #111;
+            background: white;
+            font-family: "DejaVu Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            text-align: center;
+        }
+
+        .poster {
+            width: 180mm;
+            margin: 0 auto;
+            padding-top: {% if pdf %}12mm{% else %}24mm{% endif %};
+            padding-bottom: 12mm;
+            padding-left: 12mm;
+            padding-right: 12mm;
+            box-sizing: border-box;
+        }
+
+        .logo-wrap {
+            padding-top: 6mm;
+            margin-bottom: 3mm;
+        }
+        .logo {
+            display: inline-block;
+            max-width: 50mm;
+            max-height: 20mm;
+            object-fit: contain;
+        }
+
+        .company {
+            font-size: 11.5pt;
+            font-weight: 500;
+            color: #333;
+            margin: 0 0 2mm;
+            letter-spacing: 0.2px;
+        }
+        h1 {
+            font-size: 22pt;
+            font-weight: 700;
+            color: #111;
+            margin: 4mm 0 2mm;
+            line-height: 1.25;
+        }
+        .subtitle {
+            font-size: 12pt;
+            color: #444;
+            margin: 2mm 0 3mm;
+            font-weight: 500;
+        }
+        .qr-wrap {
+            margin: 4mm auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .qr {
+            display: block;
+            width: 152mm;
+            height: 152mm;
+            margin: 0 auto;
+            background: white;
+        }
+        .instruction {
+            font-size: 12pt;
+            font-weight: 600;
+            color: #111;
+            margin: 3mm 0 1mm;
+        }
+        .hint {
+            font-size: 9.5pt;
+            color: #555;
+            margin: 2mm 0 0;
+            line-height: 1.4;
+        }
+
+        /* Screen toolbar styling */
+        .print-toolbar {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 12px 24px;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+        .print-toolbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            max-width: 800px;
+            width: 100%;
+        }
+        .print-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #18181b;
+            color: #ffffff;
+            border: 1px solid #18181b;
+            padding: 9px 22px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.15s ease-in-out;
+        }
+        .print-btn:hover {
+            background: #27272a;
+            border-color: #27272a;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+            transform: translateY(-1px);
+        }
+        .print-btn:active {
+            transform: translateY(0);
+        }
+        .print-btn svg {
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        /* Print Media Query */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 0; /* Auto-suppresses browser headers & footers in Chrome, Edge, Firefox */
+            }
+            html, body {
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-toolbar, .no-print {
+                display: none !important;
+            }
+            .poster {
+                width: 180mm !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                padding-top: 24mm !important; /* Generous padding so logo is never eaten */
+                padding-bottom: 10mm !important;
+                padding-left: 12mm !important;
+                padding-right: 12mm !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+        }
+
+        /* Screen Media Query */
+        @media screen {
+            body {
+                background: #f8fafc;
+                padding-bottom: 40px;
+                min-height: 100vh;
+            }
+            .poster {
+                background: #ffffff;
+                max-width: 190mm;
+                margin: 24px auto;
+                padding: 24mm 16mm 20mm;
+                border-radius: 12px;
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.06);
+                border: 1px solid #e2e8f0;
+            }
+            .qr {
+                max-width: 100%;
+                height: auto;
+            }
+        }
     </style>
 </head>
 <body>
-    {% if not pdf %}<button class="print-action" type="button" onclick="window.print()">{{ _("Print") }}</button>{% endif %}
+    {% if not pdf %}
+    <div class="print-toolbar no-print">
+        <div class="print-toolbar-inner">
+            <button class="print-btn" type="button" onclick="window.print()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>{{ _("Print") }}</span>
+            </button>
+        </div>
+    </div>
+    {% endif %}
     <main class="poster">
-        <img class="logo" src="{{ brand.logo | e }}" alt="{{ brand.company | e }}">
+        <div class="logo-wrap">
+            <img class="logo" src="{{ brand.logo | e }}" alt="{{ brand.company | e }}">
+        </div>
         <div class="company">{{ brand.company | e }}</div>
         <h1>{{ project.project_name | e }}</h1>
-        <p>{{ _("Site attendance") }}</p>
-        <img class="qr" src="{{ qr_image | e }}" alt="{{ _("Site attendance QR") }}">
-        <p>{{ _("Scan to check in or check out") }}</p>
+        <p class="subtitle">{{ _("Site attendance") }}</p>
+        <div class="qr-wrap">
+            <img class="qr" src="{{ qr_image | e }}" alt="{{ _("Site attendance QR") }}">
+        </div>
+        <p class="instruction">{{ _("Scan to check in or check out") }}</p>
         <p class="hint">{{ _("Use your phone camera. Sign in and allow location access.") }}</p>
     </main>
 </body>

@@ -153,7 +153,17 @@ function render_site_qr_action(frm) {
     if (!field) return;
     field.$wrapper.empty();
     if (frm.is_new() || !frm.doc.custom_site_location) {
-        field.$wrapper.append($("<p class='text-muted'>").text(__("Save a site location to create its attendance QR.")));
+        field.$wrapper.append($(`
+            <div class="site-qr-placeholder my-2 p-3 border rounded d-flex align-items-center text-muted small"
+                 style="background: var(--fg-color, #f8f9fa); border-color: var(--border-color, #d1d8dd) !important; gap: 10px;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; opacity: 0.65;">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                <span>${__("Save a site location to create its attendance QR.")}</span>
+            </div>
+        `));
         return;
     }
     const open = () => {
@@ -163,7 +173,39 @@ function render_site_qr_action(frm) {
         }
         show_site_qr(frm);
     };
-    $("<button class='btn btn-primary' type='button'>").text(__("Site QR")).on("click", open).appendTo(field.$wrapper);
+
+    const actionCard = $(`
+        <div class="site-qr-card my-2 p-3 border rounded d-flex align-items-center justify-content-between flex-wrap"
+             style="background: var(--fg-color, #f8f9fa); border-color: var(--border-color, #d1d8dd) !important; gap: 12px;">
+            <div class="d-flex align-items-center" style="gap: 12px;">
+                <div class="site-qr-icon-badge rounded d-flex align-items-center justify-content-center"
+                     style="width: 42px; height: 42px; background: var(--control-bg, #ffffff); border: 1px solid var(--border-color, #e2e8f0); color: var(--text-color, #1f272e); flex-shrink: 0;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-weight-bold" style="font-size: 13.5px; color: var(--text-color, #1f272e);">${__("Site Attendance QR")}</div>
+                    <div class="text-muted small">${__("Print or export attendance poster for this site.")}</div>
+                </div>
+            </div>
+            <button class="btn btn-primary btn-sm d-inline-flex align-items-center btn-site-qr-open" type="button"
+                    style="gap: 6px; padding: 7px 16px; font-weight: 500; border-radius: 6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>${__("Site QR")}</span>
+            </button>
+        </div>
+    `);
+
+    actionCard.find(".btn-site-qr-open").on("click", open);
+    actionCard.appendTo(field.$wrapper);
     frm.add_custom_button(__("Site QR"), open);
 }
 
@@ -179,9 +221,16 @@ async function show_site_qr(frm) {
     $("<p class='text-muted'>").text(__("Scan with your phone camera to sign in and record site attendance." )).appendTo(body);
     const url = (method, extra = {}) => "/api/method/construction_core.site_qr." + method + "?" + new URLSearchParams({project: frm.doc.name, ...extra});
     const actions = $("<div class='d-flex flex-wrap' style='gap:8px'>").appendTo(body);
-    [[__("Open"), data.url], [__("Download PDF"), url("download_site_qr", {format: "pdf"})],
-        [__("Download QR"), url("download_site_qr", {format: "svg"})], [__("Print"), url("print_site_qr")]].forEach(([label, href]) => {
-        $("<a class='btn btn-default' target='_blank' rel='noopener'>").text(label).attr("href", href).appendTo(actions);
+    [
+        [__("Print"), url("print_site_qr"), "btn btn-primary", `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>`],
+        [__("Download PDF"), url("download_site_qr", {format: "pdf"}), "btn btn-default", `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`],
+        [__("Download QR"), url("download_site_qr", {format: "svg"}), "btn btn-default", `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`],
+        [__("Open"), data.url, "btn btn-default", `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-inline-end: 6px;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`],
+    ].forEach(([label, href, btnClass, iconHtml]) => {
+        $(`<a class='${btnClass} d-inline-flex align-items-center' target='_blank' rel='noopener'>`)
+            .html(`${iconHtml}<span>${frappe.utils.escape_html(label)}</span>`)
+            .attr("href", href)
+            .appendTo(actions);
     });
     if (data.can_replace) {
         $("<button type='button' class='btn btn-link text-danger mt-3'>").text(__("Replace QR")).appendTo(body).on("click", () => {

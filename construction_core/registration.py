@@ -1,4 +1,4 @@
-"""Site-scoped registration using Frappe's existing email/password verification."""
+"""Site-scoped registration using regular email/password authentication."""
 
 from contextlib import contextmanager
 from datetime import date
@@ -35,7 +35,7 @@ def _active_site(site):
     return project
 
 
-def _details(first_name, last_name, email, gender, date_of_birth, date_of_joining):
+def _details(first_name, last_name, email, password, gender, date_of_birth, date_of_joining, confirm_password=None):
     """Accept only the public identity fields; company and all pay fields stay server-owned."""
     names = []
     for value in (first_name, last_name):
@@ -49,6 +49,12 @@ def _details(first_name, last_name, email, gender, date_of_birth, date_of_joinin
     email = email.strip().lower()
     if not email or validate_email_address(email, throw=True) != email or "," in email:
         frappe.throw(_("Enter one valid login email address."))
+    if not isinstance(password, str) or len(password) < 6:
+        frappe.throw(_("Password must be at least 6 characters."))
+    if len(password) > 140:
+        frappe.throw(_("Password is too long."))
+    if confirm_password is not None and password != confirm_password:
+        frappe.throw(_("Passwords do not match."))
     if gender not in ("Male", "Female"):
         frappe.throw(_("Choose Male or Female."))
     dates = []
@@ -62,23 +68,34 @@ def _details(first_name, last_name, email, gender, date_of_birth, date_of_joinin
     birth, joining = dates
     if birth >= joining or joining > getdate(today()):
         frappe.throw(_("Birth date must be before joining date, and joining date cannot be in the future."))
-    return dict(first_name=names[0], last_name=names[1], email=email, gender=gender,
+    return dict(first_name=names[0], last_name=names[1], email=email, password=password, gender=gender,
                 date_of_birth=birth, date_of_joining=joining)
 
 
 def _registration_message():
     # Existing emails receive the same response without changing accounts or exposing their details.
-    return {"message": _("Check your email to set your password. If you already have an account, sign in or reset your password.")}
+    return {"message": _("If this email is already registered, please sign in with your password. Otherwise, your account has been created.")}
+
+
+def _login_registered_user(email):
+    try:
+        login_manager = getattr(frappe.local, "login_manager", None)
+        if not login_manager:
+            from frappe.auth import LoginManager
+            login_manager = LoginManager()
+        login_manager.login_as(email)
+    except Exception:
+        pass
 
 
 @frappe.whitelist(allow_guest=True, methods=["POST"])
 @rate_limit(limit=20, seconds=3600)
-def register_employee(site, first_name, last_name, email, gender, date_of_birth, date_of_joining):
-    """Create only a pending Website User; the emailed link must be used before Employee creation."""
+def register_employee(site, first_name, last_name, email, password, gender, date_of_birth, date_of_joining, confirm_password=None):
+    """Create a Website User and linked registration with email and password."""
     if frappe.session.user != "Guest":
         frappe.throw(_("You are already signed in. Use your existing employee account."))
     project = _active_site(site)
-    details = _details(first_name, last_name, email, gender, date_of_birth, date_of_joining)
+    details = _details(first_name, last_name, email, password, gender, date_of_birth, date_of_joining, confirm_password)
     # The email limiter sees the canonical address, so casing cannot bypass its limit.
     frappe.form_dict.email = details["email"]
     return _register(project, site, details)
@@ -87,6 +104,7 @@ def register_employee(site, first_name, last_name, email, gender, date_of_birth,
 @rate_limit(key="email", limit=3, seconds=3600, ip_based=False)
 def _register(project, site, details):
     email = details["email"]
+    password = details.pop("password")
     if frappe.db.exists("User", email) or frappe.db.exists("Employee", {
         "personal_email": email,
     }) or frappe.db.exists("Employee", {"company_email": email}):
@@ -97,26 +115,26 @@ def _register(project, site, details):
         user = frappe.get_doc({
             "doctype": "User", "email": email, "first_name": details["first_name"],
             "last_name": details["last_name"], "enabled": 1, "user_type": "Website User",
-            "send_welcome_email": 1, "redirect_url": "/site-attendance?site=" + site,
+            "send_welcome_email": 0, "new_password": password,
         })
         user.insert(ignore_permissions=True)
-        if not user.flags.get("email_sent"):
-            frappe.throw(_("Registration email could not be sent. Ask your employer to check outgoing email settings."))
         with _registration_write():
             frappe.get_doc({
                 "doctype": "Attendance Registration", "project": project.name,
                 "company": project.company, **details,
             }).insert(ignore_permissions=True)
+        _login_registered_user(email)
+        return {"logged_in": True, "message": _("Account created successfully.")}
     except frappe.DuplicateEntryError:
         # Database uniqueness is the final guard when two first-scan requests race.
         frappe.db.rollback(save_point="site_registration")
-    return _registration_message()
+        return _registration_message()
 
 
 @frappe.whitelist(methods=["POST"])
 @rate_limit(limit=30, seconds=60)
 def finish_registration(site):
-    """Create the linked employee once, after native emailed password setup succeeds."""
+    """Create the linked employee once, after registration succeeds."""
     project = _active_site(site)
     user_name = frappe.session.user
     if user_name == "Guest":
@@ -137,8 +155,6 @@ def finish_registration(site):
     registration = frappe.get_doc("Attendance Registration", name, for_update=True)
     if registration.company != project.company:
         frappe.throw(_("Your employee account belongs to another company."), frappe.PermissionError)
-    if not user.last_password_reset_date or user.reset_password_key:
-        frappe.throw(_("Use the email link to set your password before recording attendance."), frappe.PermissionError)
     if registration.employee:
         frappe.throw(_("Your employee registration needs employer review."), frappe.PermissionError)
 
