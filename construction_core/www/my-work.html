@@ -1,0 +1,63 @@
+{% extends "templates/web.html" %}
+{% block navbar %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block style %}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/assets/construction_core/css/site_attendance.css?v=20261025.1">
+<link rel="stylesheet" href="/assets/construction_core/css/my_work.css?v=20261025.1">
+{% endblock %}
+{% block page_content %}
+<main class="attendance-shell my-work">
+    <header class="attendance-header">
+        <div class="attendance-brand">
+            <img src="/assets/construction_core/images/malek-icon.webp" alt="{{ _("Construction Hub") }}">
+            <div><h1>{{ _("My Work") }}</h1><p id="my-work-name"></p></div>
+        </div>
+        <a href="/me">{{ _("My Account") }}</a>
+    </header>
+    <p id="my-work-message" role="status" aria-live="polite">{{ _("Loading your information…") }}</p>
+    <nav class="my-work-tabs" aria-label="{{ _("My Work sections") }}">
+        <button type="button" data-section="work" aria-pressed="true">{{ _("Work") }}</button>
+        <button type="button" data-section="pay" aria-pressed="false">{{ _("Pay") }}</button>
+        <button type="button" data-section="profile" aria-pressed="false">{{ _("Profile") }}</button>
+    </nav>
+    <section id="my-work-work" class="attendance-card" aria-label="{{ _("Work") }}">
+        <h2>{{ _("My work time") }}</h2>
+        <form id="my-work-dates" class="my-work-filters">
+            <label>{{ _("From Date") }}<input type="date" name="from_date" value="{{ month_start }}" required></label>
+            <label>{{ _("To Date") }}<input type="date" name="to_date" value="{{ today }}" required></label>
+            <button class="attendance-button secondary" type="submit">{{ _("Refresh") }}</button>
+        </form>
+        <p class="my-work-help">{{ _("Pending hours may change when your supervisor reviews breaks and overtime.") }}</p>
+        <div id="my-work-days"></div>
+        <div class="my-work-paging">
+            <button type="button" id="work-previous">{{ _("Previous") }}</button>
+            <span id="work-count" role="status"></span>
+            <button type="button" id="work-next">{{ _("Next") }}</button>
+        </div>
+    </section>
+    <section id="my-work-pay" class="attendance-card" aria-label="{{ _("Pay") }}" hidden>
+        <h2>{{ _("My pay") }}</h2>
+        <div id="my-work-rate"></div>
+        <div id="my-work-earned"></div>
+        <h3>{{ _("Submitted payslips") }}</h3>
+        <p class="my-work-help">{{ _("Payslip net pay is the calculated salary amount. It does not confirm payment.") }}</p>
+        <div id="my-work-slips"></div>
+        <div class="my-work-paging">
+            <button type="button" id="slip-previous">{{ _("Previous") }}</button>
+            <button type="button" id="slip-next">{{ _("Next") }}</button>
+        </div>
+    </section>
+    <section id="my-work-profile" class="attendance-card" aria-label="{{ _("Profile") }}" hidden>
+        <h2>{{ _("My profile") }}</h2>
+        <p class="my-work-help">{{ _("Contact your employer if these details need correcting.") }}</p>
+        <div id="my-work-details"></div>
+        <h3>{{ _("Assigned sites") }}</h3><div id="my-work-sites"></div>
+        <h3>{{ _("Worker Certificates") }}</h3><div id="my-work-certificates"></div>
+    </section>
+</main>
+{% endblock %}
+{% block script %}
+<script>frappe._messages = Object.assign(frappe._messages || {}, {{ my_work_messages | tojson }});</script>
+<script src="/assets/construction_core/js/my_work.js?v=20261026.5"></script>
+{% endblock %}

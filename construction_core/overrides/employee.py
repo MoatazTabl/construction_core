@@ -22,6 +22,9 @@ def validate_site_pay(doc, method=None):
     pay_type = doc.get("custom_site_pay_type")
     rate = flt(doc.get("custom_site_base_rate"))
     multiplier = flt(doc.get("custom_site_overtime_multiplier"))
+    normal_days = doc.get("custom_site_normal_days")
+    if normal_days not in (None, "", 0) and (not isfinite(flt(normal_days)) or not 0 < flt(normal_days) <= 31):
+        frappe.throw(_("Normal Days per Month must be greater than zero and at most 31."))
     if not pay_type and not rate and not multiplier:
         return
 

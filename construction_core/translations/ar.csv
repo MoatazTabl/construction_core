@@ -4,11 +4,17 @@ A selected visit is already checked out. Refresh the list.,تم تسجيل ال�
 A transaction reference is required for a bank payment.,يلزم إدخال مرجع العملية للدفع البنكي.
 A user account is created with this email when you save the new employee.,يُنشأ حساب مستخدم بهذا البريد الإلكتروني عند حفظ الموظف الجديد.
 A valid GPS location with accuracy of 50 metres or better is required. Retry outside.,يلزم موقع GPS صالح بدقة 50 مترًا أو أفضل. أعد المحاولة في الخارج.
+A valid joining date and eligible employee status are required for payroll.,يلزم تاريخ التحاق صالح وحالة موظف مؤهلة لحساب الراتب.
 A valid payment amount and request ID are required.,يلزم إدخال مبلغ دفع ومعرّف طلب صالحين.
+A valid salary payment request ID is required.,يلزم معرّف صالح لطلب دفع الراتب.
 Account created successfully.,تم إنشاء الحساب بنجاح.
 Account created successfully. Sign in with your email and password.,تم إنشاء الحساب بنجاح. سجّل الدخول بالبريد الإلكتروني وكلمة المرور.
+Accounting dates cannot be in the future.,لا يمكن أن تكون التواريخ المحاسبية في المستقبل.
+Accounting references require review before another salary transaction.,يجب مراجعة المراجع المحاسبية قبل إجراء معاملة أخرى على الراتب.
 Accounts & Payments,الحسابات والمدفوعات
+Accrual,إثبات الاستحقاق
 Accuracy,دقة التحديد
+Acknowledge the attendance exceptions and enter a review reason.,أقرّ باستثناءات الحضور وأدخل سبب المراجعة.
 Acquiring GPS…,جارٍ التقاط GPS…
 Active,نشط
 Actual attendance cannot be in the future.,لا يمكن تسجيل حضور فعلي في وقت مستقبلي.
@@ -17,8 +23,18 @@ Actual finishing time,وقت الانتهاء الفعلي
 Actual start,البداية الفعلية
 Add each certificate with its issue and expiry dates.,أضف كل شهادة مع تاريخ إصدارها وانتهائها.
 Add missed attendance,إضافة حضور لم يُسجَّل
+Add salary adjustment,إضافة تسوية راتب
+Adjustment Reason,سبب التسوية
+Adjustment saved. Preview salary again.,تم حفظ التسوية. اعرض معاينة الراتب مجددًا.
+Advance,سلفة
+Advance Amount,مبلغ السلفة
 Advance Applied,السلفة المطبقة
+Advance recovery,استرداد السلفة
+Advances applied,السلف المخصومة من المستحقات
+Agreed Base Rate,الأجر الأساسي المتفق عليه
 Agreed Site Rate,السعر المتفق عليه للموقع
+"Agreed monthly divisor for overtime and deductions, up to 31 days. Required before monthly salary calculation.",عدد الأيام الشهري المتفق عليه لحساب الإضافي والاستقطاعات، بحد أقصى 31 يومًا. مطلوب قبل حساب الراتب الشهري.
+All,الكل
 All Costs,جميع التكاليف
 "All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read.",جميع المبالغ بعملة {0}. تشمل المشتريات الضرائب والخصومات والتقريب، وتُحتسب المصروفات بالمبالغ المعتمدة. تشمل الإجماليات الفواتير المعتمدة غير المسددة بعد خصم المرتجعات. تعرض صفوف المواد القيم قبل الضرائب. تعكس الإجماليات السجلات التي يمكنك الاطلاع عليها.
 Allocated Amount,المبلغ المخصص
@@ -34,32 +50,69 @@ Amount Paid,المبلغ المدفوع
 Amount Paid on the Spot,المبلغ المدفوع فورًا
 Amount Received,المبلغ المستلم
 An active employee profile for this company is required. Contact your employer.,يلزم ملف موظف نشط تابع لهذه الشركة. تواصل مع صاحب العمل.
+An active linked employee profile is required to view My Work.,يلزم ملف موظف نشط مرتبط بالحساب لعرض عملي.
+An adjustment has already been included in submitted salary.,أُدرجت إحدى التسويات بالفعل في راتب معتمد.
+An existing salary assignment conflicts with this setup. Review it in HRMS.,يوجد تعارض مع إسناد راتب قائم. راجعه في HRMS.
+Another Salary Slip overlaps this employee's period. Review it before continuing.,يتداخل كشف راتب آخر مع فترة هذا الموظف. راجعه قبل المتابعة.
 Another browser is registered to you. Ask your employer to reset your attendance device.,يوجد متصفح آخر مسجّل باسمك. اطلب من صاحب العمل إعادة تعيين جهاز الحضور.
+Apply monthly lateness deductions,تطبيق استقطاعات التأخير الشهرية
 Approval Status,حالة الاعتماد
+Approve overtime or resolve the extra time before approving this workday.,اعتمد العمل الإضافي أو عالج الوقت الزائد قبل اعتماد يوم العمل.
+Approve workday,اعتماد يوم العمل
+Approved,معتمد
+Approved Site Work,العمل المعتمد بالمواقع
+Approved overtime hours,ساعات العمل الإضافي المعتمدة
+Approved regular hours,ساعات العمل العادية المعتمدة
 Assign active employees from this company. An employee can work on more than one site.,عيّن موظفين نشطين من هذه الشركة. يمكن للموظف العمل في أكثر من موقع.
 Assigned Employees,الموظفون المعيّنون
 Assigned employees must be active and belong to the project company.,يجب أن يكون الموظفون المعيّنون نشطين وتابعين لشركة المشروع.
+Assigned sites,المواقع المعيّنة
+Assignment Starts From,بدء الإسناد من
 Attendance Device,جهاز الحضور
 Attendance Registration,التسجيل في نظام الحضور
 Attendance Request ID,معرّف طلب الحضور
+Attendance Review,مراجعة الحضور
+Attendance and payroll must belong to the same company.,يجب أن يتبع الحضور والراتب الشركة نفسها.
+Attendance approval contains invalid payable time.,تحتوي مراجعة الحضور على مدة مستحقة للأجر غير صالحة.
+Attendance changed. Refresh and review the workday before payroll.,تغير الحضور. حدّث البيانات وراجع يوم العمل قبل حساب الراتب.
+Attendance changed. Refresh the workday.,تغيّرت بيانات الحضور. حدّث يوم العمل.
+Attendance changed; a new review is required.,تغيّرت بيانات الحضور؛ تلزم مراجعة جديدة.
 Attendance could not be loaded. Check your project access and retry.,تعذّر تحميل الحضور. تحقق من صلاحية وصولك إلى المشروع وأعد المحاولة.
 Attendance could not be saved. Check your connection and retry.,تعذّر حفظ الحضور. تحقق من اتصالك وأعد المحاولة.
+Attendance exceptions acknowledged,تم الإقرار باستثناءات الحضور
 Attendance is busy. Retry to record your time.,نظام الحضور مشغول. أعد المحاولة لتسجيل وقتك.
 Attendance radius must be a positive whole number of meters.,يجب أن يكون نطاق الحضور عددًا صحيحًا موجبًا بالأمتار.
+Attendance reason,سبب تعديل الحضور
+Attendance review was not found.,لم يتم العثور على مراجعة الحضور.
+Attendance summary could not be queued,تعذّرت إضافة ملخص الحضور إلى قائمة الإرسال
+Attendance visit was not found.,لم يتم العثور على فترة الحضور.
+Available salary advances,سلف الراتب المتاحة
 Average Unit Cost,متوسط تكلفة الوحدة
 Bag,كيس
 Base Rate,الأجر الأساسي
+Beyond allowance (minutes),التأخير بعد السماح (بالدقائق)
 "Birth date must be before joining date, and joining date cannot be in the future.",يجب أن يسبق تاريخ الميلاد تاريخ الالتحاق بالعمل، وألا يكون تاريخ الالتحاق في المستقبل.
 Bought By,المشتري
 Bought By must be an active employee of the invoice company.,يجب أن يكون المشتري موظفًا نشطًا في الشركة المسجلة في الفاتورة.
 Box,صندوق
 Budget Used,نسبة استخدام الميزانية
 Buyer Name,اسم المشتري
+Calculated from site attendance,محسوب من حضور المواقع
+Calculation Currency Precision,دقة العملة المستخدمة بالحساب
+Cancel,إلغاء
+Cancel advance recoveries before cancelling its payment.,ألغِ عمليات استرداد السلفة قبل إلغاء دفعها.
+Cancel posting,إلغاء القيد
+Cancel salary adjustment,إلغاء تسوية الراتب
+Cancel salary settlements before cancelling the earnings entry.,ألغِ تسويات الراتب قبل إلغاء قيد المستحقات.
+Cancel site salary,إلغاء راتب الموقع
+Cancellation Reason,سبب الإلغاء
 Cancelled,ملغى
+Cash or bank payment,الدفع نقدًا أو عبر البنك
 Category,الفئة
 Centimeter,سنتيمتر
 Certificate Name,اسم الشهادة
 Certificates,الشهادات
+Change payroll frequency only at the start of a complete pay period.,غيّر دورية الراتب فقط في بداية فترة أجر كاملة.
 Chart of Accounts,شجرة الحسابات
 Check In,تسجيل الحضور
 Check Out,تسجيل الانصراف
@@ -80,22 +133,36 @@ Checking your location…,جارٍ التحقق من موقعك…
 Checkout Request ID,معرّف طلب الانصراف
 Choose Male or Female.,اختر ذكرًا أو أنثى.
 Choose PDF or SVG for the QR download.,اختر PDF أو SVG لتنزيل رمز QR.
+Choose a company and employee first.,اختر الشركة والموظف أولًا.
+Choose a payroll frequency compatible with this employee's pay type.,اختر دورية راتب متوافقة مع نوع أجر الموظف.
+Choose a site salary accounting entry.,اختر قيدًا محاسبيًا لراتب الموقع.
+Choose a submitted site Salary Slip in the employee's company currency.,اختر قسيمة راتب موقع معتمدة بعملة شركة الموظف.
 Choose a valid attendance date range.,اختر نطاق تواريخ صالحًا للحضور.
+Choose a valid week or calendar month.,اختر أسبوعًا أو شهرًا تقويميًا صالحًا.
+Choose an active employee before recording a salary advance.,اختر موظفًا نشطًا قبل تسجيل سلفة راتب.
 Choose an active employee from this project's company.,اختر موظفًا نشطًا تابعًا لشركة هذا المشروع.
+Choose an employee and pay period.,اختر الموظف وفترة الأجر.
+Choose an existing native holiday calendar. Existing assignments will be preserved.,اختر تقويم عطلات قائمًا في HRMS. ستُحفظ الإسنادات الحالية.
 Choose how the base rate is measured. Leave blank if site pay is not configured.,اختر أساس احتساب الأجر الأساسي. اترك الحقل فارغًا إذا لم يُحدّد أجر الموقع بعد.
 Choose one site location on the map.,اختر موقع عمل واحدًا على الخريطة.
 Choose valid attendance filters.,اختر عوامل تصفية صالحة للحضور.
 Choose valid shift start and end times.,اختر وقتين صالحين لبداية الوردية ونهايتها.
 Claimed Amount,المبلغ المطالب به
+Close all visits before approving this workday.,أغلق جميع فترات الحضور قبل اعتماد يوم العمل.
+Close all visits before correcting this workday.,أغلق جميع فترات الحضور قبل تصحيح يوم العمل.
 Closed,مغلق
 Company,الشركة
+Complete and confirm this employee's pay setup before approving work.,أكمل إعداد أجر الموظف وأكّده قبل اعتماد العمل.
 Complete and confirm this employee's pay setup before calculating salary.,أكمل إعداد أجر هذا الموظف وأكّده قبل احتساب الراتب.
+Complete the employee's agreed pay settings before calculating salary.,أكمل إعدادات الأجر المتفق عليها للموظف قبل حساب الراتب.
 Complete the employee's pay details and confirm setup before calculating salary.,أكمل بيانات أجر الموظف وأكّد الإعداد قبل احتساب الراتب.
 Completed On,تاريخ الإكمال
 Confirm & Submit Payment,تأكيد الدفعة واعتمادها
 Confirm Password,تأكيد كلمة المرور
 Confirm checkout,تأكيد الانصراف
 Confirm employee setup,تأكيد إعداد الموظف
+Confirm money already paid and advances to recover.,أكد المبلغ المدفوع بالفعل والسلف المطلوب استردادها.
+Confirm the complete period and the current rates before submitting salary.,أكّد مراجعة الفترة كاملة والأسعار الحالية قبل اعتماد الراتب.
 Construction Core,نظام إدارة الإنشاءات
 Construction Expense Voucher,سند مصروفات الموقع
 Construction Hub,مركز الإنشاءات
@@ -106,28 +173,40 @@ Construction Project Summary,ملخص مشروع البناء
 Construction Purchase Order,أمر شراء الموقع
 Construction Site,موقع الإنشاءات
 Construction Site Type,نوع موقع الإنشاءات
+Contact your employer if these details need correcting.,تواصل مع صاحب العمل إذا احتاجت هذه البيانات إلى تصحيح.
+Correct attendance,تصحيح الحضور
+Correct visit at {0},تصحيح فترة الحضور في {0}
 Cost,التكلفة
 Cost Before Tax,التكلفة قبل الضرائب
 Cost Centers,مراكز التكلفة
 Cost Type,نوع التكلفة
 "Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.",تشمل التكاليف الفواتير المعتمدة بعد خصم المرتجعات. تشمل إجماليات المشتريات الضرائب، بينما تعرض صفوف المواد القيم قبل الضرائب. تشمل الفواتير غير المسددة. تُدرج المشتريات المسودة منفصلة عن التكاليف المسجلة.
 Create,إنشاء
+Create Additional Salary,إنشاء راتب إضافي
 Create Employee Account,إنشاء حساب موظف
 Create account and email setup link,إنشاء الحساب وإرسال رابط الإعداد بالبريد
 Credit / adjustment,رصيد دائن / تسوية
 Credits / Adjustments,الأرصدة الدائنة / التسويات
 Cubic Meter,متر مكعب
 Currency,العملة
+Current Address,العنوان الحالي
+Current Employee pay settings apply to this whole period. Review them before finalizing.,تُطبَّق إعدادات أجر الموظف الحالية على الفترة كاملة. راجعها قبل الاعتماد النهائي.
 Currently on site: {0} · Matching visits: {1},الموجودون بالموقع حاليًا: {0} · فترات الحضور المطابقة: {1}
 Daily,باليوم
 Dashboard,لوحة المعلومات
 Date,التاريخ
+Date in pay period,تاريخ ضمن فترة الأجر
 Date of Birth,تاريخ الميلاد
 Date of Joining,تاريخ الالتحاق بالعمل
 Day,يوم
 Debit Note Issued,تم إصدار إشعار مدين
+Deduction,استقطاع
+Deductions,الاستقطاعات
+Deductions exceed earnings. Resolve the pending adjustments; negative net pay is not allowed.,تتجاوز الاستقطاعات الأجر المستحق. عالج التسويات المعلقة؛ لا يُسمح بصافي راتب سالب.
+Default Shift,الوردية الافتراضية
 Default Unit,الوحدة الافتراضية
 Description,الوصف
+Designation,المسمى الوظيفي
 Device Token Hash,بصمة رمز وصول الجهاز
 Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,أُعيد تعيين الجهاز. يمكن للموظف تسجيل الحضور باستخدام متصفح بديل. يجب أن يغلق صاحب العمل أي فترة حضور مفتوحة أولًا.
 Distance to Site,المسافة إلى الموقع
@@ -138,6 +217,9 @@ Download QR,تنزيل رمز QR
 Draft,مسودة
 Due Date,تاريخ الاستحقاق
 Duration (hours),المدة (ساعات)
+Earnings,المستحقات
+Earnings not posted,المستحقات غير مثبتة محاسبيًا
+Earnings posted,المستحقات مثبتة محاسبيًا
 Employee,الموظف
 Employee Name,اسم الموظف
 Employee Profiles,ملفات الموظفين
@@ -151,20 +233,30 @@ Employer Entry,إدخال صاحب العمل
 End now,الإنهاء الآن
 End shift,إنهاء الوردية
 End your visit at {0} and check in at {1} now?,هل تريد إنهاء وجودك في {0} وتسجيل الحضور في {1} الآن؟
+"Enter Normal Days per Month between zero and 31, excluding zero.",أدخل عدد أيام الشهر الاعتيادية أكبر من صفر وبحد أقصى 31.
+Enter a non-negative amount at the currency precision.,أدخل مبلغًا غير سالب وفق دقة العملة.
+Enter a payroll reason of up to 1000 characters.,أدخل سببًا متعلقًا بالراتب لا يتجاوز 1000 حرف.
+Enter a positive adjustment amount.,أدخل مبلغ تسوية موجبًا.
 Enter a reason for resetting the attendance device.,أدخل سبب إعادة تعيين جهاز الحضور.
 Enter a valid actual attendance date and time.,أدخل تاريخًا ووقتًا صالحين للحضور الفعلي.
 Enter a valid employee name.,أدخل اسم موظف صالحًا.
+Enter a valid payroll date.,أدخل تاريخ راتب صالحًا.
 Enter an amount greater than zero and no more than the amount due.,أدخل مبلغًا أكبر من صفر ولا يتجاوز المبلغ المستحق.
 Enter an attendance correction reason of up to 1000 characters.,أدخل سبب تصحيح الحضور بما لا يتجاوز 1000 حرف.
+Enter finite payroll amounts and rates.,أدخل مبالغ ومعدلات أجر بأرقام محدودة صالحة.
 Enter one valid login email address.,أدخل عنوان بريد إلكتروني واحدًا صالحًا لتسجيل الدخول.
 "Enter the employee's pay type, base rate, and overtime multiplier first.",أدخل أولًا نوع أجر الموظف ومعدل الأجر الأساسي ومعامل العمل الإضافي.
 Enter valid birth and joining dates.,أدخل تاريخي ميلاد والتحاق بالعمل صالحين.
+Enter valid unpaid break and excluded minutes for these visits.,أدخل دقائق صحيحة للاستراحات غير المدفوعة والوقت المستبعد لهذه الفترات.
 Enter your personal details. Your employer will complete your pay setup.,أدخل بياناتك الشخصية. سيكمل صاحب العمل إعداد أجرك.
 Estimated Budget,الميزانية التقديرية
 Estimated Max Qty,الحد الأقصى التقديري للكمية
 Estimated Project Cost (Budget),التكلفة التقديرية للمشروع (الميزانية)
 Event,الحدث
 Exchange Rate,سعر الصرف
+Excluded time (minutes),الوقت المستبعد (بالدقائق)
+Exclusion reason,سبب الاستبعاد
+Existing holiday assignments are preserved. Review calendar changes in HRMS.,تُحفظ إسنادات العطلات الحالية. راجع تغييرات التقويم في HRMS.
 Expected Finish Date,تاريخ الانتهاء المتوقع
 Expense Categories,فئات المصروفات
 Expense Category,فئة المصروف
@@ -173,9 +265,12 @@ Expense Report,تقرير المصروفات
 Expense recorded & paid ({0}),تم تسجيل المصروف ودفعه ({0})
 Expenses,المصروفات
 Expiry Date,تاريخ الانتهاء
+Explain this credit or deduction. Do not charge the same absence twice.,وضّح سبب الإضافة أو الاستقطاع. لا تخصم الغياب نفسه مرتين.
 Female,أنثى
 Final Total,الإجمالي النهائي
 "Final total after tax, discounts and rounding, less payments and applied credits.",الإجمالي النهائي بعد الضرائب والخصومات والتقريب، مطروحًا منه المدفوعات والأرصدة الدائنة المطبقة.
+Finalize salary,اعتماد الراتب نهائيًا
+Finalized net earnings,صافي الأجر المعتمد
 First Name,الاسم الأول
 From Date,من تاريخ
 From Date cannot be after To Date.,لا يمكن أن يكون تاريخ البداية بعد تاريخ النهاية.
@@ -188,12 +283,20 @@ Gender,الجنس
 General Attendance,الحضور العام
 General Ledger,دفتر الأستاذ العام
 Good Accuracy (±{0}m),دقة جيدة (±{0}م)
+Gross Pay,إجمالي الأجر
+HRMS recalculation differs from the approved preview. Preview again.,يختلف حساب HRMS عن المعاينة المعتمدة. اعرض المعاينة مجددًا.
 High Precision (±{0}m),دقة عالية (±{0}م)
+Holiday List,قائمة العطلات
 Hour,ساعة
 Hourly,بالساعة
+Hourly and daily pay already exclude unworked time; do not deduct lateness again.,الأجر بالساعة واليوم يستبعد الوقت غير المعمول بالفعل؛ لا تخصم التأخير مرة أخرى.
+How this was calculated,كيف تم الحساب
+I confirm the current agreed rates apply to the whole period.,أؤكد تطبيق الأسعار الحالية المتفق عليها على الفترة كاملة.
+"I reviewed the complete period, missing scans, absences, and non-site pay.",راجعت الفترة كاملة والتسجيلات الناقصة والغياب والأجر عن العمل خارج المواقع.
 "If this email is already registered, please sign in with your password. Otherwise, your account has been created.",إذا كان هذا البريد مسجلاً بالفعل، يُرجى تسجيل الدخول بكلمة المرور. وإلا، فقد تم إنشاء حسابك.
 Inside attendance area,داخل نطاق الحضور للموقع
 Invalid attendance action. Refresh and try again.,إجراء الحضور غير صالح. حدّث الصفحة وأعد المحاولة.
+Invalid payroll request. Refresh and try again.,طلب راتب غير صالح. حدّث الصفحة وحاول مجددًا.
 Invoice / Payment History,الفاتورة / سجل المدفوعات
 Invoice Discount Included,خصم الفاتورة مشمول بالفعل
 Invoice Taxes & Adjustments,ضرائب الفاتورة والتسويات
@@ -209,13 +312,17 @@ Kg,كيلوغرام
 Kilogram,كيلوغرام
 Last Name,اسم العائلة
 Late allowance must be a non-negative whole number of minutes.,يجب أن تكون فترة السماح بالتأخير عددًا صحيحًا من الدقائق لا يقل عن صفر.
+Late arrivals for {0},التأخيرات ليوم {0}
+Lateness is informational; no additional deduction is applied.,التأخير للعرض فقط؛ لا يُطبَّق استقطاع إضافي.
 Latest 20 expense lines. Open the report for the full history.,آخر 20 بند مصروفات. افتح التقرير للاطلاع على السجل الكامل.
 Latest 20 transaction lines.,آخر 20 بند معاملات.
+Linked payroll or accounting protects this salary. Record a financial adjustment instead.,تحمي مستندات الرواتب أو المحاسبة المرتبطة هذا الراتب. سجّل تسوية مالية.
 Litre,لتر
 Loading attendance…,جارٍ تحميل الحضور…
 Loading payment history…,جارٍ تحميل سجل المدفوعات…
 Loading project costs…,جارٍ تحميل تكاليف المشروع…
 Loading purchases…,جارٍ تحميل المشتريات…
+Loading your information…,جارٍ تحميل معلوماتك…
 Location check timed out. Move outdoors and retry.,انتهت مهلة التحقق من الموقع. انتقل إلى مكان مفتوح وأعد المحاولة.
 Location confirmed.,تم تأكيد الموقع.
 Location is checked in real time for precise check-in.,يتم التحقق من الموقع بدقة في الوقت الفعلي لتسجيل الحضور.
@@ -238,25 +345,46 @@ Materials Report,تقرير المواد
 Meter,متر
 Metric Ton,طن متري
 Millimeter,ملليمتر
+Mobile,الهاتف المحمول
 Monthly,شهري
 Monthly Spending — Latest 12 Active Months,الإنفاق الشهري — آخر 12 شهرًا بها حركة
+Monthly base pay covers the whole period.,يغطي الأجر الأساسي الشهري الفترة كاملة.
+Monthly employees require calendar-month salary slips.,يلزم كشف راتب لشهر تقويمي لموظفي الأجر الشهري.
 Must be Whole Number,أعداد صحيحة فقط
+My Account,حسابي
+My Work,عملي
+My Work sections,أقسام عملي
+My pay,أجري
+My profile,ملفي الشخصي
+My work time,وقت عملي
 Needs Employer Review,بحاجة إلى مراجعة صاحب العمل
 Needs employer review,بحاجة إلى مراجعة صاحب العمل
 Needs setup,بحاجة إلى إكمال الإعداد
+Net Pay,صافي الأجر
 Net Quantity,صافي الكمية
+Net earned,صافي المستحقات
 "New crew assignments require an active, open project.",تتطلب تعيينات العمال الجديدة مشروعًا نشطًا ومفتوحًا.
 "New worker: complete pay details, then confirm employee setup.",عامل جديد: أكمل بيانات الأجر ثم أكّد إعداد الموظف.
 Next,التالي
+No assigned sites.,لا توجد مواقع معيّنة.
 No attendance matches these filters.,لا يوجد حضور يطابق عوامل التصفية هذه.
 No budget set,لم تُحدد ميزانية
+No finalized earnings are available yet.,لا تتوفر أجور معتمدة بعد.
+No matching site salaries.,لا توجد رواتب مواقع مطابقة.
 No material purchases for this project.,لا توجد مشتريات مواد لهذا المشروع.
+No salary accounting entries yet.,لا توجد قيود محاسبية للراتب بعد.
 No site attendance recorded yet.,لم يُسجَّل أي حضور في الموقع بعد.
 No site shift set. Employee default shifts apply when available.,لم تُحدَّد وردية للموقع. تُطبَّق الورديات الافتراضية للموظفين عند توفرها.
 No spending recorded yet.,لم يُسجل أي إنفاق بعد.
 No submitted costs for this project.,لا توجد تكاليف معتمدة لهذا المشروع.
 No submitted material purchases for this project.,لا توجد مشتريات مواد معتمدة لهذا المشروع.
+No submitted payslips are available.,لا توجد قسائم راتب معتمدة متاحة.
 "No submitted, approved expense claims for this project.",لا توجد مطالبات مصروفات معتمدة وموافق عليها لهذا المشروع.
+No work recorded in this period.,لا يوجد عمل مسجل خلال هذه الفترة.
+No worker certificates recorded.,لا توجد شهادات عامل مسجلة.
+Normal Days per Month,أيام الشهر الاعتيادية
+Normal Days per Month must be greater than zero and at most 31.,يجب أن يكون عدد أيام الشهر الاعتيادية أكبر من صفر وبحد أقصى 31.
+Normal Hourly Rate,الأجر الاعتيادي للساعة
 Nos,قطعة
 Not in assigned crew,غير مضاف إلى فريق الموقع
 Nothing is confirmed until a saved time appears. Retry if needed.,لا يُؤكّد التسجيل حتى يظهر وقت الحفظ. أعد المحاولة عند الحاجة.
@@ -265,7 +393,10 @@ Only an authorized manager can replace the site QR code.,يمكن للمدير �
 Only an authorized project manager can correct attendance.,يمكن لمدير مشروع مخوّل فقط تصحيح الحضور.
 Only an authorized project manager can set planned shifts.,يمكن لمدير مشروع مخوّل فقط تحديد الورديات المخططة.
 Only an employee manager can confirm employee setup.,يمكن لمسؤول الموظفين فقط تأكيد إعداد الموظف.
+Only an employee manager can manage site payroll.,يمكن لمسؤول الموظفين فقط إدارة رواتب المواقع.
 Only an employee manager can reset attendance devices.,يمكن لمسؤول الموظفين فقط إعادة تعيين أجهزة الحضور.
+Only completed payroll periods can be submitted.,يمكن اعتماد فترات الأجر المكتملة فقط.
+Only submitted salary slips can be cancelled.,يمكن إلغاء كشوف الرواتب المعتمدة فقط.
 Open,فتح
 Open Payment Entry,فتح سند الدفع
 Open Site QR once before printing or downloading it.,افتح رمز QR للموقع أولًا قبل طباعته أو تنزيله.
@@ -274,15 +405,20 @@ Open the attendance page again to register this browser.,افتح صفحة ال�
 Open visits only,فترات الحضور المفتوحة فقط
 Original Check In,وقت الحضور الأصلي
 Original Check Out,وقت الانصراف الأصلي
+Original Salary Slip,كشف الراتب الأصلي
 Other adjustments / unavailable payment details,تسويات أخرى / تفاصيل دفع غير متاحة
 Outside area · Move {0}m closer,خارج النطاق · اقترب {0}م
 Overdue,متأخر السداد
 Overtime Multiplier,معامل أجر العمل الإضافي
+Overtime approved,تم اعتماد العمل الإضافي
+Overtime awaiting approval (hours),العمل الإضافي بانتظار الاعتماد (بالساعات)
+Overtime seconds,ثواني العمل الإضافي
 Page,صفحة
 Paid,مدفوع
 Paid From,المدفوع من
 Paid From (Cash / Bank / Custody Account),الدفع من (النقدية / البنك / حساب العهدة)
 Paid From (Cash / Bank),الدفع من (النقدية / البنك)
+Paid From Account,الحساب المدفوع منه
 Paid From Account (Cash / Bank / Custody),حساب الدفع (النقدية / البنك / العهدة)
 Paid To,المدفوع إلى
 Pair,زوج
@@ -291,6 +427,8 @@ Password,كلمة المرور
 Password is too long.,كلمة المرور طويلة جدًا.
 Password must be at least 6 characters.,يجب ألا تقل كلمة المرور عن 6 أحرف.
 Passwords do not match.,كلمتا المرور غير متطابقتين.
+Pay,الأجر
+Pay Employees,دفع رواتب الموظفين
 Pay Type,نوع الأجر
 Payment,دفعة
 Payment Allocation,تخصيص الدفعة
@@ -302,6 +440,7 @@ Payment Type,نوع الدفعة
 Payment amount is below the currency precision.,مبلغ الدفع أقل من أصغر قيمة تسمح بها دقة العملة.
 Payment amount must be greater than zero.,يجب أن يكون مبلغ الدفع أكبر من صفر.
 Payment amounts reduce the balance. Cancelled payments are shown for reference and do not reduce the current balance. History uses retained records and posting dates.,تقلل مبالغ الدفع الرصيد المستحق. تُعرض الدفعات الملغاة للرجوع إليها ولا تقلل الرصيد الحالي. يعتمد السجل على المستندات المحفوظة وتواريخ الترحيل.
+Payment and recovery exceed the latest salary balance.,يتجاوز الدفع والاسترداد أحدث رصيد مستحق للراتب.
 Payment cancelled,أُلغيت الدفعة
 Payment date is required.,تاريخ الدفع مطلوب.
 Payment date must be between the purchase date and today.,يجب أن يكون تاريخ الدفع بين تاريخ الشراء واليوم.
@@ -312,6 +451,14 @@ Payment with invoice,دفعة مسجلة مع الفاتورة
 Payments,المدفوعات
 Payments & History,المدفوعات والسجل
 Payments Made,الدفعات المسددة
+Payroll Date,تاريخ الراتب
+Payroll Frequency,دورية الراتب
+Payroll Request ID,معرّف طلب الراتب
+Payroll inputs changed. Preview the period again.,تغيرت مدخلات الراتب. اعرض معاينة الفترة مجددًا.
+Payslip net pay is the calculated salary amount. It does not confirm payment.,صافي قسيمة الراتب هو مبلغ الأجر المحسوب، ولا يؤكد سداد المبلغ.
+Pending,قيد الانتظار
+Pending hours may change when your supervisor reviews breaks and overtime.,قد تتغير الساعات المعلقة عندما يراجع المشرف الاستراحات والعمل الإضافي.
+Period and current rates confirmed,تم تأكيد الفترة والأسعار الحالية
 Piece,قطعة
 Pinpointing location…,جارٍ تحديد الموقع بدقة…
 Place one pin at the site entrance. Save before opening the site QR.,ضع علامة واحدة عند مدخل الموقع. احفظ قبل فتح رمز QR للموقع.
@@ -320,16 +467,29 @@ Planned Late Allowance (minutes),فترة السماح بالتأخير المخ
 Planned Shift,الوردية المخططة
 Planned Start,البداية المخططة
 Planned shift: {0}–{1} · Allowed delay: {2} min.,الوردية المخططة: {0}–{1} · فترة السماح بالتأخير: {2} دقيقة.
+Planned: {0}–{1},المخطط: {0}–{1}
 Planned: {0}–{1} · {2} min allowance,المخطط: {0}–{1} · فترة سماح {2} دقيقة
 Please select a Construction Site (Project) first.,يرجى اختيار موقع إنشاءات (مشروع) أولًا.
 Please select a project.,يرجى اختيار مشروع.
 Please select the employee who bought these materials (Bought By).,يرجى اختيار الموظف الذي اشترى هذه المواد (المشتري).
 Please wait…,يرجى الانتظار…
+Post earnings,إثبات المستحقات
+"Post finalized earnings once, then record payments and salary advance recovery.",أثبت المستحقات النهائية مرة واحدة، ثم سجل المدفوعات واسترداد سلف الراتب.
+Post salary earnings before recording a payment.,أثبت مستحقات الراتب قبل تسجيل دفعة.
+Post salary earnings on or after the salary period ends.,أثبت مستحقات الراتب في نهاية فترة الراتب أو بعدها.
+Posting Date,تاريخ القيد
+Prepare Site Salary,إعداد راتب الموقع
+Prepare draft Salary Slip,إعداد مسودة كشف الراتب
+Prepare replacement,إعداد كشف بديل
 Prepared On,أُعد في
+Preview,معاينة
+Preview payment,معاينة الدفعة
+Preview site salary,معاينة راتب الموقع
 Previous,السابق
 Price Lists,قوائم الأسعار
 Print,طباعة
 Print or export attendance poster for this site.,طباعة ملصق الحضور أو تصديره لهذا الموقع.
+Profile,الملف الشخصي
 Project,المشروع
 Project Allowed Item,مادة مسموح بها للمشروع
 Project Cost Detail,تفاصيل تكاليف المشروع
@@ -360,36 +520,71 @@ Quick payments require a submitted supplier invoice.,يتطلب الدفع ال�
 "Rate per hour, day, or month in the company currency.",الأجر لكل ساعة أو يوم أو شهر بعملة الشركة.
 Ready to check in,جاهز لتسجيل الحضور
 Reason,السبب
+Recalculate,إعادة الحساب
 Recent Costs,التكاليف الأخيرة
 Record Payment,تسجيل دفعة
 Record Site Expense (Auto-Approved & Paid),تسجيل مصروف موقع (موافق عليه ومدفوع تلقائيًا)
 Record Supplier Payment,تسجيل دفعة للمورد
+Record salary advance,تسجيل سلفة راتب
+Record salary payment,تسجيل دفعة راتب
+Recorded Arrival,وقت الوصول المسجل
 Recorded Cost,التكلفة المسجلة
+Recorded hours,الساعات المسجلة
+Recorded seconds,الثواني المسجلة
+Recorded work falls outside the employee's employment dates.,يقع العمل المسجل خارج تواريخ توظيف الموظف.
 Recording payment…,جارٍ تسجيل الدفعة…
+Recovery exceeds the available salary advances.,يتجاوز الاسترداد سلف الراتب المتاحة.
 Reference Date,تاريخ المرجع
 Refining GPS (±{0}m)…,جارٍ تحسين دقة GPS (±{0}م)…
 Refresh,تحديث
 Refresh GPS,تحديث GPS
 Registered through site QR,تم التسجيل عبر رمز QR للموقع
 Registration email could not be sent. Ask your employer to check outgoing email settings.,تعذّر إرسال بريد التسجيل. اطلب من صاحب العمل التحقق من إعدادات البريد الصادر.
+Regular seconds,ثواني العمل العادي
 Reimbursed Amount,المبلغ المعوض
 Remaining Balance,الرصيد المتبقي
 Remaining Budget,الميزانية المتبقية
+Remaining salary balance,رصيد الراتب المتبقي
 Remaining to Pay,المتبقي للدفع
+Reopen workday,إعادة فتح يوم العمل
+Reopened,أُعيد فتحه
+Reopening reason,سبب إعادة الفتح
 Replace QR,استبدال رمز QR
 Replace this site's QR? Previous posters will stop working.,هل تريد استبدال رمز QR لهذا الموقع؟ ستتوقف الملصقات السابقة عن العمل.
 Reports,التقارير
 Required By,مطلوب بحلول
+Required for bank payments. This records money already paid; it does not send a bank transfer.,مطلوب للمدفوعات البنكية. يسجل مبلغًا مدفوعًا بالفعل ولا ينفذ تحويلًا بنكيًا.
 Reset,إعادة التعيين
 Reset Reason,سبب إعادة التعيين
 Reset attendance device,إعادة تعيين جهاز الحضور
 Retry,إعادة المحاولة
+Retry same payment,إعادة محاولة الدفعة نفسها
 Return,مرتجع
+Review all attendance before preparing salary. Workday {0} is not approved.,راجع الحضور كاملًا قبل إعداد الراتب. يوم العمل {0} غير معتمد.
+Review incompatible Additional Salary records before preparing site payroll.,راجع سجلات الرواتب الإضافية غير المتوافقة قبل إعداد رواتب المواقع.
+Review reason,سبب المراجعة
+"Review unassigned visits, employer entries, and setup flags before acknowledging exceptions.",راجع الحضور خارج الطاقم المعيّن وإدخالات صاحب العمل وتنبيهات الإعداد قبل الإقرار بالاستثناءات.
+Review workday,مراجعة يوم العمل
+Reviewed At,وقت المراجعة
+Reviewed By,راجعه
+Reviewed Workdays,أيام العمل المُراجعة
 Revoked,ملغى
 Revoked At,وقت الإلغاء
 Revoked By,أُلغي بواسطة
 Roll,لفة
 Rounding Adjustment,تسوية التقريب
+Salary Advance,سلفة راتب
+Salary Employee,الموظف صاحب الراتب
+Salary Payment Fingerprint,بصمة دفعة الراتب
+Salary Payment Request ID,معرّف طلب دفع الراتب
+Salary Slips,كشوف الرواتب
+Salary accounting history,السجل المحاسبي للراتب
+Salary accounting history cannot be deleted.,لا يمكن حذف السجل المحاسبي للراتب.
+Salary balances changed. Preview the payment again.,تغيرت أرصدة الراتب. أعد معاينة الدفعة.
+Salary paid,الراتب المدفوع
+Salary period from,بداية فترة الراتب
+Salary period to,نهاية فترة الراتب
+Salary transaction recorded,تم تسجيل معاملة الراتب
 Sanctioned Amount,المبلغ المعتمد
 Save & Pay Now,حفظ ودفع الآن
 Save a site location before opening its QR code.,احفظ موقع العمل قبل فتح رمز QR الخاص به.
@@ -407,12 +602,22 @@ Scan with your phone camera to sign in and record site attendance.,امسح بك
 Select,اختر
 "Select Hourly, Daily, or Monthly as the Site Pay type.",اختر بالساعة أو باليوم أو شهري كنوع أجر الموقع.
 Select an enabled cash or bank account belonging to the invoice company.,اختر حساب نقدية أو حسابًا بنكيًا مفعّلًا تابعًا للشركة المسجلة في الفاتورة.
+Select an enabled company-currency account of the required type.,اختر حسابًا مفعّلًا من النوع المطلوب وبعملة الشركة.
 Select an enabled payment method.,اختر طريقة دفع مفعّلة.
 Select between 1 and 100 attendance visits.,حدّد من فترة حضور واحدة إلى 100 فترة.
 Select open visits,تحديد فترات الحضور المفتوحة
 Select visit for {0},تحديد فترة حضور {0}
 Set,طقم
+Set an employee advance receivable account before recording advances.,حدد حساب ذمم مدينة لسلف الموظفين قبل تسجيل السلف.
 Set planned shift,تحديد الوردية المخططة
+Set the Company's main cost center before posting salary.,حدد مركز التكلفة الرئيسي للشركة قبل إثبات الراتب.
+Set the company account for Salary Component {0}.,حدد حساب الشركة لمكوّن الراتب {0}.
+Set up,إعداد
+Set up a native site payroll assignment covering the whole period.,أعدّ إسناد راتب موقع في HRMS يغطي الفترة كاملة.
+Set up site payroll,إعداد رواتب المواقع
+Settled,مسدد
+Settlement,تسوية
+Settlement cannot precede its earnings entry.,لا يمكن أن تسبق التسوية قيد المستحقات.
 Shift ends,نهاية الوردية
 Shift start and end times must be different.,يجب أن يختلف وقت بداية الوردية عن وقت نهايتها.
 Shift starts,بداية الوردية
@@ -420,33 +625,65 @@ Sign In,تسجيل الدخول
 Sign Out,تسجيل الخروج
 Sign in before recording attendance.,سجّل الدخول قبل تسجيل الحضور.
 Sign in to record attendance.,سجّل الدخول لتسجيل الحضور.
+Sign in to view My Work.,سجّل الدخول لعرض عملي.
 "Sign in with your employee account, or create one on your first visit.",سجّل الدخول بحساب الموظف، أو أنشئ حسابًا عند زيارتك الأولى.
 Site & Team,الموقع والفريق
+Site Adjustment Credit,إضافة تسوية الموقع
+Site Adjustment Deduction,استقطاع تسوية الموقع
 Site Attendance,حضور الموقع
 Site Attendance QR,رمز QR لحضور الموقع
+Site Attendance Review,مراجعة حضور الموقع
+Site Attendance Review Visit,فترة حضور ضمن مراجعة الموقع
+Site Base Pay,الأجر الأساسي للموقع
 Site Expenses,مصروفات الموقع
+Site Late Deduction,استقطاع تأخير الموقع
 Site Location,موقع العمل
 Site Location & QR,موقع العمل ورمز QR
 Site Materials & Pricing,مواد الموقع وتسعيرها
+Site Overtime,العمل الإضافي بالموقع
 Site Pay,أجر الموقع
+Site Pay Adjustment,تسوية أجر الموقع
 Site Pay base rate must be a positive number.,يجب أن يكون الأجر الأساسي للموقع رقمًا موجبًا.
 Site Pay overtime multiplier must be a number of at least 1.,يجب أن يكون معامل أجر العمل الإضافي للموقع رقمًا لا يقل عن 1.
 Site Payment Request,طلب دفع للموقع
+Site Payroll Assignment,إسناد راتب الموقع
+Site Payroll Component,مكوّن راتب الموقع
+Site Payroll Snapshot,لقطة بيانات راتب الموقع
+Site Payroll Structure,هيكل راتب الموقع
+Site Payroll Workday,يوم عمل لراتب الموقع
 Site QR,رمز QR للموقع
+Site Salary Slip,قسيمة راتب الموقع
+Site Salary Transaction,معاملة راتب الموقع
 Site Shift,وردية الموقع
 Site Work Session,فترة العمل بالموقع
 Site attendance,حضور الموقع
 Site attendance QR,رمز QR لحضور الموقع
+Site payroll assignment is ready.,إسناد راتب الموقع جاهز.
+Site payroll component rules have changed. Restore the agreed calculation rules.,تغيرت قواعد مكوّنات راتب الموقع. استعد قواعد الحساب المتفق عليها.
+Site payroll configuration has changed. Review the dedicated salary structure.,تغيرت إعدادات رواتب المواقع. راجع هيكل الراتب المخصص.
+Site payroll history cannot be deleted. Cancel and amend the record.,لا يمكن حذف سجل رواتب المواقع. ألغِ السجل وأنشئ تعديلًا له.
+Site payroll supports only the dedicated weekly or monthly structure.,تدعم رواتب المواقع الهيكل المخصص الأسبوعي أو الشهري فقط.
+Site salary accounting,محاسبة رواتب المواقع
+Site salary payments,مدفوعات رواتب المواقع
 Sites (Projects),المواقع (المشاريع)
 Some payment details are restricted by your permissions. The amount due is the current invoice balance.,بعض تفاصيل الدفع غير متاحة وفقًا لصلاحياتك. المبلغ المستحق هو الرصيد الحالي للفاتورة.
+Source fingerprint,بصمة بيانات المصدر
+Source modified,آخر تعديل للمصدر
 Square Meter,متر مربع
 Status,الحالة
 Still checked in,الحضور ما زال مفتوحًا
 Stock Unit,وحدة المخزون
+Submission fingerprint,بصمة الاعتماد
+Submit,اعتماد
+Submit site salary slips individually and use Pay Employees for accounting.,اعتمد قسائم رواتب المواقع منفردة واستخدم دفع رواتب الموظفين للمحاسبة.
 Submit this invoice to record later or partial payments.,اعتمد هذه الفاتورة لتسجيل دفعات لاحقة أو جزئية.
 Submit this invoice to start its payment history.,اعتمد هذه الفاتورة لبدء سجل المدفوعات.
 Submitted,معتمد
+Submitted payslips,قسائم الراتب المعتمدة
 "Submitted purchases include tax, discounts and rounding, plus approved sanctioned expenses, net of returns. Includes unpaid invoices. Invoice-level adjustments on shared invoices are allocated by material value. Only records you can read are shown.",تشمل المشتريات المعتمدة الضرائب والخصومات والتقريب، إلى جانب المصروفات المعتمدة، بعد خصم المرتجعات. تشمل الفواتير غير المسددة. تُوزّع التسويات على مستوى الفواتير المشتركة بنسبة قيمة المواد. تُعرض فقط السجلات التي يمكنك الاطلاع عليها.
+Submitted salary protects this attendance period. Cancel eligible salary or record a financial adjustment.,يحمي الراتب المعتمد فترة الحضور هذه. ألغِ الراتب إن كان مسموحًا أو سجّل تسوية مالية.
+Submitted salary protects this period. Date the adjustment in an unsettled period.,يحمي الراتب المعتمد هذه الفترة. ضع التسوية بتاريخ ضمن فترة غير معتمدة.
+Submitted site salary calculations cannot be changed.,لا يمكن تغيير حسابات رواتب المواقع المعتمدة.
 Supplier,المورد
 Supplier / Employee,المورد / الموظف
 Supplier Invoice No,رقم فاتورة المورد
@@ -455,8 +692,14 @@ Tasks,المهام
 Tax ID,الرقم الضريبي
 Taxes & Charges,الضرائب والرسوم
 Taxes & Total,الضرائب والإجمالي
+The correction reference must be this employee's submitted Salary Slip.,يجب أن يكون مرجع التصحيح كشف راتب معتمدًا للموظف نفسه.
+The employee's employment dates do not overlap this period.,لا تتداخل تواريخ توظيف الموظف مع هذه الفترة.
 The old browser will be revoked. Use the replacement phone or clear this site's browser data before checking in again.,سيُلغى تسجيل المتصفح القديم. استخدم الهاتف البديل أو امسح بيانات هذا الموقع من المتصفح قبل تسجيل الحضور مجددًا.
+The payroll assignment must belong to the employee's company.,يجب أن يتبع إسناد الراتب شركة الموظف.
 The planned shift was not found. Ask your employer to set it again.,لم يُعثر على الوردية المخططة. اطلب من صاحب العمل تحديدها مجددًا.
+The salary transaction amount must be greater than zero.,يجب أن يكون مبلغ معاملة الراتب أكبر من صفر.
+The selected holiday calendar must cover the assignment start date.,يجب أن يغطي تقويم العطلات المحدد تاريخ بدء الإسناد.
+The selected period must match the native assignment's frequency and company currency.,يجب أن تطابق الفترة المحددة دورية الإسناد في HRMS وعملة الشركة.
 The site's company changed. Refresh and contact your employer.,تغيّرت الشركة التابعة للموقع. حدّث الصفحة وتواصل مع صاحب العمل.
 There is no open visit to check out or transfer.,لا توجد فترة حضور مفتوحة لتسجيل الانصراف أو الانتقال.
 This attendance overlaps another visit for the employee.,يتداخل هذا الحضور مع فترة حضور أخرى للموظف.
@@ -466,24 +709,36 @@ This browser registration was revoked. Contact your employer.,أُلغي تسج�
 This invoice has no amount due.,لا يوجد مبلغ مستحق على هذه الفاتورة.
 This invoice is on hold.,هذه الفاتورة معلّقة.
 This invoice requires the standard payment form.,تتطلب هذه الفاتورة نموذج الدفع القياسي.
+This payment request was already used. Refresh and use a new request.,استُخدم طلب الدفع هذا بالفعل. حدّث الصفحة واستخدم طلبًا جديدًا.
 This payment request was already used. Reload the invoice before making another payment.,استُخدم طلب الدفع هذا بالفعل. أعد تحميل الفاتورة قبل إجراء دفعة أخرى.
+This payroll request was already used. Preview again.,استُخدم طلب الراتب هذا بالفعل. اعرض المعاينة مجددًا.
+This records salary expense once. It does not record a payment.,يثبت هذا الإجراء مصروف الراتب مرة واحدة ولا يسجل دفعة.
+This salary already belongs to another accounting workflow.,ينتمي هذا الراتب بالفعل إلى مسار محاسبي آخر.
+This salary already has an active earnings entry.,يوجد لهذا الراتب قيد مستحقات سارٍ بالفعل.
+This salary submission has already been processed. Refresh the record.,تمت معالجة اعتماد الراتب هذا بالفعل. حدّث السجل.
 This saved shift has changed. Ask your HR manager to review it.,تغيّرت هذه الوردية المحفوظة. اطلب من مسؤول الموارد البشرية مراجعتها.
 This site QR code is invalid or has been replaced.,رمز QR لهذا الموقع غير صالح أو تم استبداله.
 This site has no attendance location. Contact your employer.,لم يُحدَّد موقع جغرافي للحضور في هذا الموقع. تواصل مع صاحب العمل.
 This site is closed for attendance.,هذا الموقع مغلق لتسجيل الحضور.
 This site is closed for check-in. Contact your employer.,هذا الموقع مغلق لتسجيل الحضور. تواصل مع صاحب العمل.
 This site is not accepting attendance. Contact your employer.,هذا الموقع لا يقبل تسجيل الحضور. تواصل مع صاحب العمل.
+This workday is already approved. Reopen it before changing approval.,يوم العمل معتمد بالفعل. أعد فتحه قبل تعديل الاعتماد.
+This zero-value salary has no accounting entry to post.,لا يوجد قيد محاسبي لإثباته لهذا الراتب ذي القيمة الصفرية.
 To Date,إلى تاريخ
 Today's visits,فترات حضور اليوم
 Tonne,طن متري
 Total,الإجمالي
+Total Deduction,إجمالي الاستقطاعات
 Total Recorded Cost,إجمالي التكلفة المسجلة
+Total delay (minutes),إجمالي التأخير (بالدقائق)
 Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.,تشمل الإجماليات الضرائب. افتح الفاتورة للاطلاع على سجل مدفوعاتها. تعرض الفواتير المشتركة رصيد الفاتورة بالكامل.
 Transaction Reference,مرجع العملية
+Transaction reference,مرجع المعاملة
 Transfer,انتقال
 Transfer to this site,الانتقال إلى هذا الموقع
 Type,النوع
 UOM,الوحدة
+Unexpected payroll components or deductions require review before submission.,تتطلب مكوّنات الرواتب أو الاستقطاعات غير المتوقعة مراجعة قبل الاعتماد.
 Unit,الوحدة
 Unit Conversions,تحويلات الوحدات
 Unit Name,اسم الوحدة
@@ -491,41 +746,59 @@ Unit Price,سعر الوحدة
 Units,الوحدات
 Units of Measure,وحدات القياس
 Unpaid,غير مدفوع
+Unpaid break (minutes),الاستراحة غير المدفوعة (بالدقائق)
+Unpaid breaks and excluded time cannot exceed the recorded visit.,لا يجوز أن تتجاوز الاستراحات غير المدفوعة والوقت المستبعد مدة الحضور المسجلة.
 Use Confirm employee setup to change the review status.,استخدم تأكيد إعداد الموظف لتغيير حالة المراجعة.
+Use Pay Employees to change salary accounting or recover salary advances.,استخدم دفع رواتب الموظفين لتعديل محاسبة الرواتب أو استرداد سلف الرواتب.
+Use Prepare Site Salary to change site payroll.,استخدم إعداد راتب الموقع لتغيير رواتب المواقع.
+Use Review workday to change attendance approval.,استخدم مراجعة يوم العمل لتعديل اعتماد الحضور.
 Use Set Planned Shift to change the project's shift.,استخدم تحديد الوردية المخططة لتغيير وردية المشروع.
 Use employee default shift,استخدام الوردية الافتراضية للموظف
+Use only the dedicated site payroll components.,استخدم مكوّنات رواتب المواقع المخصصة فقط.
 Use the Site QR action to change this record.,استخدم إجراء رمز QR للموقع لتغيير هذا السجل.
 Use the attendance actions to change this record.,استخدم إجراءات الحضور لتغيير هذا السجل.
 "Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries.",استخدم تقرير التكاليف للتصفية حسب التاريخ أو طباعة جميع بنود المعاملات أو تصديرها. استخدم دفتر الأستاذ العام للاطلاع على القيود المحاسبية المرحّلة.
 Use the email link to set your password before recording attendance.,استخدم رابط البريد الإلكتروني لتعيين كلمة المرور قبل تسجيل الحضور.
+Use the native payroll workflow for this Salary Slip.,استخدم سير عمل الرواتب الأصلي في HRMS لهذا الكشف.
+Use the native payroll workflow for this adjustment.,استخدم سير عمل الرواتب الأصلي في HRMS لهذه التسوية.
 Use the site registration page to change this record.,استخدم صفحة التسجيل بالموقع لتغيير هذا السجل.
 "Use the standard Payment Entry for currency conversion, payment terms, or withholding.",استخدم سند الدفع القياسي لتحويل العملات أو شروط الدفع أو الضرائب المستقطعة.
 Use the standard Payment Entry for this payment's allocations or deductions.,استخدم سند الدفع القياسي لتخصيصات هذه الدفعة أو استقطاعاتها.
 Use the standard Payment Entry to pay from an account with a different currency.,استخدم سند الدفع القياسي للدفع من حساب بعملة مختلفة.
 Use your phone camera. Sign in and allow location access.,استخدم كاميرا هاتفك. سجّل الدخول واسمح بالوصول إلى الموقع الجغرافي.
 User,المستخدم
+Visits,فترات الحضور
 Waiting for location…,بانتظار تحديد الموقع…
 We will email a link to verify your address and set your password.,سنرسل رابطًا إلى بريدك الإلكتروني للتحقق من العنوان وتعيين كلمة المرور.
 Week,أسبوع
 Welcome to site attendance,مرحبًا بك في حضور الموقع
 What was this expense for?,ما الغرض من هذا المصروف؟
 Whole numbers only,أعداد صحيحة فقط
+Work,العمل
+Workday,يوم العمل
 Worker Certificates,شهادات العمال
 Write-off,شطب
 You are already checked in at this site.,لقد سجّلت الحضور بالفعل في هذا الموقع.
 You are already checked in. Check out or transfer to another site.,لقد سجّلت الحضور بالفعل. سجّل الانصراف أو انتقل إلى موقع آخر.
 You are already signed in. Use your existing employee account.,أنت مسجّل الدخول بالفعل. استخدم حساب الموظف الحالي.
 You are outside this site's attendance area. Move closer and retry.,أنت خارج نطاق الحضور لهذا الموقع. اقترب وأعد المحاولة.
+You do not have access to this submitted payslip.,ليس لديك صلاحية للوصول إلى قسيمة الراتب المعتمدة هذه.
 You do not have permission to view site attendance.,ليست لديك صلاحية عرض حضور الموقع.
 You do not have permission to view this project's attendance.,ليست لديك صلاحية عرض حضور هذا المشروع.
+You may recover less. Unused salary advances remain available for later salaries.,يمكنك استرداد مبلغ أقل. تبقى السلف غير المستخدمة متاحة لرواتب لاحقة.
+You need access to every site in this workday to review it.,تحتاج إلى صلاحية الوصول إلى جميع مواقع يوم العمل لمراجعته.
 Your employee account belongs to another company.,حساب الموظف الخاص بك تابع لشركة أخرى.
 Your employee account is inactive. Contact your employer.,حساب الموظف الخاص بك غير نشط. تواصل مع صاحب العمل.
 Your employee registration needs employer review.,تسجيلك كموظف بحاجة إلى مراجعة صاحب العمل.
+Your employer has not configured your pay settings yet.,لم يُعدّ صاحب العمل إعدادات أجرك بعد.
+Your information could not be loaded. Check your connection and retry.,تعذّر تحميل معلوماتك. تحقق من الاتصال وحاول مجددًا.
 Your location could not be found. Enable GPS and retry.,تعذّر تحديد موقعك. فعّل GPS وأعد المحاولة.
 Your location reading has expired. Retry to get a fresh location.,انتهت صلاحية قراءة موقعك. أعد المحاولة للحصول على قراءة حديثة.
 Your time will be recorded at {0}.,سيُسجّل وقتك في {0}.
 {0} submitted invoices · {1} approved expense claims,{0} فاتورة معتمدة · {1} مطالبة مصروفات موافق عليها
 {0} · since {1},{0} · منذ {1}
+{0} · {1} · Regular: {2} h · Overtime: {3} h,{0} · {1} · عادي: {2} س · إضافي: {3} س
+{0} · {1}: arrival {2}; planned {3}; allowance {4} min; excess {5} min.,{0} · {1}: الوصول {2}؛ المخطط {3}؛ السماح {4} دقيقة؛ الزائد {5} دقيقة.
 {0}–{1} of {2},{0}–{1} من {2}
 ⚡ Log Site Expense,⚡ تسجيل مصروف موقع
 🧱 Buy Site Materials,🧱 شراء مواد للموقع

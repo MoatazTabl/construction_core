@@ -66,8 +66,10 @@ Paths in the next table are relative to the repository root, `apps/construction_
 | File | Purpose and edit effects |
 | --- | --- |
 | `README.md` | User-facing behavior, installation, and operating notes. |
+| `docs/CLIENT_GUIDE.html` | Self-contained English client showcase and operating guide, with navigation, workflow instructions, fictional examples, demo runbook and current limits. No scripts, external assets or site data. |
+| `docs/CLIENT_GUIDE.pdf` | Shareable A4 export of the client guide. Regenerate after editing the HTML; use background graphics and disable browser headers/footers. Check pagination, links and text against the source. |
 | `DOCUMENTATION.md` | This guide and the maintained change history. |
-| `EMPLOYEE_PAY_TASKS.md` | Ordered employee-pay checklist, agreed rules, planned QR integration, next task, and completion notes. Tasks 1 and 2A–2D are implemented; later pay tasks remain planned. |
+| `EMPLOYEE_PAY_TASKS.md` | Ordered employee-pay checklist, agreed rules, next task, and completion notes. Tasks 1–5 are implemented; project labor allocation and later tasks remain planned. |
 | `AGENTS.md` | Instructions for agents editing this app; guidance rather than an automated enforcement mechanism. |
 | `pyproject.toml` | Python package metadata, version requirement, build backend, and lint/format settings. |
 | `.editorconfig` | Editor whitespace and formatting defaults. |
@@ -90,6 +92,13 @@ All remaining source paths are relative to `apps/construction_core/construction_
 | `printing.py` | Registers five default print formats and prepares company branding and document data. | Print setup, default formats, and data supplied to templates. |
 | `attendance_setup.py` | Installs Project map/radius and private QR definitions; invoked during app setup. | Metadata/schema only; existing records are not backfilled. |
 | `site_qr.py` | Validates one site point, creates/rotates private QR credentials, and renders A4/PDF/SVG posters. | Poster access checks Project read/print; rotation also requires manager/write access. |
+| `attendance_reviews.py` | Derives whole workdays, allocates eight regular hours, snapshots approval, and invalidates reviews on source changes. | Manager approval/correction APIs, review permissions, and history protection. |
+| `employee_portal.py` | Serves allowlisted profile, work history, and submitted payslip data for the current employee. | Read-only self-service; never accepts a client-selected employee. |
+| `attendance_summaries.py` | Builds private previous-workday lateness summaries and deduplicates Desk/email creation. | Scheduled at 09:00 site time; requires outgoing email when recipient email is enabled. |
+| `payroll_setup.py` | Installs payroll definitions and native salary-accounting fields/Pay Employees Page. | No financial, employee/rate/calendar backfills or account/role changes; preserves existing definitions and rejects conflicts. |
+| `site_payroll.py` | Calculates reviewed work into native Salary Slips, manages native assignments/adjustments, and protects history. | Employee-locked manager APIs, native lifecycle guards, permission hooks, and attendance-period protection. |
+| `site_payments.py` | Posts native salary accrual/settlement journals, funds native Employee Advances, derives balances and reverses postings. | Employee-locked accounting APIs, native permissions, request replay and native-route/reference guards. |
+| `public/js/site_payments.js`, `construction_core/page/pay_employees/` | Standard Pay Employees page, confirmation dialogs and accounting history. | Records existing money movements; never initiates bank transfers. |
 | `units.py` | Updates unit labels and performs a guarded, one-time cleanup with backup and reversal journal. | Site-wide unit labels and availability. |
 | `modules.txt` | Registers the Construction Core module. | Framework module discovery and organization. |
 | `__init__.py` | Python package initialization and app version. | Package/version metadata. |
@@ -291,6 +300,8 @@ editing an already-completed patch does not automatically rerun it.
 | `test_units.py` | Referenced-unit protection, backup failures, reversal journal, and completed cleanup. |
 | `test_printing.py` | Print defaults, logos, permissions, and shared data helpers. |
 | `test_translations.py` | Coverage, matching translation keys, placeholders, and integrity. |
+| `test_site_payments.py`, `test_site_payments.cjs` | Amount/precision, FIFO, balance, permission/reference guards, request replay, rollback and browser retry/route behavior. |
+| `test_site_payments_native.py` | Native salary/GL/advance integration, partial and advance-only settlements, carry-forward, cancellation and failed-posting atomicity. Requires an initialized site; fixtures roll back. |
 | `test_branding.cjs` | Theme, favicon, sidebar translations, and print-route branding. |
 | `test_splash.py` | Server-rendered Construction splash on workspace and scoped routes; preserves other routes and background contexts. |
 | `test_purchase_invoice_actions.cjs` | Invoice actions and payment-history actions. |
@@ -366,12 +377,195 @@ and automatic payroll stay independent. Site sessions are the later project-cost
   `overrides/employee.py` protects QR/review markers and requires employer-completed pay setup
   before QR workers enter Salary Slip calculation. Existing non-QR payroll stays unchanged.
 
+### Workday review and employee self-service
+
+`attendance_reviews.py` groups visits by the first saved planned-start date, otherwise arrival date;
+transfer request/checkout IDs carry that date across sites and midnight. Legacy records use the same
+derivation without a backfill. It currently reads one employee's full visit history under the Employee
+lock; persist/index workdays if long histories become costly. Equal-timestamp transfers retain the
+original arrival for lateness. Only that first arrival is compared with its saved allowance.
+
+Review subtracts explicit unpaid-break/excluded minutes from captured seconds, then allocates 28,800
+regular seconds chronologically. Positive excess must be explicitly approved as overtime. Exclusions
+need reasons; exceptions need acknowledgement/reason, open visits cannot be approved, and Employee pay
+setup must be complete. Rates are not used to calculate money in this phase.
+
+Private submittable `Site Attendance Review` and child `Site Attendance Review Visit` store source
+times, plans, provenance, source reasons, deductions, allocations, reviewer, and approval time. Only
+trusted review actions can mutate these records. Manager APIs are `preview_workday`, `approve_workday`,
+`reopen_workday`, and `correct_visit`; their selected visit determines employee/workday on the server.
+Every affected project requires read/write access before details are returned. Review lists/documents
+also enforce project visibility. General/Project attendance displays an approved boolean for visible
+visits without returning a cross-site review document or its details.
+
+Approval rechecks source/setup fingerprints and one-active-review status using current database reads
+under the same Employee lock as QR writes. Request IDs/signatures protect retries. The Site Work
+Session controller invalidates submitted reviews in the source transaction on insertion, correction,
+or trusted deletion. Original scan times/provenance and Version audit remain intact. Cancelled review
+snapshots are retained. Cancellation deliberately keeps Frappe backlink checks enabled: submitted
+site Salary Slips link these reviews and corrections then require eligible cancellation or financial adjustments.
+
+`www/my-work.html`, `www/my_work.py`, `public/js/my_work.js`, and `public/css/my_work.css` provide the
+no-cache mobile page with Work/Pay/Profile sections. Its controller supplies the app translation
+catalog before JavaScript runs because website pages lack Desk's translation boot dictionary.
+`employee_portal.py` resolves and rechecks the active Employee from the current User under lock.
+Allowlisted responses omit employer notes, trust flags, GPS/device data, and bank details. Payslips
+require matching employee/company, submitted status, and native read permissions. Existing Salary
+Slips include Task 4 site salary calculations and finalized earned totals. Task 5 adds own site salary
+payments, advance recovery and remaining balances; employee editing remains absent.
+
+The `attendance_summaries.py` cron hook runs at 09:00 site time. It reports only beyond-grace first
+arrivals from the previous workday, scoped to each enabled manager's project read/write permissions.
+The recipient User lock and deterministic Notification Log name protect concurrent/repeated dispatch.
+Native Alert avoids implicit duplicate email; the explicit Email Queue creation and Desk record share
+a transaction/savepoint. Failure rolls both back for that recipient and logs an error; retry the
+method the same day after resolving mail configuration. Existing notification preferences are respected.
+
+Tests `test_attendance_reviews.py`, `test_employee_portal.py`, and `test_attendance_summaries.py` cover
+allocation, grouping, grace, trust/permission boundaries, snapshots, retries, privacy, and dispatch
+failure handling. Setup loads child/parent review definitions; scheduler synchronization registers
+the cron hook. No financial posting or automatic historical approval/backfill occurs.
+
 GPS is captured only at attendance actions; these browser controls do not prove physical-device
 identity or prevent forged browser GPS. Production requires HTTPS and reachable map tiles.
 First-scan registration uses regular email and password setup without requiring email verification.
 No offline attendance is stored. Targeted rollout uses
 `bench --site impresamalek.localhost execute construction_core.attendance_setup.setup_site_attendance`
 and a site cache clear; no historical pay, attendance, or employee backfill is performed.
+
+## Site salary calculation (Task 4)
+
+`payroll_setup.setup_site_payroll` reloads the `Site Payroll Workday` child and
+`prepare-site-salary` Page, creates Employee/Salary Slip/Additional Salary metadata, enables native
+Salary Slip Versions, and adds System Manager document permissions without replacing the standard
+HRMS permissions. Private Salary Slip snapshots, fingerprints, request identities and cancellation
+reasons use permission level 1 for HR/System Managers; employee responses remain explicit allowlists.
+It seeds five dedicated Salary Components and Weekly/Monthly Salary Structures per existing Company.
+Existing conflicting definitions fail validation instead of being overwritten. No employees, rates,
+calendars, assignments, payslips, payments or accounting entries are backfilled.
+
+`site_payroll.calculate_pay` uses Decimal arithmetic and approved seconds, with eight-hour daily
+proration, fixed monthly base, inclusive calendar-day joining/leaving proration, and agreed monthly
+normal-days divisors. Time is never converted through rounded display hours. Each monetary day
+component is rounded half-up once to native currency precision. Native review Float snapshots retain
+nine decimal places, so consistency checks compare seconds at that storage precision; timestamps are
+compared exactly and money uses the saved approval totals. Source/rate/allowance/calculation snapshots
+are immutable after submission. Current Employee Site Pay settings apply to the full period; native
+Salary Structure Assignments select frequency/eligibility and intentionally do not add another rate.
+
+Native component formulas consume read-only calculated Salary Slip fields. Depends On Payment Days,
+tax, benefits and accrual flags are disabled for the dedicated components. `validate_slip` runs after
+HRMS and rejects unexpected rows, changed amounts, double payment-day proration, loans, or other
+incompatible calculations. Native payroll settings and unrelated structures/slips are preserved.
+Site slips normalize native float totals to the snapshotted currency precision and retain that
+amount in net_pay, rounded_total and amount in words, avoiding an additional whole-unit rounding
+loss in later payments/prints. Ordinary HRMS rounding settings/behavior remain unchanged.
+
+Manager POST methods in `construction_core.site_payroll` are `setup_employee_payroll`,
+`preview_salary`, `prepare_salary`, `submit_salary`, `cancel_salary`, `add_adjustment` and
+`cancel_adjustment`. Mutations reuse Employee row locks and the attendance transaction retry helper.
+The preparation/submit APIs use source fingerprints and request identities; submission reruns complete
+workday review, employment, assignment, adjustment, permission, overlap and monetary checks. Ordinary
+native save/submit/cancel, REST and Payroll Entry paths cannot bypass site payroll lifecycle guards.
+Ordinary native slips also reject overlapping site slips after an assignment/frequency change;
+their other payroll behavior is preserved.
+Current periods may be previewed but only completed periods may be submitted. Native joining/leaving
+and Inactive validation remain intact. Weekly periods are Monday-Sunday and monthly periods are
+calendar months; a frequency transition requires a boundary valid for both schedules.
+
+The Employee setup action creates native Holiday List Assignments and Salary Structure Assignments
+only through an explicit manager action; it preserves existing calendars and assignments. Native
+payroll calendar, company payable-account and monthly normal-days prerequisites must be entered by
+the employer. No holidays, weekly rest days, contract rates or effective dates are invented.
+
+Adjustments use one-time native Additional Salary records with dedicated credit/deduction components,
+a required private reason, no overwrite, and optional native reference to the original Salary Slip.
+Only compatible submitted records in the selected period are consumed; native links protect consumed
+adjustments and referenced history. Amounts cannot be negative: the component type supplies direction.
+Excessive deductions block preparation and remain pending without automatic capping/carry-forward.
+Native cancellation restrictions and native net-pay >= 0 validation remain in force. Unsettled salary
+may be cancelled with a reason and prepared again as a native amendment; downstream accounting/payroll
+references require financial adjustments instead of changing finalized history.
+Cancelled Salary Slips and Additional Salary records cannot be deleted through native/API actions;
+their snapshots and Versions remain available. Draft salary removal still requires employee and
+whole-workday management access. The guarded pending-adjustment cancellation API authorizes HR
+Managers in addition to the native System Manager role without changing ordinary HRMS cancellation
+permissions or bypassing native backlink checks.
+
+The shared attendance invalidation path invokes `protect_attendance` before changing approval. It
+compares original/resulting workday groupings against submitted site salary periods, including new
+historical days, deletions, moved visits and connected transfers. A protected change rolls back the
+whole source transaction; cancelling an eligible salary releases the period. Each submitted slip also
+has native Link fields to its attendance reviews and native payroll assignment.
+
+UI: Employee actions load `public/js/site_payroll.js`; the new Page uses its standard Frappe controls.
+`site_salary_slip.js` provides preview, final confirmation, cancellation and amendment navigation;
+`site_additional_salary.js` cancels pending adjustments with a reason. Asset loading uses the native
+unversioned frappe.require path because the installed loader adds its own version and rejects query
+strings when detecting file extensions. Page route options are captured before async asset loading,
+and absent values are omitted so Frappe cannot serialize undefined dates into the URL.
+
+My Work reuses submitted Salary Slips and adds safe saved workday/calculation details and
+`employee_portal.get_earned_totals`, grouped by currency with native permissions and authenticated
+ownership filters. It does not combine a second earnings ledger, expose manager notes/internal flags,
+claim payment from salary submission alone. Task 5 adds separately derived payment/balance totals.
+All new labels/messages are kept in en/it/ar CSV.
+
+## Salary accounting, payments and advances (Task 5)
+
+`payroll_setup.setup_site_payments` installs the `pay-employees` Page and read-only native Journal Entry
+kind, employee, Salary Slip, unique request identity, payload fingerprint and cancellation-reason fields.
+Employee Advance receives a hidden salary-advance marker and unique request identity. Installation adds
+no accounting roles, accounts, mappings, financial records or historical imports. The standard installation
+hook calls this setup; targeted rollout also synchronizes the grouped workspace/sidebar and clears cache.
+
+Manager POST APIs in `site_payments` are `get_balances`, `get_history`, `post_earnings`, `record_advance`,
+`preview_payment`, `record_payment` and `cancel_posting`. Writes require native Journal Entry permissions;
+advance creation/cancellation additionally requires native Employee Advance permissions. Employee, Company
+and Salary Slip scopes remain enforced. Financial mutations reuse Employee locks and the bounded transaction
+retry helper. Financial source reads use locking reads after acquiring the Employee lock: an earlier MariaDB
+snapshot must not hide a concurrent winner's journal, settlement or updated advance amount. Each native posting
+and its related changes use a savepoint, so an internally caught exception still rolls back the complete action.
+
+Earnings post independently of Task 4 finalization: debit saved native earning components, credit saved
+deductions, and credit the assigned employee payable for net salary. All five site component accounts must
+be enabled company-currency Expense accounts; the payable must be a Liability/Payable account. Entries use
+the Company main cost center, retaining native mandatory-dimension/fiscal-period validation. The Salary Slip's
+native `journal_entry` link identifies its sole active accrual. Zero-net slips with nonzero components can post
+a balanced accrual; completely zero-value slips create no journal. No project cost allocation is introduced.
+
+Advance issuance atomically submits a marked native Employee Advance and a journal debiting its Receivable
+asset and crediting Cash/Bank. Settlement debits the employee payable against the accrual, then credits Cash/Bank
+and/or advance receivables with native Employee Advance references and `is_advance=Yes`. Native advance-payment
+ledger hooks maintain funded/returned amounts, including cancellation; payroll recovery appears as returned
+amount, not an Additional Salary deduction. Expense is recorded once by accrual, never again by payment or recovery.
+
+Amounts use Decimal at saved currency precision; negative, non-finite, sub-precision and zero-value transactions
+are rejected. Salary payment plus recovery cannot exceed the latest remaining salary. FIFO recovery cannot exceed
+funded, unclaimed, unreturned salary-only advances available by the posting date. Unused advances carry forward
+across salary periods; ordinary expense advances are excluded. Dates cannot be future, accrual cannot precede period
+end, and settlement cannot precede accrual or its advance funding. Bank payments require a reference. Account
+currency conversion, payment batches, bank transfer execution, statutory payroll and project allocations are excluded.
+
+One Journal Entry represents each logical action. A unique UUID and payload fingerprint return the same submitted
+entry on matching retries; changed payloads or cancelled requests require a new request. Settlement confirmation
+fingerprints cover balance, allocations, date and payment details and are rechecked under lock. The UI preserves
+confirmed inputs/request IDs after an interrupted response. Manager listing batches native journal rows before
+balance filtering/pagination, rather than loading every salary as a document. History shows the latest 100 native
+entries for the selected employee; older entries remain in native Journal Entry lists.
+
+Native save/submit/update/cancel/trash, amended-from and Auto Repeat paths cannot modify managed journals/advances
+or reuse their references outside the controlled APIs. Payment Entry, Expense Claim, Additional Salary and
+Unreconcile Payment guards block alternate payment/recovery/reference removal; native reconciliation saves are
+guarded too. Unreferenced employee payable movements cannot silently settle an active tracked accrual. Native
+accounting unrelated to these records remains unchanged. Cancel settlements before accrual; cancel recoveries before
+advance payment. Cancellation retains history and restores native balances. After reversal, native Salary Slip
+cancellation/amendment remains available; active accounting continues to protect finalized earnings and attendance.
+
+`employee_portal.get_site_payment_totals` and site payslip details expose ownership-filtered totals only: salary paid,
+advances applied, remaining balance and available salary advances, grouped by currency. Ordinary HRMS slips remain
+visible without payment tracking. The private site marker is inspected after permission-filtered own-slip lookup,
+not used as an employee query filter. Journal references, manager reasons and request fingerprints remain private.
 
 ## Change history
 
@@ -768,3 +962,172 @@ Append future entries using the same fields, recording actual checks and rollout
 - **Behavior:** All Desk modules, forms, child tables, reports, lists, buttons, inputs, and sidebar navigation share the cohesive brand palette. Construction-specific workspace components (header gradient, cost cards, shortcuts) retain their customized layout while adopting the new navy/orange/gold tokens. Native Frappe core files remain 100% untouched.
 - **Validation:** 16 Node.js unit tests passed across all suites (`test_palette.cjs`, `test_branding.cjs`, `test_print_templates.cjs`, `test_purchase_invoice_actions.cjs`). Token HEX codes, table rules, and framework variable mappings verified.
 - **Rollout and limits:** Bumped asset query versions in `hooks.py`. Changes apply on browser reload or bench cache-clear. No schema changes or data migrations required.
+
+### 2026-10-25 — Task 3: whole-workday approval, My Work, and private late summaries
+
+- **Files:** `attendance_reviews.py`, `attendance_summaries.py`, `employee_portal.py`, new Site Attendance
+  Review/Review Visit DocTypes and controllers, Site Work Session controller, attendance payloads,
+  management/setup/hooks, shared management JS, My Work website/controller/JS/CSS, attendance-page
+  link, all three translation catalogs, review/portal/summary and management tests, README, task
+  checklist, and this guide.
+- **Change and reason:** Added explicit whole-day approval before future payroll, preserving source
+  attendance and submitted snapshots. Reused Employee locks, native permissions, Versions, document
+  cancellation checks, Notification Log, Email Queue, login, and branded controls. Added employee
+  self-service without requiring QR/GPS. Website JavaScript receives the app translation catalog;
+  visual verification caught untranslated dynamic labels before that payload was added.
+- **Behavior:** Supervisors enter unpaid break/exclusion minutes, approve eight regular hours across
+  sites and explicit overtime, acknowledge exceptions, and make reasoned corrections/reopenings.
+  Overnight transfers stay together; new/changed attendance invalidates affected approval. Employees
+  see their own history/approval totals, current agreed pay, existing submitted payslips, profile,
+  assignments, and certificates. Manager lists show Pending/Approved without leaking cross-site review
+  details. Daily summaries report first-arrival delay beyond the saved allowance at permitted sites.
+  No new salary calculation, payroll posting, payments, advances, balances, WhatsApp, or profile editing.
+- **Validation:** All 154 app Python tests passed, including the required translation integrity test.
+  Branding (6), purchase actions (3), and print-template JavaScript checks passed; changed JS syntax
+  checks passed. The existing palette suite passes 5/6: its primary-button token assertion fails in
+  the unchanged attendance stylesheet; both that stylesheet and palette test match HEAD. Native
+  rollback checks passed for review/submission/replay, worker denial, own profile/history/payslips,
+  source correction, original times, Version audit, and preserved cancelled snapshots. Two independent
+  connections verified identical request retries create one approval and competing requests leave
+  one active approval. A simulated finalized-earnings backlink exercised native cancellation failure
+  and rollback of the source correction. Native restricted Project permissions denied incomplete-day
+  access; another employee could not read the synthetic payslip. Native Notification Log creation
+  deduplicated the suppressed email-queue call; unit tests covered queue failure rollback/preferences.
+  Browser checks passed for approved/pending work, break recalculation/approval, profile, synthetic
+  submitted payslip details, missing pay/payslips, keyboard focus, mobile width, Italian, and Arabic
+  RTL with translated dynamic labels and no runtime exceptions. Screenshots were visually reviewed.
+  Test-harness issues (returning a jQuery object and not awaiting native field setters) were corrected
+  before the passing browser runs. Exact temporary business fixtures and test sessions were removed.
+- **Rollout and limits:** Applied targeted review/attendance definitions, synchronized scheduler jobs,
+  and cleared `impresamalek.localhost` cache. The cron is registered/enabled at 09:00 Europe/Rome,
+  the existing site timezone, with the scheduler enabled. No outgoing Email Account exists locally;
+  with email enabled, dispatch rolls back the recipient's Desk/email summary until mail is configured.
+  Real SMTP delivery was not attempted; no test email was sent. Existing tabs need reload. No full
+  migration, historical attendance approval/backfill, upstream-app edits, or new dependencies. Workday
+  derivation currently reads one employee's visit history; index persisted workdays if that becomes
+  costly. Task 4 must link finalized earnings to submitted reviews before using them for payroll.
+
+### 2026-10-26 — Task 4: approved site work through native HRMS Salary Slips
+
+- **Files:** Added `site_payroll.py`, `payroll_setup.py`, the Site Payroll Workday child/controller,
+  Prepare Site Salary Page, shared payroll/Salary Slip/Additional Salary scripts, and Python/JS payroll
+  tests. Updated setup/hooks, Employee pay validation/actions, attendance-review invalidation,
+  employee portal/My Work script/template/tests, sidebar/workspace, en/it/ar catalogs, README,
+  task checklist, and this guide. Task 3 working changes were preserved; no upstream app edits.
+- **Change and reason:** Reused native Salary Components, Salary Structures, assignments, Additional
+  Salary, Salary Slips, permissions, Versions and native cancellation/backlink checks. No parallel
+  earnings document, dependency or payroll engine was introduced. Standard formulas read protected
+  server-calculated inputs. Native float totals are checked at currency precision; site slips retain
+  cents in net/rounded totals and amount in words without changing ordinary payroll rounding.
+- **Behavior:** HR/System Managers explicitly set up native payroll/calendar assignments, preview
+  whole approved weeks/months, add reasoned one-time credits/deductions, and confirm complete periods
+  and current rates before submission. Daily pay prorates against eight hours; monthly base remains
+  fixed with inclusive calendar-day joining/leaving proration. Monthly overtime/deductions use agreed
+  normal days; late deductions start off and never duplicate hourly/daily unworked-time reductions.
+  Snapshots preserve rates, approvals, plans, allowances, calculations and private source fingerprints.
+  Employee locks, complete-site access, stale-preview checks, overlap checks in both site/native
+  directions, request replay, native cancellation protections and immutable cancelled history guard
+  financial records. New/moved/deleted attendance cannot enter a finalized period. My Work shows own
+  submitted slips, saved explanations and finalized earnings without claiming payment. English,
+  Italian and Arabic RTL include translated component labels and isolated currency/formula direction.
+- **Validation:** All **182 app Python tests** passed, including the explicit translation test.
+  Payroll JavaScript regression checks, branding/purchase-action suites, print-template checks,
+  changed-script syntax and CRLF-aware whitespace checks passed. Native rollback checks covered
+  hourly/monthly/weekly/zero-work amounts, breaks and chronological multi-site transfers, lateness
+  25 − 15 = 10 at €12 = €2, sub-second snapshots, fractional-euro rounding, Additional Salary,
+  prepare/submit replay, stale rates/source, negative-net blocking, real restricted-manager and
+  cross-employee denials, original-slip backlinks, attendance locks, cancellation/amendment,
+  preserved Versions/snapshots and deletion protection. Two connections verified identical requests
+  return one submitted slip and distinct competitors cannot submit twice. A separate native ordinary
+  HRMS structure/assignment/Additional Salary/slip still calculated/submitted 1,020 correctly, with
+  SMTP suppressed; native controls remain intact and site fields are conditional at the form's end.
+  Browser checks with real temporary HR Manager/employee sessions passed setup, native draft and
+  submission, linked adjustment creation/cancellation, own earnings/explanations, empty pay/slips,
+  390px mobile width, keyboard focus, Italian and Arabic RTL with no runtime exceptions. Visual review
+  caught cached-script/component labels and RTL currency ordering; the final asset revision and bidi
+  isolation were rechecked. No test email was queued and no Salary Slip GL entry was posted.
+- **Rollout and limits:** Applied targeted payroll definitions and grouped navigation to
+  `impresamalek.localhost`, repeated setup to verify preservation, and cleared its cache. Five native
+  components and two company Weekly/Monthly structures are installed; no real employee assignments,
+  holiday calendars or historical salary were generated. All marked browser business fixtures,
+  accounts and sessions were removed; rollback-only checks left no business records. Setup uses the
+  employer's explicit native calendar/payable account and requires monthly normal days before real
+  monthly calculation. Outgoing email is still absent while native payroll email is enabled; configure
+  mail (or use the native preference) before real salary-email submission. SMTP delivery, statutory
+  payroll, payments/advances, project labor posting and statements were not implemented/tested here.
+  The known unrelated palette assertion from Task 3 was not changed or rerun; no CSS changed in Task 4.
+  No full migration or asset build was required. Reload open tabs. Task 5 is next.
+
+### 2026-10-26 — Task 5: salary payments and advances through native accounting
+
+- **Files:** Added `site_payments.py`, `public/js/site_payments.js`, the Pay Employees Page and
+  Python/native/JavaScript payment tests. Updated payroll metadata/setup/hooks, grouped workspace/sidebar,
+  Employee/Salary Slip actions, employee portal/My Work script/template, en/it/ar catalogs, README and
+  employee-pay checklist. Existing Task 3–4 work was retained.
+- **Change and reason:** Separated finalized earnings from accounting and settlement. One native accrual
+  Journal Entry records the saved components and employee payable; native Employee Advances and journals
+  record advances, cash/bank payments and recovery without adding expense or another earnings ledger.
+  Required native accounting permissions remain in force; account definitions, mappings and roles are not
+  silently changed. Employee locking, current locking reads, unique request payloads, confirmed allocation
+  fingerprints and savepoints protect retries/concurrency and failed postings. Native reference, amendment,
+  reconciliation/unreconciliation and automatic-repeat paths cannot bypass the controlled workflow.
+- **Behavior:** Pay Employees filters submitted site salaries and shows earnings, accounting status,
+  paid amounts, advances applied, available salary advances and balance. Recovery is suggested, editable and
+  FIFO; unused amounts carry forward. Confirmation supports partial cash payments and advance-only settlement.
+  Reasoned cancellation reverses dependencies and restores native balances. My Work exposes own safe totals
+  without claiming ordinary HRMS payment tracking. Standalone controls initialize their defaults, ignore
+  equivalent late Link-title changes and refresh actual filter changes, preventing disappearing/stale cards.
+  English, Italian and Arabic stay current.
+- **Validation:** All **197 site-independent Python tests** passed; three native integration tests also
+  passed against the initialized local site (those three are skipped by site-independent discovery).
+  The explicit translation integrity check passed. The payment, payroll, branding and supplier-payment
+  JavaScript suites passed; the new payment suite includes four route/retry/filter regression cases.
+  Changed Python/JavaScript syntax and CRLF-aware `git diff --check` passed. Native rollback checks covered
+  cent precision, deductions, salary amendment/accrual, full/partial/advance-only settlements, multiple
+  advances, cross-period carry-forward, duplicate and cancelled requests, employee deactivation replay,
+  cancellation/restored references, closed-period rejection and failure after journal posting. Two ordinary
+  native expense advances and their journals still funded correctly and stayed excluded from salary recovery.
+  Two independent DB connections verified that identical requests fund once, competing payments cannot
+  overpay, and different salary periods cannot recover the same advance twice. Browser checks covered a
+  real permitted manager's advance/partial payment, previews/refreshed totals, safe own My Work, mobile width
+  and keyboard use, Italian and Arabic RTL; Arabic also covered recovery-only posting and reasoned history
+  cancellation. A manager without accounting permissions received native PermissionError. Passing browser
+  runs had no runtime exceptions. Full upstream ERPNext/HRMS suites, SMTP and bank-transfer execution were
+  not run; no CSS changed and the unrelated palette suite was not rerun.
+- **Rollout and limits:** Applied `setup_site_payments` twice to verify repeatability, synchronized the
+  workspace/sidebar and cleared `impresamalek.localhost` cache. No migration, asset build, historical import,
+  real payment, role grant or rate change. Exact temporary financial/payroll/attendance/project/account/
+  calendar/employee/user/session fixtures were removed after native reversal; Company settings and Salary
+  Component mappings match their original snapshots. Real use remains blocked until valid company-currency
+  payroll Payable and advance Receivable accounts and component Expense mappings are explicitly configured.
+  The local payroll payable currently lacks its required type, the default advance account is typed Payable,
+  and the five site component mappings are empty; these were preserved. History lists the latest 100 entries,
+  with older records available in native accounting. Reload open tabs. Task 6 is next.
+
+### 2026-10-26 — Add client showcase and operating guide
+
+- **Files:** Added `docs/CLIENT_GUIDE.html` and its matching `docs/CLIENT_GUIDE.pdf`; linked both
+  from README and added them to this guide's repository map.
+- **Change and reason:** Created a shareable English client handout covering the implemented
+  app, role/setup prerequisites, navigation and daily operation. Instructions cover site/material/
+  crew setup, purchasing and supplier payments, quick expenses, cost reporting/printing, employee
+  setup/certificates, QR/GPS attendance, review, salary calculation, native salary payments/advances,
+  My Work, notifications and languages. Fictional examples and a prepared 20-minute demonstration
+  help present the workflows without implying missing features are available.
+- **Behavior:** The self-contained browser guide has internal navigation, responsive layout and
+  print styles; the matching A4 PDF has 15 pages, clickable contents and page numbers. Roadmap and
+  troubleshooting explain labor-allocation/statement/expiry-alert limits, account/access/mail setup,
+  and the distinction between earnings, payment and project cost. No scripts, external assets,
+  credentials or client records are embedded. This is an English document, not new runtime UI text;
+  the existing en/it/ar application catalogs remain unchanged.
+- **Validation:** Checked feature descriptions against current source, navigation, README and task
+  checklist. HTML structure/internal targets and offline-asset checks passed. Verified all 15 PDF
+  chapters start on their intended pages; visually reviewed the cover, overview, payment, demo and
+  help pages. Local Chrome desktop (1280px) and phone (390px) checks passed without horizontal
+  overflow; keyboard activation of guide navigation passed. Translation integrity and CRLF-aware
+  whitespace checks passed. Full application/accounting suites were not rerun for documentation-only
+  changes; live payer permissions, account mappings and email delivery were not revalidated.
+- **Rollout and limits:** Open/share the PDF or standalone HTML; no installation, migration, cache
+  refresh, business-data change or demo-fixture creation is needed. Regenerate the PDF whenever the
+  HTML changes. Examples require an isolated, configured demo site if performed; the handout itself
+  does not execute any workflow. Existing Task 3–5 source work and configuration are preserved.

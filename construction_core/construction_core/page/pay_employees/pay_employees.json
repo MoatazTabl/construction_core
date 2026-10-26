@@ -1,0 +1,10 @@
+{
+ "doctype": "Page",
+ "name": "pay-employees",
+ "page_name": "Pay Employees",
+ "title": "Pay Employees",
+ "module": "Construction Core",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [{"role": "HR Manager"}, {"role": "System Manager"}]
+}

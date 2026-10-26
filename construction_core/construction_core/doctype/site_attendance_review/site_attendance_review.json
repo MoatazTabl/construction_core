@@ -1,0 +1,163 @@
+{
+ "doctype": "DocType",
+ "name": "Site Attendance Review",
+ "module": "Construction Core",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "field_order": [
+  "employee",
+  "company",
+  "work_date",
+  "visits",
+  "acknowledge_exceptions",
+  "approve_overtime",
+  "reason",
+  "recorded_seconds",
+  "regular_seconds",
+  "overtime_seconds",
+  "reviewed_by",
+  "reviewed_at",
+  "reopen_reason",
+  "source_fingerprint",
+  "request_id",
+  "submission_hash"
+ ],
+ "fields": [
+  {
+   "fieldname": "employee",
+   "label": "Employee",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Employee",
+   "reqd": 1,
+   "ignore_user_permissions": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Company",
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "work_date",
+   "label": "Workday",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "visits",
+   "label": "Visits",
+   "fieldtype": "Table",
+   "read_only": 1,
+   "options": "Site Attendance Review Visit"
+  },
+  {
+   "fieldname": "acknowledge_exceptions",
+   "label": "Attendance exceptions acknowledged",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approve_overtime",
+   "label": "Overtime approved",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason",
+   "label": "Review reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recorded_seconds",
+   "label": "Recorded seconds",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "regular_seconds",
+   "label": "Regular seconds",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "overtime_seconds",
+   "label": "Overtime seconds",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "Reviewed By",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "reviewed_at",
+   "label": "Reviewed At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reopen_reason",
+   "label": "Reopening reason",
+   "fieldtype": "Small Text",
+   "read_only": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "source_fingerprint",
+   "label": "Source fingerprint",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "request_id",
+   "label": "Attendance Request ID",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "unique": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "submission_hash",
+   "label": "Submission fingerprint",
+   "fieldtype": "Data",
+   "read_only": 1,
+   "hidden": 1
+  }
+ ],
+ "is_submittable": 1,
+ "permissions": [
+  {
+   "role": "Projects Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "print": 1,
+   "report": 1
+  }
+ ],
+ "track_changes": 1
+}

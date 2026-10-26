@@ -1,0 +1,171 @@
+{
+ "doctype": "DocType",
+ "name": "Site Attendance Review Visit",
+ "module": "Construction Core",
+ "autoname": "hash",
+ "engine": "InnoDB",
+ "field_order": [
+  "session",
+  "project",
+  "project_name",
+  "check_in",
+  "check_out",
+  "check_in_source",
+  "check_out_source",
+  "planned_shift",
+  "planned_start",
+  "planned_end",
+  "planned_grace_minutes",
+  "unassigned",
+  "needs_review",
+  "source_modified",
+  "recorded_seconds",
+  "unpaid_break_minutes",
+  "excluded_minutes",
+  "exclusion_reason",
+  "regular_seconds",
+  "overtime_seconds",
+  "attendance_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "session",
+   "label": "Site Work Session",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Site Work Session",
+   "reqd": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "project",
+   "label": "Project",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Project",
+   "reqd": 1,
+   "ignore_user_permissions": 1
+  },
+  {
+   "fieldname": "project_name",
+   "label": "Project Name",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_in",
+   "label": "Check In",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_out",
+   "label": "Check Out",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_in_source",
+   "label": "Check-in Source",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_out_source",
+   "label": "Check-out Source",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_shift",
+   "label": "Planned Shift",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_start",
+   "label": "Planned Start",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_end",
+   "label": "Planned End",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "planned_grace_minutes",
+   "label": "Planned Late Allowance (minutes)",
+   "fieldtype": "Int",
+   "read_only": 1
+  },
+  {
+   "fieldname": "unassigned",
+   "label": "Not in assigned crew",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "needs_review",
+   "label": "Needs Employer Review",
+   "fieldtype": "Check",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_modified",
+   "label": "Source modified",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "recorded_seconds",
+   "label": "Recorded seconds",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "unpaid_break_minutes",
+   "label": "Unpaid break (minutes)",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "excluded_minutes",
+   "label": "Excluded time (minutes)",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "exclusion_reason",
+   "label": "Exclusion reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "regular_seconds",
+   "label": "Regular seconds",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "overtime_seconds",
+   "label": "Overtime seconds",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "attendance_reason",
+   "label": "Attendance reason",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  }
+ ],
+ "istable": 1,
+ "permissions": []
+}

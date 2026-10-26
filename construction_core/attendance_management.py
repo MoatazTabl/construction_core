@@ -122,7 +122,11 @@ def get_visits(project=None, from_date=None, to_date=None, employee=None, open_o
                             " and ".join(present_conditions), values, as_dict=True)[0].present_count
     rows = frappe.db.sql("select " + ", ".join(SESSION_FIELDS) + " from `tabSite Work Session` where " + where +
         " order by check_in desc, name desc limit %(page_length)s offset %(start)s", values, as_dict=True)
-    return {"rows": [_session_payload(row) for row in rows], "total": int(counts.total),
+    approved = set(frappe.db.sql("""select v.session from `tabSite Attendance Review Visit` v
+        inner join `tabSite Attendance Review` r on r.name=v.parent
+        where r.docstatus=1 and v.session in %(sessions)s""", {"sessions": tuple(row.name for row in rows)},
+        pluck=True)) if rows else set()
+    return {"rows": [{**_session_payload(row), "approved": row.name in approved} for row in rows], "total": int(counts.total),
             "present_count": int(present), "can_manage": bool(can_manage)}
 
 

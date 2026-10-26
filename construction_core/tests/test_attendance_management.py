@@ -77,14 +77,15 @@ class TestAttendanceManagement(TestCase):
 
     def test_history_is_project_scoped_paginated_and_uses_overlap_dates(self):
         row = self.visit("VISIT-A", "EMP-A", check_out=self.now)
-        self.db.sql.side_effect = [[frappe._dict(total=45)], [frappe._dict(present_count=3)], [row]]
+        self.db.sql.side_effect = [[frappe._dict(total=45)], [frappe._dict(present_count=3)], [row], ["VISIT-A"]]
         result = management.get_visits(from_date="2026-10-20", to_date="2026-10-21",
                                        employee="EMP-A", open_only=1, needs_review=1, start=20, page_length=500)
         self.assertEqual(result["total"], 45)
         self.assertEqual(result["present_count"], 3)
         self.assertTrue(result["can_manage"])
         self.assertEqual(result["rows"][0]["name"], "VISIT-A")
-        query, values = self.db.sql.call_args.args
+        self.assertTrue(result["rows"][0]["approved"])
+        query, values = self.db.sql.call_args_list[2].args
         self.assertIn("project in %(projects)s", query)
         self.assertIn("check_out >= %(beginning)s or check_out is null", query)
         self.assertIn("employee = %(employee)s", query)

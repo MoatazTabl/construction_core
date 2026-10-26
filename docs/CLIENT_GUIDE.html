@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Construction Core client showcase and operating guide: sites, purchases, attendance, salaries and payments.">
+  <title>Construction Core — Client Showcase &amp; Operating Guide</title>
+  <style>
+    :root { --ink: #152d39; --muted: #4d626c; --teal: #087f76; --orange: #b85b12; --line: #d7e2e4; --paper: #fff; --soft: #eef7f5; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: #e8eeef; color: var(--ink); font: 15px/1.48 Arial, Helvetica, sans-serif; }
+    main { max-width: 1000px; margin: 32px auto; }
+    .page { padding: 48px 60px; margin-bottom: 24px; background: var(--paper); box-shadow: 0 4px 24px #18353c10; }
+    .eyebrow { color: var(--teal); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; margin: 0 0 12px; }
+    h1 { font-size: 64px; line-height: 1.02; letter-spacing: -.055em; margin: 40px 0 24px; }
+    h2 { font-size: 30px; line-height: 1.15; letter-spacing: -.025em; margin: 0 0 14px; }
+    h3 { font-size: 17px; margin: 24px 0 8px; }
+    p { margin: 0 0 12px; }
+    .lead { font-size: 20px; line-height: 1.45; max-width: 670px; }
+    .muted, .caption { color: var(--muted); }
+    .caption { font-size: 12px; }
+    a { color: var(--teal); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+    ul, ol { padding-left: 21px; margin: 8px 0 16px; }
+    li { padding-left: 3px; margin-bottom: 7px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 15px 0; }
+    th { text-align: left; color: var(--ink); background: var(--soft); font-weight: 700; }
+    td, th { vertical-align: top; padding: 10px 11px; border-bottom: 1px solid var(--line); }
+    tr { break-inside: avoid; }
+    .callout { background: var(--soft); border-left: 4px solid var(--teal); padding: 14px 17px; margin: 18px 0; }
+    .callout p:last-child { margin-bottom: 0; }
+    .note { background: #fff6e9; border-color: var(--orange); }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 25px; margin: 22px 0; }
+    .card { border-top: 3px solid var(--teal); padding-top: 13px; }
+    .card h3 { margin: 0 0 7px; }
+    .path { font-weight: 700; color: var(--teal); margin: 8px 0 17px; }
+    .flow { display: flex; flex-wrap: wrap; gap: 7px; padding: 18px 0; }
+    .flow span { background: var(--soft); padding: 8px 10px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+    .flow b { align-self: center; color: var(--teal); }
+    .formula { font-size: 17px; font-weight: 700; padding: 16px; background: var(--soft); margin: 16px 0; }
+    .cover { border-top: 10px solid var(--teal); padding-top: 55px; min-height: 850px; display: flex; flex-direction: column; }
+    .cover .identity { font-size: 13px; letter-spacing: .12em; font-weight: 700; }
+    .cover .tagline { color: var(--teal); font-size: 27px; margin: 18px 0 34px; }
+    .cover .footer { margin-top: auto; padding-top: 44px; border-top: 1px solid var(--line); }
+    .section-footer { font-size: 11px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 12px; margin-top: 25px; }
+    code { font-size: .93em; background: var(--soft); padding: 2px 4px; border-radius: 3px; }
+    .toc { columns: 2; column-gap: 28px; list-style: none; padding: 0; }
+    .toc li { break-inside: avoid; padding: 0; margin-bottom: 10px; }
+    @media (max-width: 650px) {
+      main { margin: 0; } .page { padding: 30px 22px; margin-bottom: 10px; } h1 { font-size: 48px; }
+      h2 { font-size: 27px; } .grid { grid-template-columns: 1fr; } .toc { columns: 1; }
+      td, th { padding: 8px 6px; overflow-wrap: anywhere; } table { font-size: 12px; }
+      td:first-child, th:first-child { min-width: 92px; overflow-wrap: normal; }
+      .cover { min-height: 760px; }
+    }
+    #demo td:first-child { white-space: nowrap; }
+    @page {
+      size: A4; margin: 14mm 15mm 16mm;
+      @bottom-left { content: "Construction Core · Client guide"; font: 8pt Arial, sans-serif; color: #4d626c; }
+      @bottom-right { content: counter(page); font: 8pt Arial, sans-serif; color: #4d626c; }
+    }
+    @page:first { @bottom-left { content: none; } @bottom-right { content: none; } }
+    @media print {
+      html { scroll-behavior: auto; } body { background: white; font-size: 10pt; line-height: 1.38; }
+      main { margin: 0; max-width: none; } .page { padding: 0; margin: 0; box-shadow: none; break-before: page; }
+      .page:first-child { break-before: auto; } .cover { min-height: 260mm; padding-top: 16mm; }
+      h1 { font-size: 54pt; } h2 { font-size: 24pt; } h3 { font-size: 12pt; margin-top: 16px; }
+      .lead { font-size: 15pt; } .eyebrow { font-size: 8pt; } table { font-size: 9pt; }
+      td, th { padding: 8px 9px; } .callout { padding: 11px 14px; margin: 14px 0; }
+      li { margin-bottom: 5px; } h2, h3 { break-after: avoid; } .grid, .callout, .formula { break-inside: avoid; }
+      a { color: var(--teal); } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      #help table { font-size: 8.5pt; line-height: 1.3; }
+      #help td, #help th { padding: 6px 8px; }
+      #help .grid { gap: 14px 22px; margin: 15px 0; }
+      #help .card { padding-top: 9px; }
+      #help .card p { font-size: 9pt; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="page cover" id="cover" aria-labelledby="title">
+    <div class="identity">CONSTRUCTION CORE</div>
+    <p class="eyebrow" style="margin-top: 38px">Client showcase &amp; operating guide</p>
+    <h1 id="title">From site work<br>to clear records.</h1>
+    <p class="tagline">Sites. Materials. People. Pay.</p>
+    <p class="lead">One connected workspace to manage construction purchasing, review attendance, calculate site earnings, and record salary payments and advances.</p>
+    <div class="flow" aria-label="Connected operating workflow">
+      <span>Set up site</span><b aria-hidden="true">→</b><span>Record work &amp; costs</span><b aria-hidden="true">→</b><span>Review &amp; finalize</span><b aria-hidden="true">→</b><span>Record payment</span>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>For the client</h3><p>What the app can do today, how the workflows connect, and what to expect from each screen.</p></div>
+      <div class="card"><h3>For the presenter</h3><p>A prepared demonstration, worked examples, and a clear distinction between available features and the roadmap.</p></div>
+    </div>
+    <div class="footer">
+      <p><strong>Current feature edition · 26 October 2026</strong></p>
+      <p class="caption">English guide. The application supports English, Italian and Arabic, including Arabic right-to-left screens. Construction Core extends ERPNext and HRMS.</p>
+      <p class="caption">Examples are fictional and use EUR for illustration. Screen access, accounting and email depend on the site's configuration. This handout contains no client records or login credentials.</p>
+    </div>
+  </section>
+
+  <section class="page" id="overview" aria-labelledby="overview-title">
+    <p class="eyebrow">01 · The client overview</p>
+    <h2 id="overview-title">What is available today</h2>
+    <p>Construction Core brings daily site operations into a focused workspace. Managers can follow materials, expenses and people through to approved earnings and recorded payments.</p>
+    <table>
+      <thead><tr><th scope="col">Area</th><th scope="col">Available features</th><th scope="col">Client value</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sites &amp; planning</strong></td><td>Projects, dates, budget, project types, standard tasks, crew, material rates, map, QR and planned shifts.</td><td>Keep the site's working information together.</td></tr>
+        <tr><td><strong>Purchasing</strong></td><td>Suppliers, materials, site price lists, purchase orders/invoices, buyer identification, immediate or later partial payments, payment history.</td><td>Follow what was bought, who bought it and what remains due.</td></tr>
+        <tr><td><strong>Costs &amp; expenses</strong></td><td>Quick paid site expenses, material quantities, budget usage, monthly charts, cost reports and branded PDFs.</td><td>See submitted material and expense costs with source documents.</td></tr>
+        <tr><td><strong>Employees</strong></td><td>Profiles, linked login accounts, site pay rates, crew assignment, certificates and employee setup review.</td><td>Maintain workers and agreed pay in one place.</td></tr>
+        <tr><td><strong>Attendance</strong></td><td>Phone registration, QR/GPS check-in/out, site transfers, browser registration, employer corrections and whole-workday approval.</td><td>Turn recorded visits into reviewed payable time.</td></tr>
+        <tr><td><strong>Salary &amp; payments</strong></td><td>Weekly/monthly salary preparation, saved calculations, adjustments, earnings posting, partial payments, salary advances and reversals.</td><td>Explain earned, paid, recovered and remaining amounts.</td></tr>
+        <tr><td><strong>Self-service &amp; presentation</strong></td><td>Own My Work portal, private late summaries, three UI languages, dark mode and company-branded print layouts.</td><td>Give workers visibility and managers shareable records.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p><strong>Showcase message:</strong> “We can trace a site purchase to its payment, and a worker's attendance to approved earnings and salary settlement.”</p></div>
+    <h3>Find your workflow</h3>
+    <nav aria-label="Guide contents"><ul class="toc">
+      <li><a href="#start">02 · Getting started &amp; access</a></li>
+      <li><a href="#sites">03 · Set up sites &amp; materials</a></li>
+      <li><a href="#purchasing">04 · Buy materials &amp; pay suppliers</a></li>
+      <li><a href="#costs">05 · Expenses, reports &amp; printing</a></li>
+      <li><a href="#employees">06 · Set up employees &amp; pay</a></li>
+      <li><a href="#attendance">07 · Phone &amp; employer attendance</a></li>
+      <li><a href="#reviews">08 · Review a complete workday</a></li>
+      <li><a href="#salary">09 · Calculate &amp; finalize salary</a></li>
+      <li><a href="#payments">10 · Pay salaries &amp; recover advances</a></li>
+      <li><a href="#portal">11 · My Work, alerts &amp; languages</a></li>
+      <li><a href="#demo">12 · Client showcase script</a></li>
+      <li><a href="#help">13 · Troubleshooting &amp; daily routine</a></li>
+      <li><a href="#scope">14 · Boundaries &amp; next features</a></li>
+    </ul></nav>
+  </section>
+
+  <section class="page" id="start" aria-labelledby="start-title">
+    <p class="eyebrow">02 · Getting started</p>
+    <h2 id="start-title">Open the right workspace</h2>
+    <ol>
+      <li>Open the website address supplied by your administrator and sign in with your own account.</li>
+      <li>For management work, open <strong>Construction Core</strong> from the app selector, then <strong>Construction Hub</strong>.</li>
+      <li>Use the sidebar groups: <strong>Projects</strong>, <strong>Employees</strong>, <strong>Expenses</strong>, <strong>Items &amp; Materials</strong>, <strong>Purchasing</strong> and <strong>Accounts &amp; Payments</strong>.</li>
+      <li>Open a list to search/filter records; select a record to open its form. Save form changes before starting an action that depends on them.</li>
+      <li>Workers can open <code>/my-work</code> on the same website. QR posters open the site's phone attendance page.</li>
+    </ol>
+    <table>
+      <thead><tr><th scope="col">Person</th><th scope="col">Typical responsibilities</th><th scope="col">Access to arrange</th></tr></thead>
+      <tbody>
+        <tr><td>Site supervisor</td><td>Site/crew setup, attendance monitoring, corrections and review.</td><td>Projects Manager/System Manager for protected manager actions, plus required site read/write access.</td></tr>
+        <tr><td>Employee/payroll manager</td><td>Worker setup, pay rates, salary preview, adjustments and finalization.</td><td>HR Manager/System Manager and the required Employee, Company, review and payroll-document permissions.</td></tr>
+        <tr><td>Purchaser/accountant</td><td>Suppliers, invoices, expenses, accounting and payments.</td><td>Relevant native ERPNext/HRMS permissions; salary payers also need HR/System Manager access.</td></tr>
+        <tr><td>Worker</td><td>Phone attendance and viewing own work, pay and profile.</td><td>Verified linked Employee account; no manager access is implied.</td></tr>
+      </tbody>
+    </table>
+    <h3>Before the first operational use</h3>
+    <ul>
+      <li><strong>Company:</strong> currency, main cost center, correct accounts, fiscal periods and any required accounting dimensions.</li>
+      <li><strong>Purchasing:</strong> suppliers, materials, units, taxes, expense categories and cash/bank accounts.</li>
+      <li><strong>People:</strong> active Employee records, agreed pay, assigned sites and an existing holiday calendar for payroll.</li>
+      <li><strong>Phone attendance:</strong> HTTPS, a saved site pin/radius, printed QR and browser location permission.</li>
+      <li><strong>Email:</strong> working outgoing email for registration/password links and enabled notifications or salary emails.</li>
+      <li><strong>Salary accounting:</strong> component expense mappings, payroll Payable account, advance Receivable account and native posting permissions.</li>
+    </ul>
+    <div class="callout note"><p><strong>A menu link is not a permission grant.</strong> Ask the administrator to configure access for each person's job. Company and record restrictions still apply; HR access alone does not authorize salary accounting.</p></div>
+    <p class="section-footer">The instructions use English labels. The same workflows appear with translated labels in Italian and Arabic. Company data and user-entered names retain their original language.</p>
+  </section>
+
+  <section class="page" id="sites" aria-labelledby="sites-title">
+    <p class="eyebrow">03 · Sites, crews &amp; materials</p>
+    <h2 id="sites-title">Create the site's working foundation</h2>
+    <p class="path">Projects → Sites (Projects) → New</p>
+    <ol>
+      <li>Enter the project/site name and Company. Select the appropriate <strong>Construction Site Type</strong>.</li>
+      <li>Enter <strong>Project Start Date</strong>, <strong>Expected Finish Date</strong> and <strong>Estimated Project Cost (Budget)</strong>. Keep a working site active and open.</li>
+      <li>In <strong>Site Materials &amp; Pricing → Allowed Site Materials</strong>, add each material, unit, agreed site rate and estimated maximum quantity.</li>
+      <li>In <strong>Site &amp; Team</strong> (shown as <strong>Project Team</strong> on some forms), add <strong>Assigned Employees</strong>. New assignments must be active workers from the site's company; one worker may be assigned to several sites.</li>
+      <li>Under <strong>Site Location &amp; QR</strong>, place one map pin and set <strong>Allowed Distance</strong>. The initial radius is 100 metres. Save.</li>
+      <li>Use <strong>Set planned shift</strong> to enter start/end and allowed late minutes, initially 15. Overnight shifts are supported. Use <strong>Use employee default shift</strong> to remove the site override.</li>
+    </ol>
+    <div class="grid">
+      <div class="card"><h3>Project accounting &amp; prices</h3><p>Saving creates a site cost center when missing. Configured materials create/update a site buying price list used by purchasing. Review currency and prices before live buying.</p></div>
+      <div class="card"><h3>Tasks &amp; site types</h3><p>Use <strong>Projects → Tasks</strong> for standard ERPNext task records and link them to the project. Use <strong>Project Types</strong> to maintain the site's classifications.</p></div>
+    </div>
+    <h3>Maintain materials and units</h3>
+    <p>Use <strong>Items &amp; Materials</strong> for Items / Materials, Item Groups, Item Prices, Price Lists and Units. Construction material Items are treated as non-stock items; this workflow records purchases and costs rather than warehouse stock movements.</p>
+    <p>English unit labels include <strong>Piece</strong>, <strong>Kilogram</strong> and <strong>Metric Ton</strong>. Stored unit codes remain unchanged. Bag and Roll can have fractional quantities; set item-specific conversions where needed.</p>
+    <div class="callout note"><p><strong>Material limits:</strong> a populated allowed-material list restricts purchases to its listed items. An empty list adds no membership restriction. <strong>Estimated Max Qty is planning information, not an enforced purchasing cap.</strong> The budget is also a visibility measure, not an automatic spending block.</p></div>
+    <h3>Prepare the QR poster</h3>
+    <p>After saving the location, select <strong>Open Site QR</strong>. Preview, print or download its A4 PDF/SVG poster. Display the poster at the actual site. A permitted manager can use <strong>Replace QR</strong>; the previous poster stops working and must be replaced physically.</p>
+    <p class="section-footer">Showcase point: the same site connects its crew, approved materials, attendance, costs and supplier purchase history.</p>
+  </section>
+
+  <section class="page" id="purchasing" aria-labelledby="purchasing-title">
+    <p class="eyebrow">04 · Purchasing &amp; supplier payments</p>
+    <h2 id="purchasing-title">Follow materials from invoice to payment</h2>
+    <p class="path">Open a Project → Buy Site Materials</p>
+    <ol>
+      <li>The action opens a <strong>Purchase Invoice</strong> with the site, company, cost center and site buying price list supplied.</li>
+      <li>Select the supplier, document dates and required purchase details.</li>
+      <li>Choose <strong>Bought By</strong>: an active employee of the invoice company. This records who made the purchase.</li>
+      <li>Add materials and quantities; review the unit, rate, tax, discount, rounding and final total. A configured site material list limits the choices.</li>
+      <li>For an on-the-spot payment, tick <strong>Is Paid</strong>, select the cash/bank account and enter the amount actually paid before submission.</li>
+      <li>Review and submit the invoice. Submission creates real accounting; confirm the buyer, totals and account first.</li>
+    </ol>
+    <h3>Pay later or record another installment</h3>
+    <ol>
+      <li>Open the submitted invoice and select <strong>Record Payment</strong>.</li>
+      <li>Enter the actual payment date, cash/bank account and full or partial amount. Provide a transaction reference for a bank payment.</li>
+      <li>Confirm. The app submits a native <strong>Payment Entry</strong> and updates the invoice's remaining balance.</li>
+      <li>Review <strong>payment history</strong> and open its accounting reference. Cancelled payments do not reduce the current balance.</li>
+    </ol>
+    <p>For currency conversion, payment terms or additional accounting adjustments, use <strong>Open Payment Entry</strong> and the native accounting workflow. The quick dialog supports same-currency cash/bank payments.</p>
+    <div class="callout"><p><strong>Example:</strong> materials €1,000 + tax €220 = invoice €1,220. Record a €500 payment: <strong>€720 remains due</strong>. The site's recorded purchase cost remains €1,220; paying the invoice adds no second purchase cost.</p></div>
+    <h3>Purchase orders and supplier records</h3>
+    <p>Use <strong>Purchasing → Purchase Orders</strong> for the standard order workflow and <strong>Suppliers</strong> for supplier master data. Set the construction site and permitted materials on construction orders. Purchase orders alone do not add to the submitted-invoice project cost totals.</p>
+    <h3>Where to review the result</h3>
+    <p>The Project dashboard's <strong>Material Purchases &amp; Payments</strong> table shows invoice, supplier, buyer, total, due amount and status. Open an invoice for its complete payment history. A shared invoice shows its <em>full invoice balance</em> in that table, while the project's cost report shows its allocated site cost.</p>
+    <p class="section-footer">Bought By identifies the purchaser; it does not create a reimbursement balance owed to that employee. Recording a payment does not execute an online bank transfer.</p>
+  </section>
+
+  <section class="page" id="costs" aria-labelledby="costs-title">
+    <p class="eyebrow">05 · Expenses, costs &amp; documents</p>
+    <h2 id="costs-title">Understand what the site has cost</h2>
+    <p class="path">Open a Project → Log Site Expense</p>
+    <ol>
+      <li>Select an <strong>Expense Category</strong> and enter the amount.</li>
+      <li>Select <strong>Paid From</strong> using the appropriate cash/bank account, and describe the business purpose.</li>
+      <li>Select <strong>Save &amp; Pay Now</strong> only after confirming the real payment. This creates and submits an <strong>auto-approved, paid Expense Claim</strong>.</li>
+      <li>Open the resulting claim or find it under <strong>Expenses → Site Expenses</strong>. Maintain categories under <strong>Expense Categories</strong>.</li>
+    </ol>
+    <p class="caption">Use this shortcut for expenses already paid by trusted site staff. It is not a request for a later approval or a bank transfer. Review the claim's employee and account attribution; the shortcut resolves an employee when none is supplied.</p>
+    <h3>Read the Project dashboard</h3>
+    <ul>
+      <li><strong>Budget, Materials Including Tax, Site Expenses, Total Recorded Cost, Remaining Budget and Budget Used</strong> show the site's current cost position.</li>
+      <li><strong>Monthly Spending</strong> compares materials and expenses across the latest 12 active months.</li>
+      <li><strong>Materials Bought</strong> lists net purchased quantities, before-tax amounts and average unit costs.</li>
+      <li><strong>Site Expenses / Recent Costs</strong> show recent records. Use the full report for history beyond the recent 20-line tables.</li>
+      <li><strong>Reports</strong> opens material/expense reports and the native General Ledger, subject to access.</li>
+    </ul>
+    <div class="callout"><p><strong>What the totals mean:</strong> submitted invoices include tax, discounts and rounding, net of returns—even when unpaid. Expenses use approved submitted sanctioned amounts. Shared-invoice adjustments are allocated across sites. Paying a purchase changes its amount due, not its recorded cost.</p><p><strong>Current coverage:</strong> the project cost dashboard/report includes materials and site expenses. Automatic salary-to-project labor allocation is still planned.</p></div>
+    <h3>Run and share a cost report</h3>
+    <p>Open <strong>Projects → Project Cost Report</strong> (report name: <strong>Project Cost Detail</strong>). Select the project, optional date range and Materials/Expenses filter. Open a source document from a row; print or export using the report's standard controls. The <strong>Invoice Taxes &amp; Adjustments</strong> rows explain invoice-level differences from before-tax material lines.</p>
+    <h3>Print branded documents</h3>
+    <p>Use normal <strong>Print / PDF</strong> on Project, Purchase Invoice, Purchase Order, Payment Entry and Expense Claim, or print the cost report. Headers use the Company's name/logo/contact/tax details; the bundled Malek logo is the fallback. English, Italian and Arabic layouts are supported. Printing does not post or alter accounting.</p>
+    <p class="section-footer">Figures reflect only records the signed-in user can read. Managers comparing totals should use consistent access and date filters. Remaining budget is not profit or the business's cash balance.</p>
+  </section>
+
+  <section class="page" id="employees" aria-labelledby="employees-title">
+    <p class="eyebrow">06 · Employees &amp; agreed pay</p>
+    <h2 id="employees-title">Set each worker up once</h2>
+    <p class="path">Employees → Employee Profiles → New</p>
+    <ol>
+      <li>Enter the employee's required personal and employment information and Company.</li>
+      <li>For a new profile, enter <strong>User Details → Login Email</strong>. Saving automatically creates/links the standard user account; arrange working email so the worker can set their password.</li>
+      <li>Maintain <strong>Mobile</strong> and <strong>Current Address</strong> under Address &amp; Contacts. The form keeps unnecessary sections hidden while retaining existing saved data.</li>
+      <li>In <strong>Salary → Site Pay</strong>, choose Hourly, Daily or Monthly, enter a positive <strong>Base Rate</strong> in company currency and an <strong>Overtime Multiplier</strong> of at least 1.</li>
+      <li>For Monthly pay, enter <strong>Normal Days per Month</strong>, greater than zero and at most 31. This is the agreed divisor for overtime and applicable deductions.</li>
+      <li>Save, then use <strong>Set up site payroll</strong>. Select Weekly/Monthly frequency, assignment start date and an existing native <strong>Holiday List</strong>. Monthly-paid workers use monthly payroll.</li>
+      <li>Assign the worker from each relevant <strong>Project → Assigned Employees</strong> table.</li>
+    </ol>
+    <table>
+      <thead><tr><th scope="col">Setting</th><th scope="col">What it means</th><th scope="col">Example</th></tr></thead>
+      <tbody>
+        <tr><td>Hourly rate</td><td>Agreed payment for one approved regular hour.</td><td>€12/hour</td></tr>
+        <tr><td>Daily rate</td><td>Agreed full-day rate; partial days use an eight-hour basis.</td><td>€96/day → €12/hour equivalent</td></tr>
+        <tr><td>Monthly rate</td><td>Fixed period base, with joining/leaving proration.</td><td>€2,400/month</td></tr>
+        <tr><td>Overtime multiplier</td><td>Approved overtime rate relative to normal hourly pay.</td><td>1.5 → one and a half times normal</td></tr>
+      </tbody>
+    </table>
+    <h3>Maintain certificates</h3>
+    <p>In <strong>Overview → Worker Certificates</strong>, add one row per certificate: name, issue date and expiry date. All three are required for an added row; expiry cannot precede issue. Expired records can remain as history. Automatic expiry reminders are not yet available.</p>
+    <h3>Complete a QR-registered worker</h3>
+    <p>A verified first-time QR registration creates a linked Employee marked <strong>Needs setup</strong>. An employee manager checks the details, completes Site Pay, saves and selects <strong>Confirm employee setup</strong>. Registration alone does not establish an agreed salary rate.</p>
+    <div class="callout note"><p><strong>Keep rate changes deliberate.</strong> Salary preparation uses the employee's current settings for the entire selected period and saves them in its calculation. Review them before finalizing. Historical employees receive no automatic rates or payroll assignments.</p></div>
+  </section>
+
+  <section class="page" id="attendance" aria-labelledby="attendance-title">
+    <p class="eyebrow">07 · Site attendance</p>
+    <h2 id="attendance-title">Record arrival, transfer and finish</h2>
+    <h3>For the worker on a phone</h3>
+    <ol>
+      <li>At the actual site, scan its saved QR poster. Check the displayed site name.</li>
+      <li>Sign in. A new worker can register using name, login email, gender, birth date and joining date, then complete the emailed password/account verification.</li>
+      <li>Allow the browser to use location. Select <strong>Check in</strong> and wait for the saved-time confirmation. The first successful check-in registers that browser.</li>
+      <li>When moving to another site, scan the destination site's QR and use the transfer action. It closes the old visit and opens the new one at the same saved time.</li>
+      <li>At the end, scan the current site's QR and select <strong>Check out</strong>. Confirm the saved finish and today's visits.</li>
+    </ol>
+    <div class="callout"><p><strong>Attendance requirements:</strong> fresh GPS must place the worker inside the saved site radius with reported accuracy no worse than 50 metres. A worker has one registered browser, and a registered browser belongs to one worker. Active same-company workers can attend an unassigned site; those visits are labeled for review.</p></div>
+    <h3>For the supervisor</h3>
+    <p class="path">Employees → General Attendance · or · Project → Site Attendance</p>
+    <ul>
+      <li>Use date, employee, project, open and review filters; page through the results. Today is the initial view.</li>
+      <li>Check current presence separately from the historical date filters. An open visit older than 12 hours is flagged; it is not closed automatically.</li>
+      <li>Select open visits and use <strong>End shift</strong> now or at the actual past finish. Use <strong>Add missed attendance</strong> for the real start/end and a reason.</li>
+      <li>Use <strong>Review workday → Correct visit</strong> when saved times need correction. Reasons and original scan history remain traceable.</li>
+    </ul>
+    <h3>Replace a lost or changed attendance browser</h3>
+    <p>A permitted employee manager opens the Employee, selects <strong>Reset attendance device</strong> and enters a reason. Close any open visit through the employer workflow first. The old credential remains revoked; use the replacement browser or clear this site's browser data before registering again.</p>
+    <h3>Understand planned shifts</h3>
+    <p>A visit saves the site's planned shift, otherwise the employee's default, otherwise no plan. Later shift changes do not rewrite saved visit plans. Planned hours never create a checkout, approved overtime or salary automatically.</p>
+    <p class="section-footer">Attendance needs a connection; offline capture is unavailable. GPS/browser checks reduce misuse but do not prove physical identity or guarantee location. An employee must receive a successful server confirmation.</p>
+  </section>
+
+  <section class="page" id="reviews" aria-labelledby="reviews-title">
+    <p class="eyebrow">08 · Review before pay</p>
+    <h2 id="reviews-title">Approve the whole workday</h2>
+    <p class="path">General Attendance or Project → Site Attendance → Review workday</p>
+    <p>The review covers the employee's connected workday across sites, rather than treating every visit as a new eight-hour day. The reviewer needs manager access and read/write access to all affected sites.</p>
+    <ol>
+      <li>Resolve missing scans and open visits. Correct actual start/end times with a reason where needed.</li>
+      <li>Enter actual <strong>unpaid break minutes</strong> per visit. The system makes no automatic break deduction.</li>
+      <li>If time is disputed or not payable, enter the excluded minutes and an exclusion reason.</li>
+      <li>Acknowledge employer-entered, unassigned or review-marked visits and provide the required review reason.</li>
+      <li>Select <strong>Recalculate</strong> to preview eligible regular and overtime hours.</li>
+      <li>Explicitly approve the additional overtime where applicable, then approve the complete day. Unresolved overtime holds the whole day.</li>
+    </ol>
+    <table>
+      <thead><tr><th scope="col">Rule</th><th scope="col">Current behavior</th></tr></thead>
+      <tbody>
+        <tr><td>Regular time</td><td>First eight eligible hours across the complete workday.</td></tr>
+        <tr><td>Additional time</td><td>Requires explicit overtime approval before salary preparation.</td></tr>
+        <tr><td>Site transfer</td><td>Connected transfer time remains paid against the departing site.</td></tr>
+        <tr><td>Overnight work</td><td>Connected visits remain on the starting workday.</td></tr>
+        <tr><td>Late arrival</td><td>Uses the saved plan and allowance. No plan means no inferred lateness.</td></tr>
+        <tr><td>Corrections</td><td>Source changes reopen affected approval; prior snapshots remain in history.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><p><strong>Worked example:</strong> 08:00–17:30 is 9.5 elapsed hours. Enter a 30-minute unpaid break: 9 eligible hours remain. The review allocates <strong>8 regular hours + 1 hour requiring overtime approval</strong>. This is a fictional single-site example with no transfer or exclusion.</p></div>
+    <h3>After approval</h3>
+    <p>Employees see their status, breaks and approved hours in My Work. If an unsettled day needs revision, use <strong>Reopen workday</strong> with a reason and complete the review again.</p>
+    <p>Finalized site Salary Slips protect linked reviews and the complete attendance period. Use the authorized salary reversal/adjustment workflow instead of silently rewriting the source of finalized earnings.</p>
+    <p class="section-footer">Approval is the supervisor's payable-time decision. A raw QR visit, planned shift or open attendance duration is not yet a finalized salary amount.</p>
+  </section>
+
+  <section class="page" id="salary" aria-labelledby="salary-title">
+    <p class="eyebrow">09 · Earnings &amp; salary finalization</p>
+    <h2 id="salary-title">Calculate salary from approved work</h2>
+    <p class="path">Employees → Prepare Site Salary</p>
+    <ol>
+      <li>Choose the employee, a date in the intended pay period, and the frequency matching the payroll assignment. Weekly periods run Monday–Sunday; monthly periods use calendar months.</li>
+      <li>Select <strong>Preview</strong>. All recorded workdays must be closed and approved; resolve flagged items first.</li>
+      <li>Review base pay, approved overtime, optional monthly late deductions, adjustment credits/deductions and net pay. Expand <strong>How this was calculated</strong> for saved explanations.</li>
+      <li>Use <strong>Add salary adjustment</strong> for an authorized credit/deduction with a reason; preview again. Paid non-site time and reviewed unpaid absences use these adjustments.</li>
+      <li>Select <strong>Prepare draft Salary Slip</strong>. On the resulting native slip, select <strong>Finalize salary</strong> and confirm that you reviewed the whole period and current rates.</li>
+    </ol>
+    <table>
+      <thead><tr><th scope="col">Pay type</th><th scope="col">Base-pay calculation</th><th scope="col">Overtime basis</th></tr></thead>
+      <tbody>
+        <tr><td>Hourly</td><td>Approved regular hours × hourly rate.</td><td>Hourly rate × multiplier.</td></tr>
+        <tr><td>Daily</td><td>Regular hours ÷ 8 × daily rate.</td><td>Daily rate ÷ 8 × multiplier.</td></tr>
+        <tr><td>Monthly</td><td>Fixed monthly base; joining/leaving prorated using inclusive calendar days.</td><td>Monthly rate ÷ agreed normal days ÷ 8 × multiplier.</td></tr>
+      </tbody>
+    </table>
+    <p>Money rounds half-up at currency precision and retains cents. Monthly base is not simply recorded hours multiplied by a rate. Current Employee rates apply to the full previewed period and are saved with the calculation.</p>
+    <div class="callout"><p><strong>Example:</strong> €12/hour × 8 regular hours + €12 × 1.5 × 1 approved overtime hour = <strong>€114 earned</strong>, before any explicit adjustment.</p><p><strong>Monthly late example:</strong> 25 minutes late − 15 allowed = 10 chargeable minutes. At a €12 hourly equivalent: 10 ÷ 60 × €12 = <strong>€2</strong>. Monthly late deductions start off. Hourly/daily pay receives no second automatic late deduction.</p></div>
+    <h3>Corrections and protections</h3>
+    <p>Only completed periods can be finalized. Source/rate/adjustment changes need a fresh preview. Overlapping slips, unresolved attendance and deductions exceeding earnings block preparation. Adjustments use native one-time Additional Salary records; do not deduct the same absence twice.</p>
+    <p>Use <strong>Cancel site salary</strong> with a reason when native dependencies allow it, then <strong>Prepare replacement</strong> for an amendment. Reverse dependent financial postings first, or use a reasoned adjustment in an unsettled period.</p>
+    <p class="section-footer">Finalization confirms earnings and protects history; it does not post expense or pay money. These are internal site salary records, not Italian statutory payslips. Use Pay Employees for accounting and settlement.</p>
+  </section>
+
+  <section class="page" id="payments" aria-labelledby="payments-title">
+    <p class="eyebrow">10 · Salary payments &amp; advances</p>
+    <h2 id="payments-title">Separate earned, paid and still due</h2>
+    <p class="path">Employees → Pay Employees · also available on Employee / submitted site Salary Slip</p>
+    <p>Filter by Company, Employee, salary-period dates and <strong>Unpaid / Settled / All</strong>. Each submitted site salary shows net earned, accounting status, salary paid, advances applied, remaining salary and available salary advances.</p>
+    <h3>A · Post earnings once</h3>
+    <p>Select <strong>Post earnings</strong> on the slip. Review the posting date, initially its period end, then confirm. A native Journal Entry records the saved earnings/deductions and net payable and links to the Salary Slip. This is expense recognition; cash has not been paid by this action.</p>
+    <h3>B · Record a salary advance</h3>
+    <p>Choose Company and Employee, then <strong>Record salary advance</strong>. Enter the amount, actual posting date, reason and cash/bank account; bank payments require a reference. The app submits the native Employee Advance and its funding Journal Entry together. Only advances issued through this screen participate in salary recovery; ordinary expense advances remain separate.</p>
+    <h3>C · Settle all or part of a salary</h3>
+    <ol>
+      <li>Select <strong>Record salary payment</strong> after earnings have been posted.</li>
+      <li>Review the suggested recovery. You can reduce it; recovery uses the oldest funded, available salary advances first.</li>
+      <li>Enter the actual cash/bank payment, posting date and account/reference when cash is paid.</li>
+      <li>Select <strong>Preview payment</strong>. Check cash paid, advances recovered, resulting balance and advance references, then confirm.</li>
+      <li>Open the saved Journal Entry and refresh the balances. Unused advances remain available for later salaries.</li>
+    </ol>
+    <div class="formula">Remaining salary = net earned − salary cash/bank paid − advances applied</div>
+    <p><strong>Example:</strong> €114 earned, €50 available advance. Recover €30 and pay €20: <strong>€64 salary remains</strong> and <strong>€20 advance remains available</strong>. Recovery reduces the balance without deducting the worker's earnings a second time.</p>
+    <h3>D · Correct a posting</h3>
+    <p>Open <strong>Salary accounting history → Cancel posting</strong> and give a reason. Reverse settlements before their accrual, and recoveries before the advance payment. Cancellation restores affected salary/advance balances and retains cancelled history. Replacements are new actions.</p>
+    <p class="section-footer">Payments and advances record money already paid; no bank transfer is sent. Advance-only settlement is allowed; zero-value transactions are rejected. A completely zero-value salary needs no entry; zero-net salary with nonzero components can still post its balanced accrual. Dates cannot be future or precede their accounting sources. Latest balances are rechecked; a stale preview must be refreshed. Retry an interrupted response through the same dialog. Native accounting permissions and valid account mappings are required.</p>
+  </section>
+
+  <section class="page" id="portal" aria-labelledby="portal-title">
+    <p class="eyebrow">11 · Employee visibility &amp; communication</p>
+    <h2 id="portal-title">Give workers a clear view of their own records</h2>
+    <p class="path">Sign in → /my-work · also linked from the QR attendance page</p>
+    <p>My Work does not require a QR scan or GPS. It is read-only and tied to the signed-in employee; the worker cannot choose a different employee to inspect.</p>
+    <div class="grid">
+      <div class="card"><h3>Work</h3><p>Current-month history by default, date filtering, site visits, planned/actual times, approval status, unpaid breaks, excluded minutes, approved regular/overtime hours and overtime awaiting review.</p></div>
+      <div class="card"><h3>Pay</h3><p>Agreed pay settings, submitted payslips, saved site calculations, earnings/deductions, finalized site net earnings, salary paid, advances applied, remaining salary and available advances.</p></div>
+      <div class="card"><h3>Profile</h3><p>Captured employee details, assigned sites, default shift and certificate dates. Corrections go through the employer rather than employee editing.</p></div>
+      <div class="card"><h3>Privacy</h3><p>Only the worker's allowlisted information appears. Private manager review reasons and sensitive accounting/request details are not exposed.</p></div>
+    </div>
+    <div class="callout"><p><strong>Explain the numbers:</strong> a payslip's net pay means earnings, not proof of payment. Tracked paid/recovered/balance amounts come from the site salary accounting workflow. Ordinary HRMS payslips remain visible without a claim that their payments are tracked here.</p></div>
+    <h3>Private daily late-arrival summaries</h3>
+    <ul>
+      <li>Scheduled at <strong>09:00 in the site's configured timezone</strong>, reporting the previous workday.</li>
+      <li>Reports the first arrival beyond its saved allowance. Transfers do not generate a new late arrival; without a plan no late arrival is inferred.</li>
+      <li>Managers receive only information for permitted sites, through Desk notifications and queued email according to preferences.</li>
+      <li>The summary itself makes no deduction. Scheduler/workers and outgoing email must be configured for delivery. WhatsApp is not included.</li>
+    </ul>
+    <h3>Languages, mobile use and presentation</h3>
+    <p>Use the user's standard language preference to choose <strong>English</strong>, <strong>Italian</strong> or <strong>Arabic</strong>; reload the page after changing it. Arabic uses right-to-left layout. Company data, names and stored codes do not translate automatically.</p>
+    <p>The app includes a warm Construction workspace, company/app branding, light/dark styling and compact tables. Attendance and My Work are designed for phone use; management work is generally easier on a larger screen. Native forms, keyboard controls, document permissions and print actions remain available.</p>
+    <p class="section-footer">Showcase point: the employee sees the outcome of approvals and accounting in a simple view, without gaining management or financial-posting access.</p>
+  </section>
+
+  <section class="page" id="demo" aria-labelledby="demo-title">
+    <p class="eyebrow">12 · Presenter runbook</p>
+    <h2 id="demo-title">A 20-minute client showcase</h2>
+    <p class="lead">Tell one connected story: prepare a site, buy materials, approve work, record salary and show the worker's view.</p>
+    <h3>Prepare before the meeting</h3>
+    <ul>
+      <li>Use an isolated demonstration/test site with fictional people and suppliers. Posting/cancelling in the real site changes real accounting.</li>
+      <li>Prepare a site named <strong>Demo Renovation</strong>, a €5,000 budget, an agreed material list, one supplier and one active hourly worker at €12 with a 1.5 overtime multiplier.</li>
+      <li>Configure accounts, component mappings, roles, holiday calendar and payroll assignment before demonstrating financial actions.</li>
+      <li>Have a completed past salary period with one closed visit 08:00–17:30, ready for a 30-minute unpaid break and overtime review. Use a permitted <strong>Add missed attendance</strong> with a clear demo reason; never invent phone scans.</li>
+      <li>Prepare the poster and phone login. Use actual on-site QR/GPS only if the device is inside the demo site's configured radius. Otherwise explain the phone flow and show existing demo records.</li>
+      <li>Use separate manager and worker browser sessions. Confirm mail, network, access, print output and translated views before the client arrives.</li>
+    </ul>
+    <table>
+      <thead><tr><th scope="col">Time</th><th scope="col">Show / do</th><th scope="col">Say / demonstrate</th></tr></thead>
+      <tbody>
+        <tr><td>0–2 min</td><td>Construction Hub and Project.</td><td>“Each site has one place for its team, materials, attendance and cost position.” Point to dates and budget.</td></tr>
+        <tr><td>2–5 min</td><td>Material list, crew, saved map and QR preview.</td><td>Show agreed rates and phone access. Explain permitted items, planned shifts and multiple-site workers.</td></tr>
+        <tr><td>5–8 min</td><td>Invoice: €1,000 material + €220 tax. Record €500 supplier payment.</td><td>“Cost is €1,220; amount due is €720.” Open buyer and payment history. Payment adds no second cost.</td></tr>
+        <tr><td>8–10 min</td><td>Dashboard, cost report and branded print.</td><td>Show tax-inclusive cost, quantities, monthly chart and source links. Explain labor allocation is next.</td></tr>
+        <tr><td>10–13 min</td><td>Review the prepared visit: enter 30-minute break; approve overtime.</td><td>“9.5 elapsed hours become 8 regular + 1 approved overtime hour after the break.”</td></tr>
+        <tr><td>13–16 min</td><td>Preview salary for the past period; prepare/finalize.</td><td>“€96 base + €18 overtime = €114 earned.” Open saved calculation. Finalization is separate from accounting.</td></tr>
+        <tr><td>16–18 min</td><td>Post earnings; issue €50 salary advance; recover €30 and pay €20.</td><td>Show saved references, €64 salary balance and €20 unused advance. These are test-site records only.</td></tr>
+        <tr><td>18–20 min</td><td>Worker My Work; Italian/Arabic sample; PDF.</td><td>Show own hours, approved earnings and balances. End with the current roadmap and operational setup needed.</td></tr>
+      </tbody>
+    </table>
+    <p class="caption">For exact example totals, use no other workdays, adjustments, purchases or deductions in the selected demo period. If tax or currency configuration differs, prepare equivalent known figures beforehand. The guide itself creates no demo records.</p>
+  </section>
+
+  <section class="page" id="help" aria-labelledby="help-title">
+    <p class="eyebrow">13 · Daily operation &amp; help</p>
+    <h2 id="help-title">Keep the workflow moving</h2>
+    <table>
+      <thead><tr><th scope="col">If you see…</th><th scope="col">Check / next action</th></tr></thead>
+      <tbody>
+        <tr><td>Missing menu, forbidden record or posting permission error</td><td>Confirm the correct account, roles, Company/site permissions and native document rights with the administrator. A visible action does not grant posting permission.</td></tr>
+        <tr><td>QR unavailable / old poster rejected</td><td>Save the site's location and changes. If QR was replaced, display the newly generated poster.</td></tr>
+        <tr><td>Location rejected</td><td>Enable location, use HTTPS, get a fresh accurate reading and stand within the saved radius. A poor reading must be retried, not treated as a saved visit.</td></tr>
+        <tr><td>Browser/device rejected or worker still checked in</td><td>Ask the manager to review open visits. Use reasoned employer closure/device reset when appropriate; signing into another browser alone is insufficient.</td></tr>
+        <tr><td>Worker marked Needs setup</td><td>Manager completes agreed pay/details, saves and confirms employee setup before payroll.</td></tr>
+        <tr><td>Workday or salary blocked</td><td>Resolve open/missing visits, complete-day review, overtime approval, assignment/calendar, current rates and required monthly normal days. Preview again after changes.</td></tr>
+        <tr><td>Finalized period cannot be edited</td><td>Use the authorized cancellation/amendment or financial-adjustment process. Reverse dependent accounting first.</td></tr>
+        <tr><td>No matching site salaries</td><td>Check Company, Employee, period and Unpaid/Settled/All filters. Draft or ordinary HRMS slips do not become payable site cards.</td></tr>
+        <tr><td>Account mapping or dimension error</td><td>Accountant checks company currency, account type, component mappings, main cost center, required dimensions and closed periods. Do not create random replacement accounts.</td></tr>
+        <tr><td>Preview changed, payment too large or unavailable advance</td><td>Refresh balances and preview. Another posting, reversal, posting date or existing recovery may have changed what is available.</td></tr>
+        <tr><td>Connection lost after payment confirmation</td><td>Retry through the same dialog to preserve the request. Check accounting history before starting a different action; do not assume the server failed to save.</td></tr>
+        <tr><td>Registration/summary/salary email missing</td><td>Administrator checks outgoing email, queues, scheduler/workers and native notification preferences. Email requires configured delivery.</td></tr>
+      </tbody>
+    </table>
+    <div class="grid">
+      <div class="card"><h3>Every day · Supervisor</h3><p>Check current presence and stale open visits, correct missing times with reasons, review breaks/exceptions and approve complete workdays.</p></div>
+      <div class="card"><h3>Every pay period · Payroll &amp; payer</h3><p>Review rates and all attendance, preview/finalize salary, post earnings once, record actual payments/recovery and compare remaining balances.</p></div>
+      <div class="card"><h3>Every purchase · Purchaser</h3><p>Choose site, supplier, buyer, materials and correct totals. Record actual payments; inspect due amounts and retain references.</p></div>
+      <div class="card"><h3>Regularly · Administrator</h3><p>Review roles, company/account setup, mail delivery, site locations and backup arrangements. Keep posted history intact.</p></div>
+    </div>
+  </section>
+
+  <section class="page" id="scope" aria-labelledby="scope-title">
+    <p class="eyebrow">14 · Scope &amp; roadmap</p>
+    <h2 id="scope-title">Present today's product accurately</h2>
+    <p>Employee/pay work through <strong>Task 5</strong> is implemented: employee pay setup, QR attendance, workday review, salary calculation and native salary accounting/payments. The following distinctions help set the client's expectations.</p>
+    <table>
+      <thead><tr><th scope="col">Available now</th><th scope="col">Still planned / outside this flow</th></tr></thead>
+      <tbody>
+        <tr><td>Material purchases, site expenses, budget dashboard and Project Cost Detail.</td><td><strong>Task 6:</strong> allocating finalized regular/overtime pay to sites, dashboard Labor Cost and labor-detail reporting.</td></tr>
+        <tr><td>Native site Salary Slips, saved calculations and employee My Work pay visibility.</td><td><strong>Task 7:</strong> dedicated branded internal employee statements combining earnings, advances, payments and balances.</td></tr>
+        <tr><td>Certificate name, issue date and expiry capture.</td><td><strong>Task 8:</strong> automated expiry reminders and remaining identity/residency expiry fields.</td></tr>
+        <tr><td>Internal salary calculations from approved site work.</td><td>Italian tax/statutory payroll and official statutory payslip production.</td></tr>
+        <tr><td>Recording cash/bank movements and native references.</td><td>Automatic bank transfers, bank-payment batch files or cross-currency site salary settlement.</td></tr>
+        <tr><td>Connected QR/GPS attendance and employer corrections.</td><td>Offline capture, biometric identity guarantees or WhatsApp messages.</td></tr>
+        <tr><td>Non-stock material purchasing/cost recording; estimated quantities and budgets.</td><td>Warehouse stock tracking through this material flow or automatic quantity/budget enforcement.</td></tr>
+      </tbody>
+    </table>
+    <h3>Configuration is part of launch</h3>
+    <p>Installation exposes the workflows, but an authorized administrator/accountant must configure real company accounts, Salary Component mappings, calendars, mail and payer permissions. The salary screen rejects missing/incompatible setup rather than silently choosing accounts or granting rights.</p>
+    <p>For salary accounting, use company-currency component <strong>Expense</strong> accounts, an assignment <strong>Payable</strong> liability account, a Company main cost center and an employee/Company <strong>Receivable</strong> advance asset account. Required native account, reference, dimension and closed-period checks remain in force.</p>
+    <h3>Know what each balance represents</h3>
+    <ul>
+      <li><strong>Project cost:</strong> currently submitted purchases and approved expenses; includes unpaid invoices.</li>
+      <li><strong>Supplier amount due:</strong> the invoice balance remaining after active payments and adjustments.</li>
+      <li><strong>Net salary earned:</strong> the finalized Salary Slip amount, before subsequent settlement.</li>
+      <li><strong>Salary remaining:</strong> net earned minus tracked cash/bank payments and applied advances.</li>
+      <li><strong>Available salary advance:</strong> funded, unused salary-only advance available on the relevant posting date.</li>
+    </ul>
+    <p class="section-footer">This guide was checked against the app's current source, navigation, README, developer documentation and task checklist on 26 October 2026. It does not certify a particular deployment's permissions, accounting configuration or email delivery. To print the browser file, use Print → A4 → Save as PDF; enable background graphics and disable browser headers/footers.</p>
+  </section>
+</main>
+</body>
+</html>

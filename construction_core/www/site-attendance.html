@@ -16,6 +16,7 @@
             </div>
         </div>
     </header>
+    {% if logged_in %}<p><a href="/my-work">{{ _("My Work") }}</a></p>{% endif %}
 
     {% if site_error %}
     <div class="attendance-message is-error" role="alert">

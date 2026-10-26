@@ -72,6 +72,27 @@
    "child": 1
   },
   {
+   "type": "Link",
+   "label": "Prepare Site Salary",
+   "link_type": "Page",
+   "link_to": "prepare-site-salary",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Pay Employees",
+   "link_type": "Page",
+   "link_to": "pay-employees",
+   "child": 1
+  },
+  {
+   "type": "Link",
+   "label": "Salary Slips",
+   "link_type": "DocType",
+   "link_to": "Salary Slip",
+   "child": 1
+  },
+  {
    "type": "Section Break",
    "label": "Expenses",
    "icon": "receipt",

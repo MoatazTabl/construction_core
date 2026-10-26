@@ -200,6 +200,12 @@ def _session_payload(session):
     return row
 
 
+def _employee_session_payload(session):
+    # Employer reasons and trust markers stay in the management response only.
+    return {key: value for key, value in _session_payload(session).items()
+            if key not in ("needs_review", "unassigned", "reason")}
+
+
 def _status(project, employee, token):
     point = get_site_coordinates(project)
     opened = frappe.db.get_value("Site Work Session", {"employee": employee.name, "check_out": ["is", "not set"]},
@@ -219,8 +225,8 @@ def _status(project, employee, token):
             "latitude": point[0] if point else None, "longitude": point[1] if point else None},
         "employee": {"name": employee.name, "employee_name": employee.employee_name,
             "needs_setup": bool(employee.custom_site_needs_setup)},
-        "open_session": _session_payload(opened) if opened else None,
-        "sessions": [_session_payload(visit) for visit in visits],
+        "open_session": _employee_session_payload(opened) if opened else None,
+        "sessions": [_employee_session_payload(visit) for visit in visits],
         "device_ready": not bool(device_error), "device_message": device_error,
         "site_open": project.status == "Open" and project.is_active == "Yes",
         "server_time": time.time(),

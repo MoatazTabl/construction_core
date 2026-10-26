@@ -7,7 +7,8 @@ from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
 
 def setup_site_attendance():
     frappe.reload_doc("construction_core", "doctype", "site_attendance_qr")
-    for doctype in ("site_work_session", "attendance_device", "attendance_registration"):
+    for doctype in ("site_work_session", "attendance_device", "attendance_registration",
+                    "site_attendance_review_visit", "site_attendance_review"):
         frappe.reload_doc("construction_core", "doctype", doctype)
     frappe.reload_doc("construction_core", "page", "general_attendance")
     # Existing Project metadata hides required Company; leave it intact while installing trusted fields.

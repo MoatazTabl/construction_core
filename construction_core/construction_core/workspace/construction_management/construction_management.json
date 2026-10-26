@@ -76,7 +76,7 @@
    "type": "Card Break",
    "label": "Employees",
    "icon": "users",
-   "link_count": 2
+   "link_count": 5
   },
   {
    "type": "Link",
@@ -89,6 +89,27 @@
    "label": "General Attendance",
    "link_type": "Page",
    "link_to": "general-attendance"
+  },
+  {
+   "label": "Prepare Site Salary",
+   "link_type": "Page",
+   "link_to": "prepare-site-salary",
+   "type": "Link",
+   "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Pay Employees",
+   "link_type": "Page",
+   "link_to": "pay-employees",
+   "onboard": 0
+  },
+  {
+   "label": "Salary Slips",
+   "link_type": "DocType",
+   "link_to": "Salary Slip",
+   "type": "Link",
+   "onboard": 0
   },
   {
    "type": "Card Break",

@@ -70,11 +70,14 @@ construction_attendance.mount = function (parent, {project = null, page = null} 
                 $("<td>").text(row.check_out ? dateTime(row.check_out) : __("Still checked in")).appendTo(tr).append($("<small class='text-muted d-block'>").text(sources[row.check_out_source] || ""));
                 $("<td>").text(row.check_out ? format_number(row.duration_hours, null, 2) : "—").appendTo(tr);
                 const status = $("<td>").appendTo(tr);
+                if (row.check_out) status.append(badge(row.approved ? __("Approved") : __("Pending")));
                 if (row.needs_review) status.append(badge(__("Needs Employer Review")));
                 if (row.unassigned) status.append(badge(__("Not in assigned crew")));
                 if (row.stale) status.append(badge(__("Open for over 12 hours")));
                 if (!status.children().length) status.text(row.check_out ? __("Closed") : __("Open"));
                 if (row.reason) status.append($("<small class='d-block text-muted'>").text(row.reason));
+                if (canManage) $("<button type='button' class='btn btn-default btn-xs mt-1'>")
+                    .text(__("Review workday")).on("click", () => construction_attendance.review(row.name, load)).appendTo(status);
             });
             checkAll.on("change", () => body.find("input[type=checkbox]:not(:disabled)").prop("checked", checkAll.prop("checked")).trigger("change"));
         }
@@ -129,4 +132,83 @@ construction_attendance.mount = function (parent, {project = null, page = null} 
     });
     load();
     return {refresh: load};
+};
+
+construction_attendance.review = async function (session, refresh) {
+    const api = async (method, args) => (await frappe.call({
+        method: "construction_core.attendance_reviews." + method, args, type: "POST",
+    })).message;
+    let preview = await api("preview_workday", {session});
+    const approved = !!preview.review;
+    const requestId = frappe.utils.get_random(32);
+    const hours = (seconds) => format_number(seconds / 3600, null, 2);
+    const dialog = new frappe.ui.Dialog({title: __("Review workday"), size: "extra-large", fields: [
+        {fieldname: "summary", fieldtype: "HTML"},
+        {fieldname: "visits", fieldtype: "Table", label: __("Visits"), cannot_add_rows: true, cannot_delete_rows: true,
+            in_place_edit: true, data: preview.visits, fields: [
+                {fieldname: "session", fieldtype: "Data", hidden: 1},
+                {fieldname: "project_name", fieldtype: "Data", label: __("Project"), read_only: 1, in_list_view: 1, columns: 2},
+                {fieldname: "check_in", fieldtype: "Datetime", label: __("Check In"), read_only: 1, in_list_view: 1, columns: 2},
+                {fieldname: "check_out", fieldtype: "Datetime", label: __("Check Out"), read_only: 1, in_list_view: 1, columns: 2},
+                {fieldname: "unpaid_break_minutes", fieldtype: "Float", label: __("Unpaid break (minutes)"), read_only: approved, in_list_view: 1, columns: 2},
+                {fieldname: "excluded_minutes", fieldtype: "Float", label: __("Excluded time (minutes)"), read_only: approved, in_list_view: 1, columns: 2},
+                {fieldname: "exclusion_reason", fieldtype: "Small Text", label: __("Exclusion reason"), read_only: approved, in_list_view: 1, columns: 2},
+            ]},
+        {fieldname: "acknowledge_exceptions", fieldtype: "Check", label: __("Attendance exceptions acknowledged"), read_only: approved},
+        {fieldname: "approve_overtime", fieldtype: "Check", label: __("Overtime approved"), read_only: approved,
+            default: approved && preview.overtime_seconds > 0 ? 1 : 0},
+        {fieldname: "reason", fieldtype: "Small Text", label: approved ? __("Reopening reason") : __("Review reason"),
+            reqd: approved || preview.has_exceptions},
+        {fieldname: "corrections", fieldtype: "HTML"},
+    ], primary_action_label: approved ? __("Reopen workday") : __("Approve workday"), async primary_action(values) {
+        dialog.disable_primary_action();
+        try {
+            if (approved) await api("reopen_workday", {review: preview.review, reason: values.reason});
+            else await api("approve_workday", {session, fingerprint: preview.fingerprint, request_id: requestId,
+                adjustments: JSON.stringify(values.visits), acknowledge_exceptions: values.acknowledge_exceptions,
+                approve_overtime: values.approve_overtime, reason: values.reason});
+            dialog.hide(); refresh();
+        } finally { dialog.enable_primary_action(); }
+    }});
+    const render = () => {
+        dialog.fields_dict.summary.$wrapper.empty().append($("<p>").text(
+            __("{0} · {1} · Regular: {2} h · Overtime: {3} h", [preview.employee, preview.work_date,
+                hours(preview.regular_seconds), hours(preview.overtime_seconds)])));
+        if (preview.has_open_visits) {
+            dialog.fields_dict.summary.$wrapper.append($("<p class='text-warning'>").text(__("Close all visits before approving this workday.")));
+            dialog.disable_primary_action();
+        }
+        if (preview.has_exceptions) dialog.fields_dict.summary.$wrapper.append($("<p class='text-warning'>").text(
+            __("Review unassigned visits, employer entries, and setup flags before acknowledging exceptions.")));
+        preview.visits.forEach((visit) => {
+            const flags = [];
+            if (visit.unassigned) flags.push(__("Not in assigned crew"));
+            if (visit.needs_review) flags.push(__("Needs Employer Review"));
+            if ([visit.check_in_source, visit.check_out_source].includes("Employer Entry")) flags.push(__("Employer Entry"));
+            if (visit.attendance_reason) flags.push(visit.attendance_reason);
+            if (flags.length) dialog.fields_dict.summary.$wrapper.append($("<p class='text-muted small'>").text(
+                (visit.project_name || visit.project) + ": " + flags.join(" · ")));
+        });
+    };
+    if (!approved) {
+        dialog.set_secondary_action_label(__("Recalculate"));
+        dialog.set_secondary_action(async () => {
+            const values = dialog.get_values(true);
+            if (!values) return;
+            preview = await api("preview_workday", {session, adjustments: JSON.stringify(values.visits)});
+            dialog.fields_dict.visits.df.data = preview.visits;
+            dialog.fields_dict.visits.grid.refresh(); render();
+        });
+    }
+    preview.visits.filter((visit) => visit.check_out).forEach((visit) => {
+        $("<button type='button' class='btn btn-default btn-sm mr-2 mb-2'>").text(__("Correct visit at {0}", [visit.project_name || visit.project]))
+            .on("click", () => frappe.prompt([
+                {fieldname: "check_in", fieldtype: "Datetime", label: __("Actual start"), default: visit.check_in, reqd: 1},
+                {fieldname: "check_out", fieldtype: "Datetime", label: __("Actual finish"), default: visit.check_out, reqd: 1},
+                {fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1},
+            ], async (values) => {
+                await api("correct_visit", {session: visit.session, ...values}); dialog.hide(); refresh();
+            }, __("Correct attendance"), __("Save attendance"))).appendTo(dialog.fields_dict.corrections.$wrapper);
+    });
+    dialog.show(); render();
 };

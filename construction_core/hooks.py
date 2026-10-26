@@ -43,6 +43,8 @@ doctype_js = {
     "Project": "public/js/project.js",
     "Purchase Order": "public/js/buying.js",
     "Purchase Invoice": "public/js/buying.js",
+    "Salary Slip": "public/js/site_salary_slip.js",
+    "Additional Salary": "public/js/site_additional_salary.js",
 }
 
 doc_events = {
@@ -55,7 +57,18 @@ doc_events = {
         ],
     },
     "Salary Slip": {
-        "before_validate": "construction_core.overrides.employee.guard_salary_setup",
+        "before_validate": ["construction_core.overrides.employee.guard_salary_setup", "construction_core.site_payroll.guard_slip"],
+        "validate": "construction_core.site_payroll.validate_slip",
+        "before_submit": "construction_core.site_payroll.before_submit",
+        "before_cancel": "construction_core.site_payroll.before_cancel",
+        "before_update_after_submit": ["construction_core.site_payroll.protect_submitted_slip", "construction_core.site_payments.protect_salary_link"],
+        "on_trash": "construction_core.site_payroll.protect_payroll_trash",
+    },
+    "Additional Salary": {
+        "before_validate": ["construction_core.site_payroll.guard_adjustment", "construction_core.site_payments.guard_accounting"],
+        "before_cancel": "construction_core.site_payroll.guard_adjustment",
+        "before_update_after_submit": "construction_core.site_payroll.guard_adjustment",
+        "on_trash": "construction_core.site_payroll.protect_payroll_trash",
     },
     "Item": {
         "before_validate": "construction_core.overrides.item.force_non_stock",
@@ -75,12 +88,47 @@ doc_events = {
         "validate": "construction_core.overrides.buying.validate_project_buying",
     },
     "Expense Claim": {
+        "before_validate": "construction_core.site_payments.guard_accounting",
         "before_submit": "construction_core.overrides.expense_claim.process_seamless_expense_claim",
+    },
+    "Journal Entry": {
+        "before_validate": "construction_core.site_payments.guard_accounting",
+        "before_update_after_submit": "construction_core.site_payments.guard_accounting",
+        "before_cancel": "construction_core.site_payments.guard_accounting",
+        "on_trash": "construction_core.site_payments.guard_accounting",
+    },
+    "Payment Entry": {
+        "before_validate": "construction_core.site_payments.guard_accounting",
+        "before_update_after_submit": "construction_core.site_payments.guard_accounting",
+        "before_cancel": "construction_core.site_payments.guard_accounting",
+    },
+    "Employee Advance": {
+        "before_validate": "construction_core.site_payments.guard_accounting",
+        "before_update_after_submit": "construction_core.site_payments.guard_accounting",
+        "before_cancel": "construction_core.site_payments.guard_accounting",
+        "on_trash": "construction_core.site_payments.guard_accounting",
+    },
+    "Unreconcile Payment": {
+        "before_submit": "construction_core.site_payments.guard_unreconcile",
+    },
+    "Auto Repeat": {
+        "before_validate": "construction_core.site_payments.guard_accounting",
     },
 }
 
-permission_query_conditions = {"Site Work Session": "construction_core.attendance.session_query_conditions"}
-has_permission = {"Site Work Session": "construction_core.attendance.session_has_permission"}
+permission_query_conditions = {
+    "Site Work Session": "construction_core.attendance.session_query_conditions",
+    "Site Attendance Review": "construction_core.attendance_reviews.review_query_conditions",
+    "Salary Slip": "construction_core.site_payroll.slip_query_conditions",
+    "Additional Salary": "construction_core.site_payroll.adjustment_query_conditions",
+}
+has_permission = {
+    "Site Work Session": "construction_core.attendance.session_has_permission",
+    "Site Attendance Review": "construction_core.attendance_reviews.review_has_permission",
+    "Salary Slip": "construction_core.site_payroll.slip_has_permission",
+    "Additional Salary": "construction_core.site_payroll.adjustment_has_permission",
+}
+scheduler_events = {"cron": {"0 9 * * *": ["construction_core.attendance_summaries.send_daily_summary"]}}
 # Apps
 # ------------------
 

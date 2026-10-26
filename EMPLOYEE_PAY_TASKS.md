@@ -1,10 +1,11 @@
 # Employee pay tasks
 
-Last updated: 2026-10-21
+Last updated: 2026-10-26
 
-**Next task: Task 3 — Attendance approval and pay rules.**
+**Next task: Task 6 — Project labor costs.**
 
-Status: Task 1 and Tasks 2A–2D implemented and applied locally; Tasks 3–8 remain pending.
+Status: Tasks 1–5 implemented and applied locally; Tasks 6–8 remain pending. Daily/payroll email
+delivery requires an outgoing Email Account on the local site.
 Complete one task at a time. Do not implement the entire list in one change.
 
 ## Agreed scope
@@ -18,9 +19,13 @@ Complete one task at a time. Do not implement the entire list in one change.
   Log Site Work screen is planned.
 - Retain authorized manual earnings adjustments with a reason for exceptions; do not require
   duplicate manual entry of earnings already calculated from approved work.
+- Use native HRMS Salary Slips as the sole salary record, with Construction Core supplying approved
+  site calculations and review links. Native Additional Salary supplies reasoned credits/deductions.
 - Keep tax and statutory payroll calculations out of scope. Employee statements are internal
   records, not replacements for official Italian payslips. Use traceable salary payments.
 - Keep English, Italian, and Arabic current for every implemented UI change.
+- Provide read-only employee My Work for own attendance/approval status, existing salary information,
+  and captured profile details. Finalized earnings and tracked site salary paid/balance totals are available.
 - Keep screens uncluttered. Use short, practical help beside fields and actions where it helps
   site staff understand what to enter or what a result means; avoid unnecessary screens or fields.
 - Hide Employee Joining, Exit, and Profile tabs while retaining their stored information.
@@ -81,9 +86,9 @@ Complete one task at a time. Do not implement the entire list in one change.
   - Snapshot planned hours/allowance per visit; support overnight shifts and actual/planned display.
   - Planned hours do not create attendance. Pay calculations remain in Task 4.
 
-- [ ] **Task 3 — Attendance approval and pay rules**
+- [x] **Task 3 — Attendance approval and pay rules**
   - Planned shifts, recorded site periods, employer corrections and private review flags are
-    implemented in Tasks 2A–2D. Salary is not calculated from these periods yet.
+    implemented in Tasks 2A–2D. Task 4 requires submitted reviews before using these periods for pay.
   - Define paid/unpaid breaks, regular working hours, travel time during site transfers, and
     overtime approval before using recorded elapsed durations as payable time.
   - Add the supervisor's review/approval workflow for closed visits and unresolved exceptions.
@@ -91,10 +96,15 @@ Complete one task at a time. Do not implement the entire list in one change.
   - Calculate late minutes from snapshotted planned times/allowances and start with a private
     daily late summary to the permitted site manager/admin, with duplicate protection.
   - Check grace boundaries, overnight/multi-site work, missing scans, approval and recipient access.
+  - Implemented rules: explicit unpaid break/exclusion minutes, eight regular hours across sites,
+    explicit overtime approval, paid transfer time at the departing site, and intact overnight workdays.
+  - Added whole-day approval/correction history, Desk/email late summaries, and read-only employee
+    My Work with existing submitted payslips. WhatsApp remains excluded. Outgoing mail is not configured
+    locally; summaries with email enabled require that setup before dispatch can succeed.
 
-- [ ] **Task 4 — Calculate and record salary earned**
+- [x] **Task 4 — Calculate and record salary earned**
   - Prepare weekly/monthly earnings from approved attendance and Hourly/Daily/Monthly settings;
-    show base pay, approved overtime, optional late deduction, adjustments, and the balance.
+    show base pay, approved overtime, optional late deduction, adjustments, and net earned.
   - Define daily-rate partial-day rules, monthly proration, paid leave/non-working days, the normal
     hourly equivalent for overtime/deductions, and currency rounding before enabling calculations.
     Do not assume monthly salary is simply hours multiplied by a rate.
@@ -104,13 +114,28 @@ Complete one task at a time. Do not implement the entire list in one change.
     finalization; unresolved attendance must be flagged for review.
   - Preserve the attendance, rates, allowance, and calculation rules used for finalized earnings.
     Define/test overlapping-period protection, duplicate submissions, and correction/reversal rules.
+  - Link finalized earnings to submitted Site Attendance Review records and preserve native
+    cancellation protection; integrate earned totals into My Work without estimating paid balances.
+  - Implemented with native Salary Slips/structures/assignments and one-time Additional Salary;
+    no parallel earnings ledger. Daily pay prorates against eight hours. Monthly salary stays fixed,
+    uses inclusive calendar-day joining/leaving proration and an agreed employee normal-days divisor.
+    Current rates apply to the whole period after explicit confirmation. Monthly late deductions
+    start off; hourly/daily pay has no additional late deduction. Paid non-site time and unpaid
+    absences use reasoned adjustments. Money rounds half-up once to currency precision, retaining cents.
+  - Finalized periods and cancelled financial snapshots are protected; unsettled slips may be
+    cancelled and natively amended. Excessive deductions remain pending without silent recovery.
 
-- [ ] **Task 5 — Salary payments and advances**
+- [x] **Task 5 — Salary payments and advances**
+  - Reuse submitted native Salary Slips as earnings; choose the native accrual/payment flow without
+    introducing another earnings record or counting labor expense twice.
   - Provide a Pay Employees screen showing earnings, advances applied, salary paid, and balance.
   - Record full/partial payments and advances through standard accounting entries.
   - Apply an advance only once when settling salary; carry any unused advance forward.
   - Prevent duplicate submissions and concurrent overpayment or double recovery. Verify that
     cancellation/correction restores the proper balance and accounting references.
+  - Implemented as separate native accrual/settlement journals and funded native salary-only Employee
+    Advances. Suggested recovery is editable, unused advances carry forward, native accounting permissions
+    apply, and My Work shows own tracked payments/balances. Real posting requires explicit account mappings.
 
 - [ ] **Task 6 — Project labor costs**
   - Allocate finalized regular pay and overtime to the project where approved work was recorded.
@@ -241,3 +266,43 @@ checklist above is authoritative; expiry alerts moved from Task 6 to Task 8.
   was retained after automated cleanup review (see developer guide). Targeted
   local setup/cache refresh applied. Next is Task 3; live email delivery/physical GPS/printing remain
   unchecked, and browser device/GPS limits still apply.
+- 2026-10-25: Completed Task 3 and the requested employee My Work page. Added whole-day submitted
+  approval snapshots, explicit break/exclusion minutes, eight-hour regular allocation across sites,
+  overtime acceptance, overnight transfer grouping, corrected/reopened history, private daily late
+  summaries, and employee-only work/pay/profile views with existing submitted payslips. All 154 app
+  Python tests, translation integrity, three relevant JavaScript suites, and changed-script syntax
+  passed. Native permission/history/rollback, two-connection approval races, mobile/browser manager
+  actions, missing salary data, and Italian/Arabic RTL passed. The unchanged palette suite has one
+  existing primary-button-token assertion failure. Targeted schema/setup and scheduler synchronization
+  applied locally; all temporary business fixtures and sessions removed. Daily dispatch is registered
+  for 09:00 Europe/Rome; outgoing email is not configured, so recipients with email enabled require
+  mail setup before their Desk/email summary can be saved. SMTP was not tested; no test email sent.
+  New earnings, payments, advances, balances, and statements remain future tasks. Task 4 is next;
+  finalized earnings must link submitted reviews and protect them from cancellation.
+- 2026-10-26: Completed Task 4 with native HRMS Salary Slips as the sole earnings record. Added
+  dedicated native components/structures, explicit employee/calendar assignment setup, whole-period
+  approval calculations and snapshots, reasoned native Additional Salary adjustments, protected
+  finalized attendance and cancelled payroll history, and own calculation/earned totals in My Work.
+  All 182 Python tests, required translation check, payroll/related JavaScript suites, syntax and
+  whitespace checks passed. Native rollback, two-connection submission, ordinary HRMS compatibility,
+  real manager/employee browser, mobile/keyboard and Italian/Arabic RTL checks passed. Targeted local
+  setup/navigation/cache applied; temporary records/accounts/sessions removed. No real payslips,
+  accounting entries or test emails remain. Native payroll email is enabled without an outgoing
+  account; live delivery remains untested. Configure native calendars/assignments and monthly normal
+  days before real payroll. No parallel earnings ledger, statutory payroll, payments, advances or
+  project-cost postings were added. Task 5 is next and must reuse submitted Salary Slips.
+- 2026-10-26: Completed Task 5. Added Pay Employees, shared native journal/advance posting and
+  cancellation, transaction/reference guards, native permission checks, employee-locked current financial
+  reads, stable request/preview retries, and own payment/advance/balance totals in My Work. Updated
+  setup/hooks/navigation, Employee/Salary Slip actions, English/Italian/Arabic translations, tests and
+  documentation. All 197 site-independent Python tests and three native integration tests passed;
+  the required translation check and four relevant JavaScript suites passed. Native checks covered
+  partial/full/advance-only settlement, FIFO/carry-forward, deductions, amendment, reversal, closed periods,
+  failure rollback and ordinary accounting compatibility. Two-connection duplicate funding/overpayment/
+  cross-salary recovery checks passed. Real manager/employee browser flows, mobile/keyboard, Italian and
+  Arabic RTL, recovery-only confirmation/cancellation and denial without accounting permissions passed.
+  Targeted metadata/setup/navigation/cache applied locally and repeatability checked. Temporary financial,
+  payroll, attendance, project, account, calendar, employee, user and session fixtures were removed; Company
+  settings and component mappings match their original snapshots. Before real use, configure a valid
+  payroll Payable liability, employee advance Receivable asset and the site component Expense mappings;
+  existing configuration was not changed. No bank transfer or SMTP delivery was performed. Task 6 is next.

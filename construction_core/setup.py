@@ -9,6 +9,7 @@ from construction_core.units import setup_unit_labels
 from construction_core.purchase_invoice_setup import setup_material_purchase_form
 from construction_core.printing import setup_construction_print_formats
 from construction_core.attendance_setup import setup_site_attendance
+from construction_core.payroll_setup import setup_site_payroll, setup_site_payments
 
 
 def after_install():
@@ -18,6 +19,8 @@ def after_install():
     setup_project_employees()
     setup_employee_pay()
     setup_site_attendance()
+    setup_site_payroll()
+    setup_site_payments()
     declutter_erpnext_ui()
     setup_material_purchase_form()
     setup_construction_print_formats()

@@ -17,6 +17,18 @@ frappe.ui.form.on("Employee", {
             }
         }
         if (!frm.is_new() && frappe.user.has_role(["HR Manager", "System Manager"])) {
+            const payroll = async (action) => {
+                if (frm.is_dirty()) { frappe.msgprint(__("Save the employee's pay details first.")); return; }
+                await frappe.require("/assets/construction_core/js/site_payroll.js");
+                action();
+            };
+            frm.add_custom_button(__("Set up site payroll"), () => payroll(() =>
+                construction_payroll.setup(frm.doc.name, frm.doc.date_of_joining, frm.doc.custom_site_pay_type === "Monthly")));
+            frm.add_custom_button(__("Prepare Site Salary"), () => payroll(() => construction_payroll.open(frm.doc.name)));
+            frm.add_custom_button(__("Pay Employees"), async () => {
+                await frappe.require("/assets/construction_core/js/site_payments.js");
+                construction_payments.open(frm.doc.name, frm.doc.company);
+            });
             frm.add_custom_button(__("Reset attendance device"), () => {
                 frappe.prompt([{
                     fieldname: "reason", fieldtype: "Small Text", label: __("Reason"), reqd: 1,

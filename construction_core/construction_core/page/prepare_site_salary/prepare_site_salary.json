@@ -1,0 +1,17 @@
+{
+ "doctype": "Page",
+ "name": "prepare-site-salary",
+ "page_name": "Prepare Site Salary",
+ "title": "Prepare Site Salary",
+ "module": "Construction Core",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [
+  {
+   "role": "HR Manager"
+  },
+  {
+   "role": "System Manager"
+  }
+ ]
+}

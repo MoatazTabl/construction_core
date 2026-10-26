@@ -4,11 +4,17 @@ A selected visit is already checked out. Refresh the list.,A selected visit is a
 A transaction reference is required for a bank payment.,A transaction reference is required for a bank payment.
 A user account is created with this email when you save the new employee.,A user account is created with this email when you save the new employee.
 A valid GPS location with accuracy of 50 metres or better is required. Retry outside.,A valid GPS location with accuracy of 50 metres or better is required. Retry outside.
+A valid joining date and eligible employee status are required for payroll.,A valid joining date and eligible employee status are required for payroll.
 A valid payment amount and request ID are required.,A valid payment amount and request ID are required.
+A valid salary payment request ID is required.,A valid salary payment request ID is required.
 Account created successfully.,Account created successfully.
 Account created successfully. Sign in with your email and password.,Account created successfully. Sign in with your email and password.
+Accounting dates cannot be in the future.,Accounting dates cannot be in the future.
+Accounting references require review before another salary transaction.,Accounting references require review before another salary transaction.
 Accounts & Payments,Accounts & Payments
+Accrual,Accrual
 Accuracy,Accuracy
+Acknowledge the attendance exceptions and enter a review reason.,Acknowledge the attendance exceptions and enter a review reason.
 Acquiring GPS…,Acquiring GPS…
 Active,Active
 Actual attendance cannot be in the future.,Actual attendance cannot be in the future.
@@ -17,8 +23,18 @@ Actual finishing time,Actual finishing time
 Actual start,Actual start
 Add each certificate with its issue and expiry dates.,Add each certificate with its issue and expiry dates.
 Add missed attendance,Add missed attendance
+Add salary adjustment,Add salary adjustment
+Adjustment Reason,Adjustment Reason
+Adjustment saved. Preview salary again.,Adjustment saved. Preview salary again.
+Advance,Advance
+Advance Amount,Advance Amount
 Advance Applied,Advance Applied
+Advance recovery,Advance recovery
+Advances applied,Advances applied
+Agreed Base Rate,Agreed Base Rate
 Agreed Site Rate,Agreed Site Rate
+"Agreed monthly divisor for overtime and deductions, up to 31 days. Required before monthly salary calculation.","Agreed monthly divisor for overtime and deductions, up to 31 days. Required before monthly salary calculation."
+All,All
 All Costs,All Costs
 "All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read.","All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read."
 Allocated Amount,Allocated Amount
@@ -34,32 +50,69 @@ Amount Paid,Amount Paid
 Amount Paid on the Spot,Amount Paid on the Spot
 Amount Received,Amount Received
 An active employee profile for this company is required. Contact your employer.,An active employee profile for this company is required. Contact your employer.
+An active linked employee profile is required to view My Work.,An active linked employee profile is required to view My Work.
+An adjustment has already been included in submitted salary.,An adjustment has already been included in submitted salary.
+An existing salary assignment conflicts with this setup. Review it in HRMS.,An existing salary assignment conflicts with this setup. Review it in HRMS.
+Another Salary Slip overlaps this employee's period. Review it before continuing.,Another Salary Slip overlaps this employee's period. Review it before continuing.
 Another browser is registered to you. Ask your employer to reset your attendance device.,Another browser is registered to you. Ask your employer to reset your attendance device.
+Apply monthly lateness deductions,Apply monthly lateness deductions
 Approval Status,Approval Status
+Approve overtime or resolve the extra time before approving this workday.,Approve overtime or resolve the extra time before approving this workday.
+Approve workday,Approve workday
+Approved,Approved
+Approved Site Work,Approved Site Work
+Approved overtime hours,Approved overtime hours
+Approved regular hours,Approved regular hours
 Assign active employees from this company. An employee can work on more than one site.,Assign active employees from this company. An employee can work on more than one site.
 Assigned Employees,Assigned Employees
 Assigned employees must be active and belong to the project company.,Assigned employees must be active and belong to the project company.
+Assigned sites,Assigned sites
+Assignment Starts From,Assignment Starts From
 Attendance Device,Attendance Device
 Attendance Registration,Attendance Registration
 Attendance Request ID,Attendance Request ID
+Attendance Review,Attendance Review
+Attendance and payroll must belong to the same company.,Attendance and payroll must belong to the same company.
+Attendance approval contains invalid payable time.,Attendance approval contains invalid payable time.
+Attendance changed. Refresh and review the workday before payroll.,Attendance changed. Refresh and review the workday before payroll.
+Attendance changed. Refresh the workday.,Attendance changed. Refresh the workday.
+Attendance changed; a new review is required.,Attendance changed; a new review is required.
 Attendance could not be loaded. Check your project access and retry.,Attendance could not be loaded. Check your project access and retry.
 Attendance could not be saved. Check your connection and retry.,Attendance could not be saved. Check your connection and retry.
+Attendance exceptions acknowledged,Attendance exceptions acknowledged
 Attendance is busy. Retry to record your time.,Attendance is busy. Retry to record your time.
 Attendance radius must be a positive whole number of meters.,Attendance radius must be a positive whole number of meters.
+Attendance reason,Attendance reason
+Attendance review was not found.,Attendance review was not found.
+Attendance summary could not be queued,Attendance summary could not be queued
+Attendance visit was not found.,Attendance visit was not found.
+Available salary advances,Available salary advances
 Average Unit Cost,Average Unit Cost
 Bag,Bag
 Base Rate,Base Rate
+Beyond allowance (minutes),Beyond allowance (minutes)
 "Birth date must be before joining date, and joining date cannot be in the future.","Birth date must be before joining date, and joining date cannot be in the future."
 Bought By,Bought By
 Bought By must be an active employee of the invoice company.,Bought By must be an active employee of the invoice company.
 Box,Box
 Budget Used,Budget Used
 Buyer Name,Buyer Name
+Calculated from site attendance,Calculated from site attendance
+Calculation Currency Precision,Calculation Currency Precision
+Cancel,Cancel
+Cancel advance recoveries before cancelling its payment.,Cancel advance recoveries before cancelling its payment.
+Cancel posting,Cancel posting
+Cancel salary adjustment,Cancel salary adjustment
+Cancel salary settlements before cancelling the earnings entry.,Cancel salary settlements before cancelling the earnings entry.
+Cancel site salary,Cancel site salary
+Cancellation Reason,Cancellation Reason
 Cancelled,Cancelled
+Cash or bank payment,Cash or bank payment
 Category,Category
 Centimeter,Centimeter
 Certificate Name,Certificate Name
 Certificates,Certificates
+Change payroll frequency only at the start of a complete pay period.,Change payroll frequency only at the start of a complete pay period.
 Chart of Accounts,Chart of Accounts
 Check In,Check In
 Check Out,Check Out
@@ -80,22 +133,36 @@ Checking your location…,Checking your location…
 Checkout Request ID,Checkout Request ID
 Choose Male or Female.,Choose Male or Female.
 Choose PDF or SVG for the QR download.,Choose PDF or SVG for the QR download.
+Choose a company and employee first.,Choose a company and employee first.
+Choose a payroll frequency compatible with this employee's pay type.,Choose a payroll frequency compatible with this employee's pay type.
+Choose a site salary accounting entry.,Choose a site salary accounting entry.
+Choose a submitted site Salary Slip in the employee's company currency.,Choose a submitted site Salary Slip in the employee's company currency.
 Choose a valid attendance date range.,Choose a valid attendance date range.
+Choose a valid week or calendar month.,Choose a valid week or calendar month.
+Choose an active employee before recording a salary advance.,Choose an active employee before recording a salary advance.
 Choose an active employee from this project's company.,Choose an active employee from this project's company.
+Choose an employee and pay period.,Choose an employee and pay period.
+Choose an existing native holiday calendar. Existing assignments will be preserved.,Choose an existing native holiday calendar. Existing assignments will be preserved.
 Choose how the base rate is measured. Leave blank if site pay is not configured.,Choose how the base rate is measured. Leave blank if site pay is not configured.
 Choose one site location on the map.,Choose one site location on the map.
 Choose valid attendance filters.,Choose valid attendance filters.
 Choose valid shift start and end times.,Choose valid shift start and end times.
 Claimed Amount,Claimed Amount
+Close all visits before approving this workday.,Close all visits before approving this workday.
+Close all visits before correcting this workday.,Close all visits before correcting this workday.
 Closed,Closed
 Company,Company
+Complete and confirm this employee's pay setup before approving work.,Complete and confirm this employee's pay setup before approving work.
 Complete and confirm this employee's pay setup before calculating salary.,Complete and confirm this employee's pay setup before calculating salary.
+Complete the employee's agreed pay settings before calculating salary.,Complete the employee's agreed pay settings before calculating salary.
 Complete the employee's pay details and confirm setup before calculating salary.,Complete the employee's pay details and confirm setup before calculating salary.
 Completed On,Completed On
 Confirm & Submit Payment,Confirm & Submit Payment
 Confirm Password,Confirm Password
 Confirm checkout,Confirm checkout
 Confirm employee setup,Confirm employee setup
+Confirm money already paid and advances to recover.,Confirm money already paid and advances to recover.
+Confirm the complete period and the current rates before submitting salary.,Confirm the complete period and the current rates before submitting salary.
 Construction Core,Construction Core
 Construction Expense Voucher,Construction Expense Voucher
 Construction Hub,Construction Hub
@@ -106,28 +173,40 @@ Construction Project Summary,Construction Project Summary
 Construction Purchase Order,Construction Purchase Order
 Construction Site,Construction Site
 Construction Site Type,Construction Site Type
+Contact your employer if these details need correcting.,Contact your employer if these details need correcting.
+Correct attendance,Correct attendance
+Correct visit at {0},Correct visit at {0}
 Cost,Cost
 Cost Before Tax,Cost Before Tax
 Cost Centers,Cost Centers
 Cost Type,Cost Type
 "Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.","Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs."
 Create,Create
+Create Additional Salary,Create Additional Salary
 Create Employee Account,Create Employee Account
 Create account and email setup link,Create account and email setup link
 Credit / adjustment,Credit / adjustment
 Credits / Adjustments,Credits / Adjustments
 Cubic Meter,Cubic Meter
 Currency,Currency
+Current Address,Current Address
+Current Employee pay settings apply to this whole period. Review them before finalizing.,Current Employee pay settings apply to this whole period. Review them before finalizing.
 Currently on site: {0} · Matching visits: {1},Currently on site: {0} · Matching visits: {1}
 Daily,Daily
 Dashboard,Dashboard
 Date,Date
+Date in pay period,Date in pay period
 Date of Birth,Date of Birth
 Date of Joining,Date of Joining
 Day,Day
 Debit Note Issued,Debit Note Issued
+Deduction,Deduction
+Deductions,Deductions
+Deductions exceed earnings. Resolve the pending adjustments; negative net pay is not allowed.,Deductions exceed earnings. Resolve the pending adjustments; negative net pay is not allowed.
+Default Shift,Default Shift
 Default Unit,Default Unit
 Description,Description
+Designation,Designation
 Device Token Hash,Device Token Hash
 Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.
 Distance to Site,Distance to Site
@@ -138,6 +217,9 @@ Download QR,Download QR
 Draft,Draft
 Due Date,Due Date
 Duration (hours),Duration (hours)
+Earnings,Earnings
+Earnings not posted,Earnings not posted
+Earnings posted,Earnings posted
 Employee,Employee
 Employee Name,Employee Name
 Employee Profiles,Employee Profiles
@@ -151,20 +233,30 @@ Employer Entry,Employer Entry
 End now,End now
 End shift,End shift
 End your visit at {0} and check in at {1} now?,End your visit at {0} and check in at {1} now?
+"Enter Normal Days per Month between zero and 31, excluding zero.","Enter Normal Days per Month between zero and 31, excluding zero."
+Enter a non-negative amount at the currency precision.,Enter a non-negative amount at the currency precision.
+Enter a payroll reason of up to 1000 characters.,Enter a payroll reason of up to 1000 characters.
+Enter a positive adjustment amount.,Enter a positive adjustment amount.
 Enter a reason for resetting the attendance device.,Enter a reason for resetting the attendance device.
 Enter a valid actual attendance date and time.,Enter a valid actual attendance date and time.
 Enter a valid employee name.,Enter a valid employee name.
+Enter a valid payroll date.,Enter a valid payroll date.
 Enter an amount greater than zero and no more than the amount due.,Enter an amount greater than zero and no more than the amount due.
 Enter an attendance correction reason of up to 1000 characters.,Enter an attendance correction reason of up to 1000 characters.
+Enter finite payroll amounts and rates.,Enter finite payroll amounts and rates.
 Enter one valid login email address.,Enter one valid login email address.
 "Enter the employee's pay type, base rate, and overtime multiplier first.","Enter the employee's pay type, base rate, and overtime multiplier first."
 Enter valid birth and joining dates.,Enter valid birth and joining dates.
+Enter valid unpaid break and excluded minutes for these visits.,Enter valid unpaid break and excluded minutes for these visits.
 Enter your personal details. Your employer will complete your pay setup.,Enter your personal details. Your employer will complete your pay setup.
 Estimated Budget,Estimated Budget
 Estimated Max Qty,Estimated Max Qty
 Estimated Project Cost (Budget),Estimated Project Cost (Budget)
 Event,Event
 Exchange Rate,Exchange Rate
+Excluded time (minutes),Excluded time (minutes)
+Exclusion reason,Exclusion reason
+Existing holiday assignments are preserved. Review calendar changes in HRMS.,Existing holiday assignments are preserved. Review calendar changes in HRMS.
 Expected Finish Date,Expected Finish Date
 Expense Categories,Expense Categories
 Expense Category,Expense Category
@@ -173,9 +265,12 @@ Expense Report,Expense Report
 Expense recorded & paid ({0}),Expense recorded & paid ({0})
 Expenses,Expenses
 Expiry Date,Expiry Date
+Explain this credit or deduction. Do not charge the same absence twice.,Explain this credit or deduction. Do not charge the same absence twice.
 Female,Female
 Final Total,Final Total
 "Final total after tax, discounts and rounding, less payments and applied credits.","Final total after tax, discounts and rounding, less payments and applied credits."
+Finalize salary,Finalize salary
+Finalized net earnings,Finalized net earnings
 First Name,First Name
 From Date,From Date
 From Date cannot be after To Date.,From Date cannot be after To Date.
@@ -188,12 +283,20 @@ Gender,Gender
 General Attendance,General Attendance
 General Ledger,General Ledger
 Good Accuracy (±{0}m),Good Accuracy (±{0}m)
+Gross Pay,Gross Pay
+HRMS recalculation differs from the approved preview. Preview again.,HRMS recalculation differs from the approved preview. Preview again.
 High Precision (±{0}m),High Precision (±{0}m)
+Holiday List,Holiday List
 Hour,Hour
 Hourly,Hourly
+Hourly and daily pay already exclude unworked time; do not deduct lateness again.,Hourly and daily pay already exclude unworked time; do not deduct lateness again.
+How this was calculated,How this was calculated
+I confirm the current agreed rates apply to the whole period.,I confirm the current agreed rates apply to the whole period.
+"I reviewed the complete period, missing scans, absences, and non-site pay.","I reviewed the complete period, missing scans, absences, and non-site pay."
 "If this email is already registered, please sign in with your password. Otherwise, your account has been created.","If this email is already registered, please sign in with your password. Otherwise, your account has been created."
 Inside attendance area,Inside attendance area
 Invalid attendance action. Refresh and try again.,Invalid attendance action. Refresh and try again.
+Invalid payroll request. Refresh and try again.,Invalid payroll request. Refresh and try again.
 Invoice / Payment History,Invoice / Payment History
 Invoice Discount Included,Invoice Discount Included
 Invoice Taxes & Adjustments,Invoice Taxes & Adjustments
@@ -209,13 +312,17 @@ Kg,Kilogram
 Kilogram,Kilogram
 Last Name,Last Name
 Late allowance must be a non-negative whole number of minutes.,Late allowance must be a non-negative whole number of minutes.
+Late arrivals for {0},Late arrivals for {0}
+Lateness is informational; no additional deduction is applied.,Lateness is informational; no additional deduction is applied.
 Latest 20 expense lines. Open the report for the full history.,Latest 20 expense lines. Open the report for the full history.
 Latest 20 transaction lines.,Latest 20 transaction lines.
+Linked payroll or accounting protects this salary. Record a financial adjustment instead.,Linked payroll or accounting protects this salary. Record a financial adjustment instead.
 Litre,Litre
 Loading attendance…,Loading attendance…
 Loading payment history…,Loading payment history…
 Loading project costs…,Loading project costs…
 Loading purchases…,Loading purchases…
+Loading your information…,Loading your information…
 Location check timed out. Move outdoors and retry.,Location check timed out. Move outdoors and retry.
 Location confirmed.,Location confirmed.
 Location is checked in real time for precise check-in.,Location is checked in real time for precise check-in.
@@ -238,25 +345,46 @@ Materials Report,Materials Report
 Meter,Meter
 Metric Ton,Metric Ton
 Millimeter,Millimeter
+Mobile,Mobile
 Monthly,Monthly
 Monthly Spending — Latest 12 Active Months,Monthly Spending — Latest 12 Active Months
+Monthly base pay covers the whole period.,Monthly base pay covers the whole period.
+Monthly employees require calendar-month salary slips.,Monthly employees require calendar-month salary slips.
 Must be Whole Number,Whole numbers only
+My Account,My Account
+My Work,My Work
+My Work sections,My Work sections
+My pay,My pay
+My profile,My profile
+My work time,My work time
 Needs Employer Review,Needs Employer Review
 Needs employer review,Needs employer review
 Needs setup,Needs setup
+Net Pay,Net Pay
 Net Quantity,Net Quantity
+Net earned,Net earned
 "New crew assignments require an active, open project.","New crew assignments require an active, open project."
 "New worker: complete pay details, then confirm employee setup.","New worker: complete pay details, then confirm employee setup."
 Next,Next
+No assigned sites.,No assigned sites.
 No attendance matches these filters.,No attendance matches these filters.
 No budget set,No budget set
+No finalized earnings are available yet.,No finalized earnings are available yet.
+No matching site salaries.,No matching site salaries.
 No material purchases for this project.,No material purchases for this project.
+No salary accounting entries yet.,No salary accounting entries yet.
 No site attendance recorded yet.,No site attendance recorded yet.
 No site shift set. Employee default shifts apply when available.,No site shift set. Employee default shifts apply when available.
 No spending recorded yet.,No spending recorded yet.
 No submitted costs for this project.,No submitted costs for this project.
 No submitted material purchases for this project.,No submitted material purchases for this project.
+No submitted payslips are available.,No submitted payslips are available.
 "No submitted, approved expense claims for this project.","No submitted, approved expense claims for this project."
+No work recorded in this period.,No work recorded in this period.
+No worker certificates recorded.,No worker certificates recorded.
+Normal Days per Month,Normal Days per Month
+Normal Days per Month must be greater than zero and at most 31.,Normal Days per Month must be greater than zero and at most 31.
+Normal Hourly Rate,Normal Hourly Rate
 Nos,Piece
 Not in assigned crew,Not in assigned crew
 Nothing is confirmed until a saved time appears. Retry if needed.,Nothing is confirmed until a saved time appears. Retry if needed.
@@ -265,7 +393,10 @@ Only an authorized manager can replace the site QR code.,Only an authorized mana
 Only an authorized project manager can correct attendance.,Only an authorized project manager can correct attendance.
 Only an authorized project manager can set planned shifts.,Only an authorized project manager can set planned shifts.
 Only an employee manager can confirm employee setup.,Only an employee manager can confirm employee setup.
+Only an employee manager can manage site payroll.,Only an employee manager can manage site payroll.
 Only an employee manager can reset attendance devices.,Only an employee manager can reset attendance devices.
+Only completed payroll periods can be submitted.,Only completed payroll periods can be submitted.
+Only submitted salary slips can be cancelled.,Only submitted salary slips can be cancelled.
 Open,Open
 Open Payment Entry,Open Payment Entry
 Open Site QR once before printing or downloading it.,Open Site QR once before printing or downloading it.
@@ -274,15 +405,20 @@ Open the attendance page again to register this browser.,Open the attendance pag
 Open visits only,Open visits only
 Original Check In,Original Check In
 Original Check Out,Original Check Out
+Original Salary Slip,Original Salary Slip
 Other adjustments / unavailable payment details,Other adjustments / unavailable payment details
 Outside area · Move {0}m closer,Outside area · Move {0}m closer
 Overdue,Overdue
 Overtime Multiplier,Overtime Multiplier
+Overtime approved,Overtime approved
+Overtime awaiting approval (hours),Overtime awaiting approval (hours)
+Overtime seconds,Overtime seconds
 Page,Page
 Paid,Paid
 Paid From,Paid From
 Paid From (Cash / Bank / Custody Account),Paid From (Cash / Bank / Custody Account)
 Paid From (Cash / Bank),Paid From (Cash / Bank)
+Paid From Account,Paid From Account
 Paid From Account (Cash / Bank / Custody),Paid From Account (Cash / Bank / Custody)
 Paid To,Paid To
 Pair,Pair
@@ -291,6 +427,8 @@ Password,Password
 Password is too long.,Password is too long.
 Password must be at least 6 characters.,Password must be at least 6 characters.
 Passwords do not match.,Passwords do not match.
+Pay,Pay
+Pay Employees,Pay Employees
 Pay Type,Pay Type
 Payment,Payment
 Payment Allocation,Payment Allocation
@@ -302,6 +440,7 @@ Payment Type,Payment Type
 Payment amount is below the currency precision.,Payment amount is below the currency precision.
 Payment amount must be greater than zero.,Payment amount must be greater than zero.
 Payment amounts reduce the balance. Cancelled payments are shown for reference and do not reduce the current balance. History uses retained records and posting dates.,Payment amounts reduce the balance. Cancelled payments are shown for reference and do not reduce the current balance. History uses retained records and posting dates.
+Payment and recovery exceed the latest salary balance.,Payment and recovery exceed the latest salary balance.
 Payment cancelled,Payment cancelled
 Payment date is required.,Payment date is required.
 Payment date must be between the purchase date and today.,Payment date must be between the purchase date and today.
@@ -312,6 +451,14 @@ Payment with invoice,Payment with invoice
 Payments,Payments
 Payments & History,Payments & History
 Payments Made,Payments Made
+Payroll Date,Payroll Date
+Payroll Frequency,Payroll Frequency
+Payroll Request ID,Payroll Request ID
+Payroll inputs changed. Preview the period again.,Payroll inputs changed. Preview the period again.
+Payslip net pay is the calculated salary amount. It does not confirm payment.,Payslip net pay is the calculated salary amount. It does not confirm payment.
+Pending,Pending
+Pending hours may change when your supervisor reviews breaks and overtime.,Pending hours may change when your supervisor reviews breaks and overtime.
+Period and current rates confirmed,Period and current rates confirmed
 Piece,Piece
 Pinpointing location…,Pinpointing location…
 Place one pin at the site entrance. Save before opening the site QR.,Place one pin at the site entrance. Save before opening the site QR.
@@ -320,16 +467,29 @@ Planned Late Allowance (minutes),Planned Late Allowance (minutes)
 Planned Shift,Planned Shift
 Planned Start,Planned Start
 Planned shift: {0}–{1} · Allowed delay: {2} min.,Planned shift: {0}–{1} · Allowed delay: {2} min.
+Planned: {0}–{1},Planned: {0}–{1}
 Planned: {0}–{1} · {2} min allowance,Planned: {0}–{1} · {2} min allowance
 Please select a Construction Site (Project) first.,Please select a Construction Site (Project) first.
 Please select a project.,Please select a project.
 Please select the employee who bought these materials (Bought By).,Please select the employee who bought these materials (Bought By).
 Please wait…,Please wait…
+Post earnings,Post earnings
+"Post finalized earnings once, then record payments and salary advance recovery.","Post finalized earnings once, then record payments and salary advance recovery."
+Post salary earnings before recording a payment.,Post salary earnings before recording a payment.
+Post salary earnings on or after the salary period ends.,Post salary earnings on or after the salary period ends.
+Posting Date,Posting Date
+Prepare Site Salary,Prepare Site Salary
+Prepare draft Salary Slip,Prepare draft Salary Slip
+Prepare replacement,Prepare replacement
 Prepared On,Prepared On
+Preview,Preview
+Preview payment,Preview payment
+Preview site salary,Preview site salary
 Previous,Previous
 Price Lists,Price Lists
 Print,Print
 Print or export attendance poster for this site.,Print or export attendance poster for this site.
+Profile,Profile
 Project,Project
 Project Allowed Item,Project Allowed Item
 Project Cost Detail,Project Cost Detail
@@ -360,36 +520,71 @@ Quick payments require a submitted supplier invoice.,Quick payments require a su
 "Rate per hour, day, or month in the company currency.","Rate per hour, day, or month in the company currency."
 Ready to check in,Ready to check in
 Reason,Reason
+Recalculate,Recalculate
 Recent Costs,Recent Costs
 Record Payment,Record Payment
 Record Site Expense (Auto-Approved & Paid),Record Site Expense (Auto-Approved & Paid)
 Record Supplier Payment,Record Supplier Payment
+Record salary advance,Record salary advance
+Record salary payment,Record salary payment
+Recorded Arrival,Recorded Arrival
 Recorded Cost,Recorded Cost
+Recorded hours,Recorded hours
+Recorded seconds,Recorded seconds
+Recorded work falls outside the employee's employment dates.,Recorded work falls outside the employee's employment dates.
 Recording payment…,Recording payment…
+Recovery exceeds the available salary advances.,Recovery exceeds the available salary advances.
 Reference Date,Reference Date
 Refining GPS (±{0}m)…,Refining GPS (±{0}m)…
 Refresh,Refresh
 Refresh GPS,Refresh GPS
 Registered through site QR,Registered through site QR
 Registration email could not be sent. Ask your employer to check outgoing email settings.,Registration email could not be sent. Ask your employer to check outgoing email settings.
+Regular seconds,Regular seconds
 Reimbursed Amount,Reimbursed Amount
 Remaining Balance,Remaining Balance
 Remaining Budget,Remaining Budget
+Remaining salary balance,Remaining salary balance
 Remaining to Pay,Remaining to Pay
+Reopen workday,Reopen workday
+Reopened,Reopened
+Reopening reason,Reopening reason
 Replace QR,Replace QR
 Replace this site's QR? Previous posters will stop working.,Replace this site's QR? Previous posters will stop working.
 Reports,Reports
 Required By,Required By
+Required for bank payments. This records money already paid; it does not send a bank transfer.,Required for bank payments. This records money already paid; it does not send a bank transfer.
 Reset,Reset
 Reset Reason,Reset Reason
 Reset attendance device,Reset attendance device
 Retry,Retry
+Retry same payment,Retry same payment
 Return,Return
+Review all attendance before preparing salary. Workday {0} is not approved.,Review all attendance before preparing salary. Workday {0} is not approved.
+Review incompatible Additional Salary records before preparing site payroll.,Review incompatible Additional Salary records before preparing site payroll.
+Review reason,Review reason
+"Review unassigned visits, employer entries, and setup flags before acknowledging exceptions.","Review unassigned visits, employer entries, and setup flags before acknowledging exceptions."
+Review workday,Review workday
+Reviewed At,Reviewed At
+Reviewed By,Reviewed By
+Reviewed Workdays,Reviewed Workdays
 Revoked,Revoked
 Revoked At,Revoked At
 Revoked By,Revoked By
 Roll,Roll
 Rounding Adjustment,Rounding Adjustment
+Salary Advance,Salary Advance
+Salary Employee,Salary Employee
+Salary Payment Fingerprint,Salary Payment Fingerprint
+Salary Payment Request ID,Salary Payment Request ID
+Salary Slips,Salary Slips
+Salary accounting history,Salary accounting history
+Salary accounting history cannot be deleted.,Salary accounting history cannot be deleted.
+Salary balances changed. Preview the payment again.,Salary balances changed. Preview the payment again.
+Salary paid,Salary paid
+Salary period from,Salary period from
+Salary period to,Salary period to
+Salary transaction recorded,Salary transaction recorded
 Sanctioned Amount,Sanctioned Amount
 Save & Pay Now,Save & Pay Now
 Save a site location before opening its QR code.,Save a site location before opening its QR code.
@@ -407,12 +602,22 @@ Scan with your phone camera to sign in and record site attendance.,Scan with you
 Select,Select
 "Select Hourly, Daily, or Monthly as the Site Pay type.","Select Hourly, Daily, or Monthly as the Site Pay type."
 Select an enabled cash or bank account belonging to the invoice company.,Select an enabled cash or bank account belonging to the invoice company.
+Select an enabled company-currency account of the required type.,Select an enabled company-currency account of the required type.
 Select an enabled payment method.,Select an enabled payment method.
 Select between 1 and 100 attendance visits.,Select between 1 and 100 attendance visits.
 Select open visits,Select open visits
 Select visit for {0},Select visit for {0}
 Set,Set
+Set an employee advance receivable account before recording advances.,Set an employee advance receivable account before recording advances.
 Set planned shift,Set planned shift
+Set the Company's main cost center before posting salary.,Set the Company's main cost center before posting salary.
+Set the company account for Salary Component {0}.,Set the company account for Salary Component {0}.
+Set up,Set up
+Set up a native site payroll assignment covering the whole period.,Set up a native site payroll assignment covering the whole period.
+Set up site payroll,Set up site payroll
+Settled,Settled
+Settlement,Settlement
+Settlement cannot precede its earnings entry.,Settlement cannot precede its earnings entry.
 Shift ends,Shift ends
 Shift start and end times must be different.,Shift start and end times must be different.
 Shift starts,Shift starts
@@ -420,33 +625,65 @@ Sign In,Sign In
 Sign Out,Sign Out
 Sign in before recording attendance.,Sign in before recording attendance.
 Sign in to record attendance.,Sign in to record attendance.
+Sign in to view My Work.,Sign in to view My Work.
 "Sign in with your employee account, or create one on your first visit.","Sign in with your employee account, or create one on your first visit."
 Site & Team,Site & Team
+Site Adjustment Credit,Site Adjustment Credit
+Site Adjustment Deduction,Site Adjustment Deduction
 Site Attendance,Site Attendance
 Site Attendance QR,Site Attendance QR
+Site Attendance Review,Site Attendance Review
+Site Attendance Review Visit,Site Attendance Review Visit
+Site Base Pay,Site Base Pay
 Site Expenses,Site Expenses
+Site Late Deduction,Site Late Deduction
 Site Location,Site Location
 Site Location & QR,Site Location & QR
 Site Materials & Pricing,Site Materials & Pricing
+Site Overtime,Site Overtime
 Site Pay,Site Pay
+Site Pay Adjustment,Site Pay Adjustment
 Site Pay base rate must be a positive number.,Site Pay base rate must be a positive number.
 Site Pay overtime multiplier must be a number of at least 1.,Site Pay overtime multiplier must be a number of at least 1.
 Site Payment Request,Site Payment Request
+Site Payroll Assignment,Site Payroll Assignment
+Site Payroll Component,Site Payroll Component
+Site Payroll Snapshot,Site Payroll Snapshot
+Site Payroll Structure,Site Payroll Structure
+Site Payroll Workday,Site Payroll Workday
 Site QR,Site QR
+Site Salary Slip,Site Salary Slip
+Site Salary Transaction,Site Salary Transaction
 Site Shift,Site Shift
 Site Work Session,Site Work Session
 Site attendance,Site attendance
 Site attendance QR,Site attendance QR
+Site payroll assignment is ready.,Site payroll assignment is ready.
+Site payroll component rules have changed. Restore the agreed calculation rules.,Site payroll component rules have changed. Restore the agreed calculation rules.
+Site payroll configuration has changed. Review the dedicated salary structure.,Site payroll configuration has changed. Review the dedicated salary structure.
+Site payroll history cannot be deleted. Cancel and amend the record.,Site payroll history cannot be deleted. Cancel and amend the record.
+Site payroll supports only the dedicated weekly or monthly structure.,Site payroll supports only the dedicated weekly or monthly structure.
+Site salary accounting,Site salary accounting
+Site salary payments,Site salary payments
 Sites (Projects),Sites (Projects)
 Some payment details are restricted by your permissions. The amount due is the current invoice balance.,Some payment details are restricted by your permissions. The amount due is the current invoice balance.
+Source fingerprint,Source fingerprint
+Source modified,Source modified
 Square Meter,Square Meter
 Status,Status
 Still checked in,Still checked in
 Stock Unit,Stock Unit
+Submission fingerprint,Submission fingerprint
+Submit,Submit
+Submit site salary slips individually and use Pay Employees for accounting.,Submit site salary slips individually and use Pay Employees for accounting.
 Submit this invoice to record later or partial payments.,Submit this invoice to record later or partial payments.
 Submit this invoice to start its payment history.,Submit this invoice to start its payment history.
 Submitted,Submitted
+Submitted payslips,Submitted payslips
 "Submitted purchases include tax, discounts and rounding, plus approved sanctioned expenses, net of returns. Includes unpaid invoices. Invoice-level adjustments on shared invoices are allocated by material value. Only records you can read are shown.","Submitted purchases include tax, discounts and rounding, plus approved sanctioned expenses, net of returns. Includes unpaid invoices. Invoice-level adjustments on shared invoices are allocated by material value. Only records you can read are shown."
+Submitted salary protects this attendance period. Cancel eligible salary or record a financial adjustment.,Submitted salary protects this attendance period. Cancel eligible salary or record a financial adjustment.
+Submitted salary protects this period. Date the adjustment in an unsettled period.,Submitted salary protects this period. Date the adjustment in an unsettled period.
+Submitted site salary calculations cannot be changed.,Submitted site salary calculations cannot be changed.
 Supplier,Supplier
 Supplier / Employee,Supplier / Employee
 Supplier Invoice No,Supplier Invoice No
@@ -455,8 +692,14 @@ Tasks,Tasks
 Tax ID,Tax ID
 Taxes & Charges,Taxes & Charges
 Taxes & Total,Taxes & Total
+The correction reference must be this employee's submitted Salary Slip.,The correction reference must be this employee's submitted Salary Slip.
+The employee's employment dates do not overlap this period.,The employee's employment dates do not overlap this period.
 The old browser will be revoked. Use the replacement phone or clear this site's browser data before checking in again.,The old browser will be revoked. Use the replacement phone or clear this site's browser data before checking in again.
+The payroll assignment must belong to the employee's company.,The payroll assignment must belong to the employee's company.
 The planned shift was not found. Ask your employer to set it again.,The planned shift was not found. Ask your employer to set it again.
+The salary transaction amount must be greater than zero.,The salary transaction amount must be greater than zero.
+The selected holiday calendar must cover the assignment start date.,The selected holiday calendar must cover the assignment start date.
+The selected period must match the native assignment's frequency and company currency.,The selected period must match the native assignment's frequency and company currency.
 The site's company changed. Refresh and contact your employer.,The site's company changed. Refresh and contact your employer.
 There is no open visit to check out or transfer.,There is no open visit to check out or transfer.
 This attendance overlaps another visit for the employee.,This attendance overlaps another visit for the employee.
@@ -466,24 +709,36 @@ This browser registration was revoked. Contact your employer.,This browser regis
 This invoice has no amount due.,This invoice has no amount due.
 This invoice is on hold.,This invoice is on hold.
 This invoice requires the standard payment form.,This invoice requires the standard payment form.
+This payment request was already used. Refresh and use a new request.,This payment request was already used. Refresh and use a new request.
 This payment request was already used. Reload the invoice before making another payment.,This payment request was already used. Reload the invoice before making another payment.
+This payroll request was already used. Preview again.,This payroll request was already used. Preview again.
+This records salary expense once. It does not record a payment.,This records salary expense once. It does not record a payment.
+This salary already belongs to another accounting workflow.,This salary already belongs to another accounting workflow.
+This salary already has an active earnings entry.,This salary already has an active earnings entry.
+This salary submission has already been processed. Refresh the record.,This salary submission has already been processed. Refresh the record.
 This saved shift has changed. Ask your HR manager to review it.,This saved shift has changed. Ask your HR manager to review it.
 This site QR code is invalid or has been replaced.,This site QR code is invalid or has been replaced.
 This site has no attendance location. Contact your employer.,This site has no attendance location. Contact your employer.
 This site is closed for attendance.,This site is closed for attendance.
 This site is closed for check-in. Contact your employer.,This site is closed for check-in. Contact your employer.
 This site is not accepting attendance. Contact your employer.,This site is not accepting attendance. Contact your employer.
+This workday is already approved. Reopen it before changing approval.,This workday is already approved. Reopen it before changing approval.
+This zero-value salary has no accounting entry to post.,This zero-value salary has no accounting entry to post.
 To Date,To Date
 Today's visits,Today's visits
 Tonne,Metric Ton
 Total,Total
+Total Deduction,Total Deduction
 Total Recorded Cost,Total Recorded Cost
+Total delay (minutes),Total delay (minutes)
 Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.,Totals include tax. Open an invoice for its payment history. Shared invoices show the full invoice balance.
 Transaction Reference,Transaction Reference
+Transaction reference,Transaction reference
 Transfer,Transfer
 Transfer to this site,Transfer to this site
 Type,Type
 UOM,Unit
+Unexpected payroll components or deductions require review before submission.,Unexpected payroll components or deductions require review before submission.
 Unit,Unit
 Unit Conversions,Unit Conversions
 Unit Name,Unit Name
@@ -491,41 +746,59 @@ Unit Price,Unit Price
 Units,Units
 Units of Measure,Units
 Unpaid,Unpaid
+Unpaid break (minutes),Unpaid break (minutes)
+Unpaid breaks and excluded time cannot exceed the recorded visit.,Unpaid breaks and excluded time cannot exceed the recorded visit.
 Use Confirm employee setup to change the review status.,Use Confirm employee setup to change the review status.
+Use Pay Employees to change salary accounting or recover salary advances.,Use Pay Employees to change salary accounting or recover salary advances.
+Use Prepare Site Salary to change site payroll.,Use Prepare Site Salary to change site payroll.
+Use Review workday to change attendance approval.,Use Review workday to change attendance approval.
 Use Set Planned Shift to change the project's shift.,Use Set Planned Shift to change the project's shift.
 Use employee default shift,Use employee default shift
+Use only the dedicated site payroll components.,Use only the dedicated site payroll components.
 Use the Site QR action to change this record.,Use the Site QR action to change this record.
 Use the attendance actions to change this record.,Use the attendance actions to change this record.
 "Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries.","Use the cost report to filter by date, print, or export all transaction lines. Use General Ledger for posted accounting entries."
 Use the email link to set your password before recording attendance.,Use the email link to set your password before recording attendance.
+Use the native payroll workflow for this Salary Slip.,Use the native payroll workflow for this Salary Slip.
+Use the native payroll workflow for this adjustment.,Use the native payroll workflow for this adjustment.
 Use the site registration page to change this record.,Use the site registration page to change this record.
 "Use the standard Payment Entry for currency conversion, payment terms, or withholding.","Use the standard Payment Entry for currency conversion, payment terms, or withholding."
 Use the standard Payment Entry for this payment's allocations or deductions.,Use the standard Payment Entry for this payment's allocations or deductions.
 Use the standard Payment Entry to pay from an account with a different currency.,Use the standard Payment Entry to pay from an account with a different currency.
 Use your phone camera. Sign in and allow location access.,Use your phone camera. Sign in and allow location access.
 User,User
+Visits,Visits
 Waiting for location…,Waiting for location…
 We will email a link to verify your address and set your password.,We will email a link to verify your address and set your password.
 Week,Week
 Welcome to site attendance,Welcome to site attendance
 What was this expense for?,What was this expense for?
 Whole numbers only,Whole numbers only
+Work,Work
+Workday,Workday
 Worker Certificates,Worker Certificates
 Write-off,Write-off
 You are already checked in at this site.,You are already checked in at this site.
 You are already checked in. Check out or transfer to another site.,You are already checked in. Check out or transfer to another site.
 You are already signed in. Use your existing employee account.,You are already signed in. Use your existing employee account.
 You are outside this site's attendance area. Move closer and retry.,You are outside this site's attendance area. Move closer and retry.
+You do not have access to this submitted payslip.,You do not have access to this submitted payslip.
 You do not have permission to view site attendance.,You do not have permission to view site attendance.
 You do not have permission to view this project's attendance.,You do not have permission to view this project's attendance.
+You may recover less. Unused salary advances remain available for later salaries.,You may recover less. Unused salary advances remain available for later salaries.
+You need access to every site in this workday to review it.,You need access to every site in this workday to review it.
 Your employee account belongs to another company.,Your employee account belongs to another company.
 Your employee account is inactive. Contact your employer.,Your employee account is inactive. Contact your employer.
 Your employee registration needs employer review.,Your employee registration needs employer review.
+Your employer has not configured your pay settings yet.,Your employer has not configured your pay settings yet.
+Your information could not be loaded. Check your connection and retry.,Your information could not be loaded. Check your connection and retry.
 Your location could not be found. Enable GPS and retry.,Your location could not be found. Enable GPS and retry.
 Your location reading has expired. Retry to get a fresh location.,Your location reading has expired. Retry to get a fresh location.
 Your time will be recorded at {0}.,Your time will be recorded at {0}.
 {0} submitted invoices · {1} approved expense claims,{0} submitted invoices · {1} approved expense claims
 {0} · since {1},{0} · since {1}
+{0} · {1} · Regular: {2} h · Overtime: {3} h,{0} · {1} · Regular: {2} h · Overtime: {3} h
+{0} · {1}: arrival {2}; planned {3}; allowance {4} min; excess {5} min.,{0} · {1}: arrival {2}; planned {3}; allowance {4} min; excess {5} min.
 {0}–{1} of {2},{0}–{1} of {2}
 ⚡ Log Site Expense,⚡ Log Site Expense
 🧱 Buy Site Materials,🧱 Buy Site Materials

@@ -1,0 +1,115 @@
+{
+ "doctype": "DocType",
+ "name": "Site Payroll Workday",
+ "module": "Construction Core",
+ "istable": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "review",
+  "work_date",
+  "regular_seconds",
+  "overtime_seconds",
+  "base_amount",
+  "overtime_amount",
+  "planned_start",
+  "arrival",
+  "delay_minutes",
+  "allowance_minutes",
+  "late_minutes",
+  "hourly_rate",
+  "late_deduction"
+ ],
+ "fields": [
+  {
+   "fieldname": "review",
+   "label": "Attendance Review",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Site Attendance Review",
+   "reqd": 1
+  },
+  {
+   "fieldname": "work_date",
+   "label": "Workday",
+   "fieldtype": "Date",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "regular_seconds",
+   "label": "Regular seconds",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "overtime_seconds",
+   "label": "Overtime seconds",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "base_amount",
+   "label": "Site Base Pay",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "overtime_amount",
+   "label": "Site Overtime",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "options": "currency"
+  },
+  {
+   "fieldname": "planned_start",
+   "label": "Planned Start",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "arrival",
+   "label": "Recorded Arrival",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "delay_minutes",
+   "label": "Total delay (minutes)",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "allowance_minutes",
+   "label": "Allowed delay (minutes)",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "late_minutes",
+   "label": "Beyond allowance (minutes)",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "hourly_rate",
+   "label": "Normal Hourly Rate",
+   "fieldtype": "Float",
+   "read_only": 1,
+   "precision": "9"
+  },
+  {
+   "fieldname": "late_deduction",
+   "label": "Site Late Deduction",
+   "fieldtype": "Currency",
+   "read_only": 1,
+   "options": "currency"
+  }
+ ],
+ "permissions": []
+}
