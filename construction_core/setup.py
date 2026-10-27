@@ -53,22 +53,63 @@ def setup_project_employees():
 
 
 def setup_employee_pay():
-    """Keep Employee focused on site work with optional pay and certificate records."""
+    """Keep Employee focused on site work with optional pay, expiry dates and certificates."""
     frappe.reload_doc("construction_core", "doctype", "employee_worker_certificate")
     create_custom_fields({
         "Employee": [
             {
+                "fieldname": "custom_certificates_tab",
+                "label": N_("Certificates"),
+                "fieldtype": "Tab Break",
+                "insert_after": "old_parent",
+            },
+            {
+                "fieldname": "custom_certificates_overview",
+                "fieldtype": "HTML",
+                "insert_after": "custom_certificates_tab",
+            },
+            {
+                "fieldname": "custom_document_expiry_section",
+                "label": N_("Document Expiry"),
+                "fieldtype": "Section Break",
+                "insert_after": "custom_certificates_overview",
+                "collapsible": 1,
+                "description": N_("Optional dates. Employee managers receive one reminder within 30 days before expiry."),
+            },
+            {
+                "fieldname": "custom_id_document_expiry",
+                "label": N_("ID Document Expiry"),
+                "fieldtype": "Date",
+                "insert_after": "custom_document_expiry_section",
+                "no_copy": 1,
+            },
+            {
+                "fieldname": "custom_residency_permit_expiry",
+                "label": N_("Residency Permit Expiry"),
+                "fieldtype": "Date",
+                "insert_after": "custom_id_document_expiry",
+                "no_copy": 1,
+            },
+            {
+                "fieldname": "custom_safety_document_expiry",
+                "label": N_("Safety Document Expiry"),
+                "fieldtype": "Date",
+                "insert_after": "custom_residency_permit_expiry",
+                "no_copy": 1,
+            },
+            {
                 "fieldname": "custom_worker_certificates_section",
                 "label": N_("Worker Certificates"),
                 "fieldtype": "Section Break",
-                "insert_after": "create_user_automatically",
+                "insert_after": "custom_safety_document_expiry",
+                "collapsible": 1,
             },
             {
                 "fieldname": "custom_worker_certificates",
                 "label": N_("Certificates"),
                 "fieldtype": "Table",
                 "options": "Employee Worker Certificate",
-                "description": N_("Add each certificate with its issue and expiry dates."),
+                "description": N_("Add each certificate with its issue and expiry dates. Earliest expiry first, including expired certificates."),
                 "insert_after": "custom_worker_certificates_section",
                 "no_copy": 1,
             },
@@ -128,8 +169,16 @@ def setup_employee_pay():
     make_property_setter("Employee", "personal_email", "description",
                          N_("A user account is created with this email when you save the new employee."), "Text")
     # Reuse the standard email field so ERPNext can validate it before inserting the Employee.
-    order = [field.fieldname for field in frappe.get_meta("Employee").fields if field.fieldname != "personal_email"]
+    certificate_fields = ["custom_certificates_tab", "custom_certificates_overview", "custom_document_expiry_section",
+                          "custom_id_document_expiry", "custom_residency_permit_expiry",
+                          "custom_safety_document_expiry", "custom_worker_certificates_section",
+                          "custom_worker_certificates"]
+    # The saved field_order overrides insert_after on upgrades; move the complete tab together.
+    order = [field.fieldname for field in frappe.get_meta("Employee").fields
+             if field.fieldname not in ["personal_email", *certificate_fields]]
     order.insert(order.index("user_id") + 1, "personal_email")
+    position = order.index("old_parent") + 1
+    order[position:position] = certificate_fields
     make_property_setter("Employee", None, "field_order", json.dumps(order), "Text", for_doctype=True)
 
 

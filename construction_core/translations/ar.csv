@@ -1,3 +1,5 @@
+1 day,يوم واحد
+1 day overdue,انتهت الصلاحية منذ يوم واحد
 1 means the normal rate; 1.5 means one and a half times the normal rate.,1 يعني الأجر العادي؛ و1.5 يعني مرة ونصف الأجر العادي.
 A project with recorded attendance cannot change company. Create a new project instead.,لا يمكن تغيير شركة مشروع له سجلات حضور. أنشئ مشروعًا جديدًا بدلًا من ذلك.
 A selected visit is already checked out. Refresh the list.,تم تسجيل الانصراف لإحدى فترات الحضور المحددة بالفعل. حدّث القائمة.
@@ -22,7 +24,7 @@ Actual attendance cannot be in the future.,لا يمكن تسجيل حضور ف�
 Actual finish,النهاية الفعلية
 Actual finishing time,وقت الانتهاء الفعلي
 Actual start,البداية الفعلية
-Add each certificate with its issue and expiry dates.,أضف كل شهادة مع تاريخ إصدارها وانتهائها.
+"Add each certificate with its issue and expiry dates. Earliest expiry first, including expired certificates.",أضف كل شهادة مع تاريخي إصدارها وانتهائها. تُرتب حسب تاريخ الانتهاء تصاعديًا، بما في ذلك الشهادات المنتهية.
 Add missed attendance,إضافة حضور لم يُسجَّل
 Add salary adjustment,إضافة تسوية راتب
 Adjustment Reason,سبب التسوية
@@ -111,6 +113,7 @@ Cancelled,ملغى
 Cash or bank payment,الدفع نقدًا أو عبر البنك
 Category,الفئة
 Centimeter,سنتيمتر
+Certificate,الشهادة
 Certificate Name,اسم الشهادة
 Certificates,الشهادات
 Change payroll frequency only at the start of a complete pay period.,غيّر دورية الراتب فقط في بداية فترة أجر كاملة.
@@ -203,6 +206,7 @@ Date in pay period,تاريخ ضمن فترة الأجر
 Date of Birth,تاريخ الميلاد
 Date of Joining,تاريخ الالتحاق بالعمل
 Day,يوم
+Days Left,الأيام المتبقية
 Debit Note Issued,تم إصدار إشعار مدين
 Deduction,استقطاع
 Deductions,الاستقطاعات
@@ -215,6 +219,7 @@ Device Token Hash,بصمة رمز وصول الجهاز
 Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,أُعيد تعيين الجهاز. يمكن للموظف تسجيل الحضور باستخدام متصفح بديل. يجب أن يغلق صاحب العمل أي فترة حضور مفتوحة أولًا.
 Distance to Site,المسافة إلى الموقع
 Document,المستند
+Document Expiry,انتهاء صلاحية المستندات
 Document Type,نوع المستند
 Download PDF,تنزيل PDF
 Download QR,تنزيل رمز QR
@@ -228,12 +233,15 @@ Employee,الموظف
 Employee Name,اسم الموظف
 Employee Profiles,ملفات الموظفين
 Employee Worker Certificate,شهادة العامل
+Employee document expiry: {0},انتهاء صلاحية مستند الموظف: {0}
+Employee expiry reminder could not be queued,تعذر إدراج تذكير انتهاء صلاحية مستند الموظف في قائمة الإرسال
 Employee profile was not found.,لم يُعثر على ملف الموظف.
 Employee {0} is already assigned to this project.,الموظف {0} مُعيّن بالفعل في هذا المشروع.
 Employee {0} needs setup,الموظف {0} بحاجة إلى إكمال الإعداد
 Employees,الموظفون
 Employees must be within this distance of the pin to record attendance.,يجب أن يكون الموظفون ضمن هذه المسافة من العلامة لتسجيل الحضور.
 Employer Entry,إدخال صاحب العمل
+End Date,تاريخ الانتهاء
 End now,الإنهاء الآن
 End shift,إنهاء الوردية
 End your visit at {0} and check in at {1} now?,هل تريد إنهاء وجودك في {0} وتسجيل الحضور في {1} الآن؟
@@ -268,6 +276,7 @@ Expense Claim,مطالبة مصروفات
 Expense Report,تقرير المصروفات
 Expense recorded & paid ({0}),تم تسجيل المصروف ودفعه ({0})
 Expenses,المصروفات
+Expires today,تنتهي الصلاحية اليوم
 Expiry Date,تاريخ الانتهاء
 Explain this credit or deduction. Do not charge the same absence twice.,وضّح سبب الإضافة أو الاستقطاع. لا تخصم الغياب نفسه مرتين.
 Female,أنثى
@@ -299,6 +308,8 @@ Hourly and daily pay already exclude unworked time; do not deduct lateness again
 How this was calculated,كيف تم الحساب
 I confirm the current agreed rates apply to the whole period.,أؤكد تطبيق الأسعار الحالية المتفق عليها على الفترة كاملة.
 "I reviewed the complete period, missing scans, absences, and non-site pay.",راجعت الفترة كاملة والتسجيلات الناقصة والغياب والأجر عن العمل خارج المواقع.
+ID Document,مستند الهوية
+ID Document Expiry,انتهاء صلاحية مستند الهوية
 "If this email is already registered, please sign in with your password. Otherwise, your account has been created.",إذا كان هذا البريد مسجلاً بالفعل، يُرجى تسجيل الدخول بكلمة المرور. وإلا، فقد تم إنشاء حسابك.
 Inside attendance area,داخل نطاق الحضور للموقع
 Invalid attendance action. Refresh and try again.,إجراء الحضور غير صالح. حدّث الصفحة وأعد المحاولة.
@@ -374,6 +385,7 @@ My Work sections,أقسام عملي
 My pay,أجري
 My profile,ملفي الشخصي
 My work time,وقت عملي
+Name,الاسم
 Needs Employer Review,بحاجة إلى مراجعة صاحب العمل
 Needs employer review,بحاجة إلى مراجعة صاحب العمل
 Needs setup,بحاجة إلى إكمال الإعداد
@@ -387,6 +399,7 @@ Next,التالي
 No assigned sites.,لا توجد مواقع معيّنة.
 No attendance matches these filters.,لا يوجد حضور يطابق عوامل التصفية هذه.
 No budget set,لم تُحدد ميزانية
+No expiry dates recorded.,لم تُسجل تواريخ انتهاء صلاحية.
 No finalized earnings are available yet.,لا تتوفر أجور معتمدة بعد.
 No matching site salaries.,لا توجد رواتب مواقع مطابقة.
 No material purchases for this project.,لا توجد مشتريات مواد لهذا المشروع.
@@ -423,6 +436,7 @@ Open Site QR once before printing or downloading it.,افتح رمز QR للمو
 Open for over 12 hours,مفتوح منذ أكثر من 12 ساعة
 Open the attendance page again to register this browser.,افتح صفحة الحضور مجددًا لتسجيل هذا المتصفح.
 Open visits only,فترات الحضور المفتوحة فقط
+Optional dates. Employee managers receive one reminder within 30 days before expiry.,تواريخ اختيارية. يتلقى مسؤولو الموظفين تذكيرًا واحدًا خلال الثلاثين يومًا السابقة لانتهاء الصلاحية.
 Optional. Leave blank for company non-site cost.,اختياري. اتركه فارغاً لتسجيل تكلفة على الشركة خارج المواقع.
 Original Check In,وقت الحضور الأصلي
 Original Check Out,وقت الانصراف الأصلي
@@ -582,6 +596,8 @@ Required for bank payments. This records money already paid; it does not send a 
 Reset,إعادة التعيين
 Reset Reason,سبب إعادة التعيين
 Reset attendance device,إعادة تعيين جهاز الحضور
+Residency Permit,تصريح الإقامة
+Residency Permit Expiry,انتهاء صلاحية تصريح الإقامة
 Resolve the missing or invalid labor cost centers before finalizing salary.,عالج مراكز تكلفة العمالة المفقودة أو غير الصالحة قبل اعتماد الراتب نهائياً.
 Resolve the missing or invalid labor cost centers before posting salary.,عالج مراكز تكلفة العمالة المفقودة أو غير الصالحة قبل ترحيل الراتب محاسبياً.
 Retry,إعادة المحاولة
@@ -601,6 +617,8 @@ Revoked By,أُلغي بواسطة
 Roll,لفة
 Rounding Adjustment,تسوية التقريب
 Rows without a project are company non-site costs.,الصفوف التي ليس لها مشروع تمثل تكاليف الشركة خارج المواقع.
+Safety Document,مستند السلامة
+Safety Document Expiry,انتهاء صلاحية مستند السلامة
 Salary Advance,سلفة راتب
 Salary Employee,الموظف صاحب الراتب
 Salary Payment Fingerprint,بصمة دفعة الراتب
@@ -827,10 +845,13 @@ Your information could not be loaded. Check your connection and retry.,تعذّ�
 Your location could not be found. Enable GPS and retry.,تعذّر تحديد موقعك. فعّل GPS وأعد المحاولة.
 Your location reading has expired. Retry to get a fresh location.,انتهت صلاحية قراءة موقعك. أعد المحاولة للحصول على قراءة حديثة.
 Your time will be recorded at {0}.,سيُسجّل وقتك في {0}.
+{0} days,{0} يومًا
+{0} days overdue,انتهت الصلاحية منذ {0} يومًا
 {0} submitted invoices · {1} approved expense claims,{0} فاتورة معتمدة · {1} مطالبة مصروفات موافق عليها
 {0} · since {1},{0} · منذ {1}
 {0} · {1} · Regular: {2} h · Overtime: {3} h,{0} · {1} · عادي: {2} س · إضافي: {3} س
 {0} · {1}: arrival {2}; planned {3}; allowance {4} min; excess {5} min.,{0} · {1}: الوصول {2}؛ المخطط {3}؛ السماح {4} دقيقة؛ الزائد {5} دقيقة.
+{0}: {1} expires on {2}.,{0}: تنتهي صلاحية {1} في {2}.
 {0}–{1} of {2},{0}–{1} من {2}
 ⚡ Log Site Expense,⚡ تسجيل مصروف موقع
 🧱 Buy Site Materials,🧱 شراء مواد للموقع

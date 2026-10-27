@@ -88,6 +88,20 @@ class TestEmployeePay(TestCase):
             employee.validate_worker_certificates(doc)
             self.assertEqual(doc, values)
 
+    def test_certificates_sort_earliest_first_preserving_row_identity_and_equal_date_order(self):
+        from datetime import date
+
+        rows = [frappe._dict(name=name, expiry_date=expiry, idx=i, validate_from_to_dates=Mock())
+                for i, (name, expiry) in enumerate((
+                    ("LATER", "2027-02-01"), ("EARLY", date(2026, 11, 1)),
+                    ("EXPIRED", "2025-01-01"), ("TIED", "2026-11-01"), ("BLANK", None)), 1)]
+        doc = frappe._dict(custom_worker_certificates=rows)
+        employee.validate_worker_certificates(doc)
+        self.assertEqual([row.name for row in rows], ["EXPIRED", "EARLY", "TIED", "LATER", "BLANK"])
+        self.assertEqual([row.idx for row in rows], [1, 2, 3, 4, 5])
+        for row in rows:
+            row.validate_from_to_dates.assert_called_once_with("issue_date", "expiry_date")
+
     def test_all_pay_types_accept_positive_rates_and_multiplier_of_one_or_more(self):
         for pay_type in ("Hourly", "Daily", "Monthly"):
             for multiplier in (1, 1.5, 2):

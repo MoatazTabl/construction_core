@@ -269,7 +269,8 @@
       </tbody>
     </table>
     <h3>Maintain certificates</h3>
-    <p>In <strong>Overview → Worker Certificates</strong>, add one row per certificate: name, issue date and expiry date. All three are required for an added row; expiry cannot precede issue. Expired records can remain as history. Automatic expiry reminders are not yet available.</p>
+    <p>The <strong>Certificates</strong> overview shows <strong>Name, Certificate, End Date and Days Left</strong>, sorted by earliest expiry across document dates and certificate rows. Days Left uses the site’s calendar day: blue at 30+ days, fading to red at expiry; today and overdue have text labels. It refreshes with the form or date edits. Blank dates are omitted.</p>
+    <p>Expand <strong>Certificates → Worker Certificates</strong> to record certificate name, issue date and expiry date. All three are required; expiry cannot precede issue. Expired history is retained. <strong>Certificates → Document Expiry</strong> holds optional ID, residency and safety-document dates. At 09:00 site time, enabled HR/System Managers with Employee read/write access receive private Desk reminders and preference-controlled queued email from 30 days before expiry. Later entries and missed runs are caught up through expiry day; inactive employees and expired history are skipped. Each document/date reminds once; renewed dates can remind again. Configure outgoing email, scheduler and workers.</p>
     <h3>Complete a QR-registered worker</h3>
     <p>A verified first-time QR registration creates a linked Employee marked <strong>Needs setup</strong>. An employee manager checks the details, completes Site Pay, saves and selects <strong>Confirm employee setup</strong>. Registration alone does not establish an agreed salary rate.</p>
     <div class="callout note"><p><strong>Keep rate changes deliberate.</strong> Salary preparation uses the employee's current settings for the entire selected period and saves them in its calculation. Review them before finalizing. Historical employees receive no automatic rates or payroll assignments.</p></div>
@@ -469,13 +470,13 @@
   <section class="page" id="scope" aria-labelledby="scope-title">
     <p class="eyebrow">14 · Scope &amp; roadmap</p>
     <h2 id="scope-title">Present today's product accurately</h2>
-    <p>Employee/pay work through <strong>Task 6</strong> is implemented: employee pay setup, QR attendance, workday review, salary calculation, native salary accounting/payments and private project labor costs. The following distinctions help set the client's expectations.</p>
+    <p>Employee/pay work through <strong>Task 6</strong>, plus <strong>Task 8</strong>, is implemented: employee pay setup, QR attendance, workday review, salary calculation, native salary accounting/payments, private project labor costs and document expiry reminders. The following distinctions help set the client's expectations.</p>
     <table>
       <thead><tr><th scope="col">Available now</th><th scope="col">Still planned / outside this flow</th></tr></thead>
       <tbody>
         <tr><td>Material purchases, site expenses, budget dashboard, Project Cost Detail and private finalized salary allocations with Site Labor Detail. Payments and advances add no labor cost.</td><td>No automatic backfill or rewriting of older salary/accounting records. Legacy salaries without allocations require separate review.</td></tr>
         <tr><td>Native site Salary Slips, saved calculations and employee My Work pay visibility.</td><td><strong>Task 7:</strong> dedicated branded internal employee statements combining earnings, advances, payments and balances.</td></tr>
-        <tr><td>Certificate name, issue date and expiry capture.</td><td><strong>Task 8:</strong> automated expiry reminders and remaining identity/residency expiry fields.</td></tr>
+        <tr><td>Certificate capture, optional ID/residency/safety expiry dates, and private manager reminders within 30 days before expiry.</td><td>No document uploads, statutory compliance certification, or historical expired-document reminders. Email requires outgoing mail setup.</td></tr>
         <tr><td>Internal salary calculations from approved site work.</td><td>Italian tax/statutory payroll and official statutory payslip production.</td></tr>
         <tr><td>Recording cash/bank movements and native references.</td><td>Automatic bank transfers, bank-payment batch files or cross-currency site salary settlement.</td></tr>
         <tr><td>Connected QR/GPS attendance and employer corrections.</td><td>Offline capture, biometric identity guarantees or WhatsApp messages.</td></tr>

@@ -22,7 +22,7 @@ It records the next task, agreed behavior, and completion notes; unchecked featu
 implemented. QR attendance, planned shifts, workday approval, and employee My Work are available.
 Native HRMS Salary Slips calculate earnings from approved work. Pay Employees records salary
 payments and advances through native accounting. Finalized salary supplies private project labor costs;
-employee statements and expiry reminders remain in the backlog.
+private employee-document expiry reminders are available. Employee statements remain in the backlog.
 
 ### Installation
 
@@ -75,11 +75,38 @@ so the shared default is maintained once per company. Existing explicit cost cen
 Employee Advance Account is also hidden; configure **Company → Default Employee Advance Account**
 once as an Asset / Receivable account. Existing employee account overrides are retained.
 
-Use **Employee → Overview → Worker Certificates** to add one row per certificate: Certificate
-Name, Issue Date, and Expiry Date. The section is optional, but all three values are required for
+Open **Employee → Certificates** for an overview with **Name**, **Certificate**, **End Date**,
+and **Days Left**. Name is the employee's name. The overview combines the configured ID/residency/
+safety dates and Worker Certificates, sorted by earliest expiry, including expired records first.
+Days Left uses the site's calendar day: blue at 30 days or more, blending toward red as expiry
+approaches; today and overdue items stay red and are explicitly labelled. Dates use your display
+format, and the table scrolls horizontally on smaller screens. Counts recalculate on form refresh
+and date edits; they are not stored. Unconfigured dates are omitted.
+
+Use **Employee → Certificates → Worker Certificates** to add one row per certificate: Certificate
+Name, Issue Date, and Expiry Date. Expand Worker Certificates to edit the rows. The section is optional, but all three values are required for
 each added row. Expiry cannot be before issue; expired certificates can be retained as history.
 Normal form duplication omits certificates so they are not carried to another worker. Expiry
-reminders remain part of the later alerts task.
+reminders reuse these rows automatically. The table sorts by earliest expiry, including expired
+certificates first, when opened or when an expiry date changes. Saving retains that order, including
+API/import saves; equal dates keep their existing order. New rows without dates stay last until completed.
+
+Use **Employee → Certificates → Document Expiry** for optional ID Document Expiry, Residency Permit
+Expiry, and Safety Document Expiry. The section starts collapsed; blank dates remain unconfigured.
+No document numbers or uploads are required, and existing passport information is retained.
+
+At **09:00 site time**, enabled HR/System Managers with both read and write access to the Employee
+receive a private Desk reminder and queued email according to their notification preferences.
+The first reminder is due 30 days before expiry. Dates entered later or missed runs are caught up
+through the expiry date; already-expired history and inactive employees are skipped. Each recipient
+receives one reminder per date and document/certificate row. Renewing the date allows a new reminder;
+repeated or simultaneous runs do not duplicate it. No employee reminders or daily-screen widgets are added.
+Email requires an outgoing Email Account. A queue failure rolls back the reminder for retry.
+After fixing mail setup, rerun `construction_core.expiry_alerts.send_expiry_reminders`.
+
+For an existing installation, execute `construction_core.setup.setup_employee_pay`, synchronize jobs
+with `frappe.core.doctype.scheduled_job_type.scheduled_job_type.sync_jobs`, then clear the intended
+site's cache and reload. Keep the scheduler and workers running. No employee dates are backfilled.
 
 Construction tables share warm headers, alternating row shading, softer empty states, and
 accented Add row buttons in light and dark mode. These styles apply while Construction is active;

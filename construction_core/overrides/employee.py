@@ -1,8 +1,9 @@
+from datetime import date
 from math import isfinite
 
 import frappe
 from frappe import _
-from frappe.utils import flt
+from frappe.utils import flt, getdate
 
 
 def enable_employee_user_creation(doc, method=None):
@@ -12,9 +13,13 @@ def enable_employee_user_creation(doc, method=None):
 
 
 def validate_worker_certificates(doc, method=None):
-    """Validate certificate dates on parent saves, including imports and API requests."""
-    for row in doc.get("custom_worker_certificates") or []:
+    """Validate and save certificates in earliest-expiry order, including API/import saves."""
+    rows = doc.get("custom_worker_certificates") or []
+    for row in rows:
         row.validate_from_to_dates("issue_date", "expiry_date")
+    rows.sort(key=lambda row: getdate(row.expiry_date) if row.expiry_date else date.max)
+    for index, row in enumerate(rows, 1):
+        row.idx = index
 
 
 def validate_site_pay(doc, method=None):

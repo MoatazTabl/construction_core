@@ -128,7 +128,10 @@ has_permission = {
     "Salary Slip": "construction_core.site_payroll.slip_has_permission",
     "Additional Salary": "construction_core.site_payroll.adjustment_has_permission",
 }
-scheduler_events = {"cron": {"0 9 * * *": ["construction_core.attendance_summaries.send_daily_summary"]}}
+scheduler_events = {"cron": {"0 9 * * *": [
+    "construction_core.attendance_summaries.send_daily_summary",
+    "construction_core.expiry_alerts.send_expiry_reminders",
+]}}
 # Apps
 # ------------------
 

@@ -1,3 +1,5 @@
+1 day,1 day
+1 day overdue,1 day overdue
 1 means the normal rate; 1.5 means one and a half times the normal rate.,1 means the normal rate; 1.5 means one and a half times the normal rate.
 A project with recorded attendance cannot change company. Create a new project instead.,A project with recorded attendance cannot change company. Create a new project instead.
 A selected visit is already checked out. Refresh the list.,A selected visit is already checked out. Refresh the list.
@@ -22,7 +24,7 @@ Actual attendance cannot be in the future.,Actual attendance cannot be in the fu
 Actual finish,Actual finish
 Actual finishing time,Actual finishing time
 Actual start,Actual start
-Add each certificate with its issue and expiry dates.,Add each certificate with its issue and expiry dates.
+"Add each certificate with its issue and expiry dates. Earliest expiry first, including expired certificates.","Add each certificate with its issue and expiry dates. Earliest expiry first, including expired certificates."
 Add missed attendance,Add missed attendance
 Add salary adjustment,Add salary adjustment
 Adjustment Reason,Adjustment Reason
@@ -111,6 +113,7 @@ Cancelled,Cancelled
 Cash or bank payment,Cash or bank payment
 Category,Category
 Centimeter,Centimeter
+Certificate,Certificate
 Certificate Name,Certificate Name
 Certificates,Certificates
 Change payroll frequency only at the start of a complete pay period.,Change payroll frequency only at the start of a complete pay period.
@@ -203,6 +206,7 @@ Date in pay period,Date in pay period
 Date of Birth,Date of Birth
 Date of Joining,Date of Joining
 Day,Day
+Days Left,Days Left
 Debit Note Issued,Debit Note Issued
 Deduction,Deduction
 Deductions,Deductions
@@ -215,6 +219,7 @@ Device Token Hash,Device Token Hash
 Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.
 Distance to Site,Distance to Site
 Document,Document
+Document Expiry,Document Expiry
 Document Type,Document Type
 Download PDF,Download PDF
 Download QR,Download QR
@@ -228,12 +233,15 @@ Employee,Employee
 Employee Name,Employee Name
 Employee Profiles,Employee Profiles
 Employee Worker Certificate,Employee Worker Certificate
+Employee document expiry: {0},Employee document expiry: {0}
+Employee expiry reminder could not be queued,Employee expiry reminder could not be queued
 Employee profile was not found.,Employee profile was not found.
 Employee {0} is already assigned to this project.,Employee {0} is already assigned to this project.
 Employee {0} needs setup,Employee {0} needs setup
 Employees,Employees
 Employees must be within this distance of the pin to record attendance.,Employees must be within this distance of the pin to record attendance.
 Employer Entry,Employer Entry
+End Date,End Date
 End now,End now
 End shift,End shift
 End your visit at {0} and check in at {1} now?,End your visit at {0} and check in at {1} now?
@@ -268,6 +276,7 @@ Expense Claim,Expense Claim
 Expense Report,Expense Report
 Expense recorded & paid ({0}),Expense recorded & paid ({0})
 Expenses,Expenses
+Expires today,Expires today
 Expiry Date,Expiry Date
 Explain this credit or deduction. Do not charge the same absence twice.,Explain this credit or deduction. Do not charge the same absence twice.
 Female,Female
@@ -299,6 +308,8 @@ Hourly and daily pay already exclude unworked time; do not deduct lateness again
 How this was calculated,How this was calculated
 I confirm the current agreed rates apply to the whole period.,I confirm the current agreed rates apply to the whole period.
 "I reviewed the complete period, missing scans, absences, and non-site pay.","I reviewed the complete period, missing scans, absences, and non-site pay."
+ID Document,ID Document
+ID Document Expiry,ID Document Expiry
 "If this email is already registered, please sign in with your password. Otherwise, your account has been created.","If this email is already registered, please sign in with your password. Otherwise, your account has been created."
 Inside attendance area,Inside attendance area
 Invalid attendance action. Refresh and try again.,Invalid attendance action. Refresh and try again.
@@ -374,6 +385,7 @@ My Work sections,My Work sections
 My pay,My pay
 My profile,My profile
 My work time,My work time
+Name,Name
 Needs Employer Review,Needs Employer Review
 Needs employer review,Needs employer review
 Needs setup,Needs setup
@@ -387,6 +399,7 @@ Next,Next
 No assigned sites.,No assigned sites.
 No attendance matches these filters.,No attendance matches these filters.
 No budget set,No budget set
+No expiry dates recorded.,No expiry dates recorded.
 No finalized earnings are available yet.,No finalized earnings are available yet.
 No matching site salaries.,No matching site salaries.
 No material purchases for this project.,No material purchases for this project.
@@ -423,6 +436,7 @@ Open Site QR once before printing or downloading it.,Open Site QR once before pr
 Open for over 12 hours,Open for over 12 hours
 Open the attendance page again to register this browser.,Open the attendance page again to register this browser.
 Open visits only,Open visits only
+Optional dates. Employee managers receive one reminder within 30 days before expiry.,Optional dates. Employee managers receive one reminder within 30 days before expiry.
 Optional. Leave blank for company non-site cost.,Optional. Leave blank for company non-site cost.
 Original Check In,Original Check In
 Original Check Out,Original Check Out
@@ -582,6 +596,8 @@ Required for bank payments. This records money already paid; it does not send a 
 Reset,Reset
 Reset Reason,Reset Reason
 Reset attendance device,Reset attendance device
+Residency Permit,Residency Permit
+Residency Permit Expiry,Residency Permit Expiry
 Resolve the missing or invalid labor cost centers before finalizing salary.,Resolve the missing or invalid labor cost centers before finalizing salary.
 Resolve the missing or invalid labor cost centers before posting salary.,Resolve the missing or invalid labor cost centers before posting salary.
 Retry,Retry
@@ -601,6 +617,8 @@ Revoked By,Revoked By
 Roll,Roll
 Rounding Adjustment,Rounding Adjustment
 Rows without a project are company non-site costs.,Rows without a project are company non-site costs.
+Safety Document,Safety Document
+Safety Document Expiry,Safety Document Expiry
 Salary Advance,Salary Advance
 Salary Employee,Salary Employee
 Salary Payment Fingerprint,Salary Payment Fingerprint
@@ -827,10 +845,13 @@ Your information could not be loaded. Check your connection and retry.,Your info
 Your location could not be found. Enable GPS and retry.,Your location could not be found. Enable GPS and retry.
 Your location reading has expired. Retry to get a fresh location.,Your location reading has expired. Retry to get a fresh location.
 Your time will be recorded at {0}.,Your time will be recorded at {0}.
+{0} days,{0} days
+{0} days overdue,{0} days overdue
 {0} submitted invoices · {1} approved expense claims,{0} submitted invoices · {1} approved expense claims
 {0} · since {1},{0} · since {1}
 {0} · {1} · Regular: {2} h · Overtime: {3} h,{0} · {1} · Regular: {2} h · Overtime: {3} h
 {0} · {1}: arrival {2}; planned {3}; allowance {4} min; excess {5} min.,{0} · {1}: arrival {2}; planned {3}; allowance {4} min; excess {5} min.
+{0}: {1} expires on {2}.,{0}: {1} expires on {2}.
 {0}–{1} of {2},{0}–{1} of {2}
 ⚡ Log Site Expense,⚡ Log Site Expense
 🧱 Buy Site Materials,🧱 Buy Site Materials

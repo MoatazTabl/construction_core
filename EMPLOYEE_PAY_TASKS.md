@@ -4,7 +4,7 @@ Last updated: 2026-10-27
 
 **Next task: Task 7 — Employee statements.**
 
-Status: Tasks 1–6 implemented and applied locally; Tasks 7–8 remain pending. Daily/payroll email
+Status: Tasks 1–6 and 8 implemented and applied locally; Task 7 remains pending. Daily/payroll/expiry email
 delivery requires an outgoing Email Account on the local site.
 Complete one task at a time. Do not implement the entire list in one change.
 
@@ -38,7 +38,8 @@ Complete one task at a time. Do not implement the entire list in one change.
 - Offer only Male/Female in Employee's Gender picker. Hide Family Background, Health Details,
   Health Insurance, CTC, and Payroll Cost Center. Use Company Default Cost Center when an employee
   has no explicit payroll cost center; keep individual pay in Base Rate.
-- Employee Overview includes an optional Worker Certificates table with certificate name,
+- Employee Certificates includes an expiry overview (Name, Certificate, End Date, Days Left) and
+  an optional Worker Certificates table with certificate name,
   issue date, and expiry date. Each added row requires all three fields; expiry cannot precede issue.
 
 ## Checklist
@@ -158,13 +159,17 @@ Complete one task at a time. Do not implement the entire list in one change.
     overtime, late deductions, adjustments, advances applied, payments, and remaining balance.
   - Label them as internal statements. Check printed totals, permissions, and Arabic layout.
 
-- [ ] **Task 8 — Expiry alerts**
-  - Worker certificate name/issue/expiry capture is available in Employee Overview; reminders
-    and the other identity/residency fields remain pending.
+- [x] **Task 8 — Expiry alerts**
+  - Worker certificate name/issue/expiry capture is available in the Employee Certificates tab; reminder dates
+    reuse these rows. Optional identity, residency and safety-document dates are available.
   - Store employee ID, residency, and safety-document expiry dates; reuse the existing Worker
     Certificates table for certificate reminders rather than duplicating its date fields.
   - Send private admin reminders 30 days before expiry without cluttering daily screens.
   - Check reminder timing, recipient access, and protection against duplicate reminders.
+  - Implemented at 09:00 site time for active employees, with an inclusive 30-day catch-up window.
+    Enabled HR/System Managers need Employee read/write access; Desk and preference-controlled
+    queued email share one transaction. Stable recipient/employee/source/date identities and User
+    row locks prevent repeated/concurrent delivery. Renewed dates can remind again. Task 7 remains pending.
 
 ## Required late-deduction explanation
 
@@ -326,3 +331,34 @@ checklist above is authoritative; expiry alerts moved from Task 6 to Task 8.
   or company/component account mappings. Temporary browser fixtures/sessions and associated audit
   records were removed; native fixtures rolled back. The client HTML/PDF and operating/developer
   guides were updated. No historical financial backfill, bank transfer or SMTP delivery. Task 7 is next.
+
+- **2026-10-27 — Task 8 completed:** Added optional ID/residency/safety expiry dates in a collapsed
+  Employee Overview section and reused Worker Certificates for private 30-day reminders. Enabled
+  HR/System Managers need Employee read/write permission; native Desk alerts and preference-controlled
+  queued email use stable date identities, row locking and bounded whole-transaction snapshot retries.
+  Updated `setup.py`, `hooks.py`, new `expiry_alerts.py` / `tests/test_expiry_alerts.py`, all three
+  translation catalogs, README, developer guide and client HTML/PDF. The Python suite passed
+  (230 tests, eight native tests skipped in the site-independent run); two rollback-only native expiry tests
+  and a two-connection concurrency check passed. Timing, renewal, permissions, notification privacy,
+  failure rollback, repeated setup/data preservation and EN/IT/AR browser checks passed, including
+  Arabic mobile RTL with no runtime exceptions. Targeted employee setup, scheduler synchronization
+  and cache refresh applied to `impresamalek.localhost`. Temporary fixtures and sessions removed.
+  The site still has no outgoing Email Account: configure mail or disable recipient notification
+  email for Desk-only delivery. SMTP and actual scheduled delivery were not tested; no test email
+  sent. Task 7 remains the next unfinished task.
+
+- **2026-10-27 — Certificate tab follow-up:** Moved document expiry dates and Worker Certificates
+  into Employee → Certificates, and sorted rows by earliest expiry (expired first), updating on
+  opening/date changes and persisting on form/API/import saves. Stable row identities retain
+  reminder duplicate protection. Updated setup, Employee server/browser code, tests, three-language
+  help and guides; applied targeted local setup/cache refresh. Python suite passed (231 tests,
+  eight native skips); two native reminder tests and the new JS sorting test passed. Prepared the
+  requested Gmail account separately; sending awaits its owner's App Password. Task 7 remains next.
+
+- **2026-10-27 — Expiry overview follow-up:** Added Name, Certificate, End Date and live Days Left
+  to Employee → Certificates, combining document dates and certificate rows in expiry order.
+  Days Left blends blue (30+ days) toward red (today/overdue), with translated status text.
+  Entry sections remain available collapsed below. Updated metadata/Employee JS, tests, EN/IT/AR
+  and guides; targeted local setup/cache applied. Seventeen Python checks, two JS tests and
+  EN/IT/AR/mobile/dark browser checks passed. Temporary fixtures removed. Reminder logic is
+  unchanged; Gmail activation is deferred at the user's request. Task 7 remains next.

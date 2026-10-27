@@ -1,3 +1,5 @@
+1 day,1 giorno
+1 day overdue,Scaduto da 1 giorno
 1 means the normal rate; 1.5 means one and a half times the normal rate.,1 indica la tariffa ordinaria; 1.5 indica una volta e mezza la tariffa ordinaria.
 A project with recorded attendance cannot change company. Create a new project instead.,Un progetto con presenze registrate non può cambiare azienda. Crea un nuovo progetto.
 A selected visit is already checked out. Refresh the list.,Una presenza selezionata ha già un’uscita registrata. Aggiorna l’elenco.
@@ -22,7 +24,7 @@ Actual attendance cannot be in the future.,Le presenze effettive non possono ess
 Actual finish,Fine effettiva
 Actual finishing time,Orario di fine effettivo
 Actual start,Inizio effettivo
-Add each certificate with its issue and expiry dates.,Aggiungere ogni certificato con le date di rilascio e scadenza.
+"Add each certificate with its issue and expiry dates. Earliest expiry first, including expired certificates.","Aggiungi ogni certificato con le date di rilascio e scadenza. Prima le scadenze più vicine, compresi i certificati scaduti."
 Add missed attendance,Aggiungi presenza mancante
 Add salary adjustment,Aggiungi rettifica retributiva
 Adjustment Reason,Motivo della rettifica
@@ -111,6 +113,7 @@ Cancelled,Annullato
 Cash or bank payment,Pagamento in contanti o tramite banca
 Category,Categoria
 Centimeter,Centimetro
+Certificate,Certificato
 Certificate Name,Nome del certificato
 Certificates,Certificati
 Change payroll frequency only at the start of a complete pay period.,Modifica la frequenza retributiva solo all'inizio di un periodo completo.
@@ -203,6 +206,7 @@ Date in pay period,Data nel periodo retributivo
 Date of Birth,Data di nascita
 Date of Joining,Data di assunzione
 Day,Giorno
+Days Left,Giorni rimanenti
 Debit Note Issued,Nota di debito emessa
 Deduction,Trattenuta
 Deductions,Trattenute
@@ -215,6 +219,7 @@ Device Token Hash,Hash del token dispositivo
 Device reset. The employee can check in using a replacement browser. An open visit must be closed by the employer first.,Dispositivo reimpostato. Il dipendente può registrare l’entrata con un altro browser. Il datore di lavoro deve prima chiudere eventuali presenze aperte.
 Distance to Site,Distanza dal cantiere
 Document,Documento
+Document Expiry,Scadenza documenti
 Document Type,Tipo di documento
 Download PDF,Scarica PDF
 Download QR,Scarica QR
@@ -228,12 +233,15 @@ Employee,Dipendente
 Employee Name,Nome del dipendente
 Employee Profiles,Profili dipendenti
 Employee Worker Certificate,Certificato del dipendente
+Employee document expiry: {0},Scadenza documento del dipendente: {0}
+Employee expiry reminder could not be queued,Impossibile accodare il promemoria di scadenza del dipendente
 Employee profile was not found.,Profilo dipendente non trovato.
 Employee {0} is already assigned to this project.,Il dipendente {0} è già assegnato a questo progetto.
 Employee {0} needs setup,Il dipendente {0} richiede la configurazione
 Employees,Dipendenti
 Employees must be within this distance of the pin to record attendance.,I dipendenti devono trovarsi entro questa distanza dal segnaposto per registrare la presenza.
 Employer Entry,Inserimento del datore di lavoro
+End Date,Data di scadenza
 End now,Termina ora
 End shift,Termina turno
 End your visit at {0} and check in at {1} now?,Terminare la presenza in {0} e registrare l’entrata in {1} ora?
@@ -268,6 +276,7 @@ Expense Claim,Nota spese
 Expense Report,Report delle spese
 Expense recorded & paid ({0}),Spesa registrata e pagata ({0})
 Expenses,Spese
+Expires today,Scade oggi
 Expiry Date,Data di scadenza
 Explain this credit or deduction. Do not charge the same absence twice.,Spiega questa maggiorazione o trattenuta. Non trattenere due volte la stessa assenza.
 Female,Femmina
@@ -299,6 +308,8 @@ Hourly and daily pay already exclude unworked time; do not deduct lateness again
 How this was calculated,Come è stato calcolato
 I confirm the current agreed rates apply to the whole period.,Confermo che le tariffe concordate attuali si applicano all'intero periodo.
 "I reviewed the complete period, missing scans, absences, and non-site pay.","Ho verificato l'intero periodo, le timbrature mancanti, le assenze e i compensi fuori cantiere."
+ID Document,Documento d’identità
+ID Document Expiry,Scadenza documento d’identità
 "If this email is already registered, please sign in with your password. Otherwise, your account has been created.","Se questa email è già registrata, accedi con la tua password. In caso contrario, il tuo account è stato creato."
 Inside attendance area,All'interno dell'area presenze
 Invalid attendance action. Refresh and try again.,Azione presenze non valida. Aggiorna la pagina e riprova.
@@ -374,6 +385,7 @@ My Work sections,Sezioni del mio lavoro
 My pay,La mia retribuzione
 My profile,Il mio profilo
 My work time,Il mio orario di lavoro
+Name,Nome
 Needs Employer Review,Da verificare dal datore di lavoro
 Needs employer review,Da verificare dal datore di lavoro
 Needs setup,Da configurare
@@ -387,6 +399,7 @@ Next,Avanti
 No assigned sites.,Nessun cantiere assegnato.
 No attendance matches these filters.,Nessuna presenza corrisponde a questi filtri.
 No budget set,Nessun budget impostato
+No expiry dates recorded.,Nessuna data di scadenza registrata.
 No finalized earnings are available yet.,Non sono ancora disponibili retribuzioni confermate.
 No matching site salaries.,Nessuno stipendio di cantiere corrispondente.
 No material purchases for this project.,Nessun acquisto di materiali per questo progetto.
@@ -423,6 +436,7 @@ Open Site QR once before printing or downloading it.,"Apri prima il QR del canti
 Open for over 12 hours,Aperta da oltre 12 ore
 Open the attendance page again to register this browser.,Riapri la pagina presenze per registrare questo browser.
 Open visits only,Solo presenze aperte
+Optional dates. Employee managers receive one reminder within 30 days before expiry.,Date facoltative. I responsabili del personale ricevono un solo promemoria nei 30 giorni prima della scadenza.
 Optional. Leave blank for company non-site cost.,Facoltativo. Lasciare vuoto per un costo aziendale fuori cantiere.
 Original Check In,Entrata originale
 Original Check Out,Uscita originale
@@ -582,6 +596,8 @@ Required for bank payments. This records money already paid; it does not send a 
 Reset,Reimposta
 Reset Reason,Motivo della reimpostazione
 Reset attendance device,Reimposta dispositivo presenze
+Residency Permit,Permesso di soggiorno
+Residency Permit Expiry,Scadenza permesso di soggiorno
 Resolve the missing or invalid labor cost centers before finalizing salary.,Correggere i centri di costo della manodopera mancanti o non validi prima di confermare la retribuzione.
 Resolve the missing or invalid labor cost centers before posting salary.,Correggere i centri di costo della manodopera mancanti o non validi prima di contabilizzare la retribuzione.
 Retry,Riprova
@@ -601,6 +617,8 @@ Revoked By,Revocato da
 Roll,Rotolo
 Rounding Adjustment,Arrotondamento
 Rows without a project are company non-site costs.,Le righe senza cantiere sono costi aziendali fuori cantiere.
+Safety Document,Documento di sicurezza
+Safety Document Expiry,Scadenza documento di sicurezza
 Salary Advance,Anticipo stipendio
 Salary Employee,Dipendente retribuito
 Salary Payment Fingerprint,Impronta del pagamento stipendio
@@ -827,10 +845,13 @@ Your information could not be loaded. Check your connection and retry.,Impossibi
 Your location could not be found. Enable GPS and retry.,Impossibile trovare la posizione. Abilita il GPS e riprova.
 Your location reading has expired. Retry to get a fresh location.,La lettura della posizione è scaduta. Riprova per rilevare una nuova posizione.
 Your time will be recorded at {0}.,L’orario sarà registrato per {0}.
+{0} days,{0} giorni
+{0} days overdue,Scaduto da {0} giorni
 {0} submitted invoices · {1} approved expense claims,{0} fatture confermate · {1} note spese approvate
 {0} · since {1},{0} · dalle {1}
 {0} · {1} · Regular: {2} h · Overtime: {3} h,{0} · {1} · Ordinarie: {2} h · Straordinario: {3} h
 {0} · {1}: arrival {2}; planned {3}; allowance {4} min; excess {5} min.,{0} · {1}: arrivo {2}; previsto {3}; tolleranza {4} min; eccedenza {5} min.
+{0}: {1} expires on {2}.,{0}: {1} scade il {2}.
 {0}–{1} of {2},{0}–{1} di {2}
 ⚡ Log Site Expense,⚡ Registra spesa di cantiere
 🧱 Buy Site Materials,🧱 Acquista materiali per il cantiere

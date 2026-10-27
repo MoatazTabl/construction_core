@@ -69,7 +69,7 @@ Paths in the next table are relative to the repository root, `apps/construction_
 | `docs/CLIENT_GUIDE.html` | Self-contained English client showcase and operating guide, with navigation, workflow instructions, fictional examples, demo runbook and current limits. No scripts, external assets or site data. |
 | `docs/CLIENT_GUIDE.pdf` | Shareable A4 export of the client guide. Regenerate after editing the HTML; use background graphics and disable browser headers/footers. Check pagination, links and text against the source. |
 | `DOCUMENTATION.md` | This guide and the maintained change history. |
-| `EMPLOYEE_PAY_TASKS.md` | Ordered employee-pay checklist, agreed rules, next task, and completion notes. Tasks 1–5 are implemented; project labor allocation and later tasks remain planned. |
+| `EMPLOYEE_PAY_TASKS.md` | Ordered employee-pay checklist, agreed rules, next task, and completion notes. Tasks 1–6 and 8 are implemented; Task 7 employee statements remain planned. |
 | `AGENTS.md` | Instructions for agents editing this app; guidance rather than an automated enforcement mechanism. |
 | `pyproject.toml` | Python package metadata, version requirement, build backend, and lint/format settings. |
 | `.editorconfig` | Editor whitespace and formatting defaults. |
@@ -87,13 +87,14 @@ All remaining source paths are relative to `apps/construction_core/construction_
 | File | Responsibility | Editing it affects |
 | --- | --- | --- |
 | `hooks.py` | Connects scripts, styles, document events, setup functions, and print helpers to Frappe. | When and where custom code runs; invalid paths can break loading or document actions. |
-| `setup.py` | Creates custom fields including optional Employee Site Pay and Worker Certificates, seeds translated construction project types, simplifies forms, and invokes other setup functions. | Database-backed configuration applied on installation and migration. |
+| `setup.py` | Creates custom fields including optional Employee Site Pay, Document Expiry and Worker Certificates, seeds translated construction project types, simplifies forms, and invokes other setup functions. | Database-backed configuration applied on installation and migration. |
 | `purchase_invoice_setup.py` | Defines material-purchase sections, buyer fields, payment-history area, and item-column visibility. | Purchase Invoice and item form structure when setup runs. |
 | `printing.py` | Registers five default print formats and prepares company branding and document data. | Print setup, default formats, and data supplied to templates. |
 | `attendance_setup.py` | Installs Project map/radius and private QR definitions; invoked during app setup. | Metadata/schema only; existing records are not backfilled. |
 | `site_qr.py` | Validates one site point, creates/rotates private QR credentials, and renders A4/PDF/SVG posters. | Poster access checks Project read/print; rotation also requires manager/write access. |
 | `attendance_reviews.py` | Derives whole workdays, allocates eight regular hours, snapshots approval, and invalidates reviews on source changes. | Manager approval/correction APIs, review permissions, and history protection. |
 | `employee_portal.py` | Serves allowlisted profile, work history, and submitted payslip data for the current employee. | Read-only self-service; never accepts a client-selected employee. |
+| `expiry_alerts.py` | Sends private document/certificate reminders to permitted employee managers, with native Desk/email delivery. | Scheduled at 09:00 site time; inclusive 30-day catch-up window, stable per-date identities and recipient row locks; email needs an outgoing account. |
 | `attendance_summaries.py` | Builds private previous-workday lateness summaries and deduplicates Desk/email creation. | Scheduled at 09:00 site time; requires outgoing email when recipient email is enabled. |
 | `payroll_setup.py` | Installs payroll definitions and native salary-accounting fields/Pay Employees Page. | No financial, employee/rate/calendar backfills or account/role changes; preserves existing definitions and rejects conflicts. |
 | `site_payroll.py` | Calculates reviewed work into native Salary Slips, manages native assignments/adjustments, and protects history. | Employee-locked manager APIs, native lifecycle guards, permission hooks, and attendance-period protection. |
@@ -126,7 +127,7 @@ site-specific list; existing project, buyer, cost-center and standard purchase v
 | File | Responsibility and edit effects |
 | --- | --- |
 | `project.py` | Project validation checks new/reassigned crew before creating a cost center and synchronizing material prices. Shared helpers calculate dashboard/report costs. Changes can affect project saves, pricing, and historical cost displays. |
-| `employee.py` | Enforces automatic User creation on Employee insert and validates optional Site Pay/certificate date ranges on saves, including API/import requests. Does not calculate or post salaries. |
+| `employee.py` | Enforces automatic User creation on Employee insert and validates optional Site Pay/certificate date ranges and orders certificates by expiry on saves, including API/import requests. Does not calculate or post salaries. |
 | `buying.py` | Validates site selection and invoice buyers; assigns project/cost center to purchase rows; retains the old material search endpoint for compatibility. |
 | `purchase_invoice.py` | Creates supplier payments through standard Payment Entries, validates payment requests, prevents duplicate retries, and supplies purchase/payment history. Changes can affect actual accounting records and displayed balances. |
 | `expense_claim.py` | Implements quick expenses, resolves defaults/fallback employee, and configures auto-approved, paid Expense Claims. Changes affect actual expense creation and submission. |
@@ -147,10 +148,10 @@ section inside Salary despite Frappe 16's section-ordering behavior.
 The same validation event also calls `validate_worker_certificates` on all certificate rows;
 the parent hook is required because child controller validation does not run automatically on
 parent saves. It reuses the standard date-range validator. The optional `custom_worker_certificates`
-table is under `custom_worker_certificates_section` on Overview. Each row requires Certificate
+table is under `custom_worker_certificates_section` in the Certificates tab. Each row requires Certificate
 Name, Issue Date, and Expiry Date; expiry may equal but cannot precede issue. Expired certificates
 are permitted as history. The table is marked No Copy for normal form duplication. Employee
-permissions govern its child rows. No file upload or expiry-notification workflow is added.
+permissions govern its child rows. No file upload is required; `expiry_alerts.py` reuses these dates for private reminders.
 `setup_employee_pay` reloads the child definition before creating its Table field, preserving
 existing Employee values. It applies through the existing install/migrate hook and targeted setup.
 The same setup uses Property Setters to hide Employee's Joining/Exit/Profile tabs, Salutation, Company
@@ -207,7 +208,7 @@ Clear the site cache to load the hook. No asset build, migration, or translation
 | File | Responsibility and edit effects |
 | --- | --- |
 | `js/project.js` | Project dashboard, purchase/expense actions, active same-company crew picker, and short crew help. Changes affect the Project screen. |
-| `js/employee.js` | Filters Employee Gender choices to Male/Female and removes new-Gender creation from that picker. Keeps the standard Gender Link and master records. |
+| `js/employee.js` | Filters Employee Gender choices to Male/Female and sorts Worker Certificates and renders the four-column expiry overview with live days-left badges on opening/date changes without marking an unchanged form dirty. Keeps native editing and row identity. |
 | `js/buying.js` | Project material selection, price-list/cost-center values, invoice field visibility, payment history, and payment dialog. Changes affect purchase-form interactions. |
 | `js/construction_core.js` | Construction theme/favicon activation, sidebar translations, and retaining the Construction sidebar on print routes. Changes affect navigation and branding. |
 | `js/uom_list.js` | Defaults the Units list to enabled units. Changes affect initial list filtering. |
@@ -310,14 +311,16 @@ editing an already-completed patch does not automatically rerun it.
 | File | Coverage |
 | --- | --- |
 | `test_project_dashboard.py` | Totals, returns, taxes, shared invoices, dates, permissions, and report consistency. |
-| `test_employee_pay.py` | Optional/invalid pay settings, user creation, certificate date ranges, crew permissions/duplicates/history, multi-site assignments, and validation before accounting side effects. |
+| `test_employee_pay.py` | Optional/invalid pay settings, user creation, certificate date ranges/order/identity, crew permissions/duplicates/history, multi-site assignments, and validation before accounting side effects. |
 | `test_material_purchase.py` | Buyer validation, payments, accounts, permissions, duplicate requests, and history. |
 | `test_units.py` | Referenced-unit protection, backup failures, reversal journal, and completed cleanup. |
 | `test_printing.py` | Print defaults, logos, permissions, and shared data helpers. |
+| `test_expiry_alerts.py` | Inclusive timing boundaries, renewal/retry identities, manager permissions, opt-outs, escaping and failed email rollback. Includes rollback-only native date-query, notification-privacy and restricted-manager checks. |
 | `test_translations.py` | Coverage, matching translation keys, placeholders, and integrity. |
 | `test_site_payments.py`, `test_site_payments.cjs` | Amount/precision, FIFO, balance, permission/reference guards, request replay, rollback and browser retry/route behavior. |
 | `test_site_labor.py`, `test_site_labor_native.py` | Exact allocation, manager privacy, saved dimensions, multi-site salary, native ledger/cancellation/amendment and adjustment-only project permissions. Native fixtures roll back. |
 | `test_site_payments_native.py` | Native salary/GL/advance integration, partial and advance-only settlements, carry-forward, cancellation and failed-posting atomicity. Requires an initialized site; fixtures roll back. |
+| `test_employee_certificates.cjs` | Stable expiry ordering, expired/blank dates, date edits, row identity/no dirty flag, merged four-column overview, safe escaping, blue/red boundaries, intermediate colours, singular/overdue/today text and empty state. |
 | `test_branding.cjs` | Theme, favicon, sidebar translations, and print-route branding. |
 | `test_project_types.cjs` | Project form's construction-type filter and selection-only picker. |
 | `test_splash.py` | Server-rendered Construction splash on workspace and scoped routes; preserves other routes and background contexts. |
@@ -625,6 +628,59 @@ excluded from labor totals; legacy accrual retains its original company-cost pat
 payroll metadata and workspace/report synchronization, print-format refresh, and cache clear; no broad
 migration, financial posting or new account mappings are needed. Read-only local inventory before
 implementation found zero site Salary Slips.
+
+## Employee document expiry (Task 8)
+
+`setup_employee_pay` groups Document Expiry and Worker Certificates in a dedicated **Certificates**
+tab before Dashboard. A read-only HTML overview precedes the collapsed editing sections,
+showing Name (the employee), Certificate, End Date and Days Left across configured identity,
+residency and safety dates plus worker certificate rows. Dates are sorted together; absent dates
+are omitted. Display values are escaped, date formatting follows the user, and calendar days
+follow site time to agree with the reminder scheduler. Days Left is computed on refresh/edits,
+never persisted: blue (#2563eb) at 30+ days, interpolating in RGB toward red (#dc2626) at zero;
+overdue stays red. Text also distinguishes expiry today and overdue, with a focusable scroll
+region on mobile and native table light/dark styling. The saved field-order Property Setter explicitly moves the complete group
+because an existing field-order override takes precedence over changed `insert_after` values.
+Other Employee fields retain their relative order. Document Expiry remains collapsible.
+Three optional Date fields store `custom_id_document_expiry`,
+`custom_residency_permit_expiry` and `custom_safety_document_expiry`; all use No Copy and have no
+default/backfill. Native Date validation and Employee permissions apply. Existing native passport
+fields and all employee/certificate data are retained. Certificates keep their existing required
+name/issue/expiry and parent date-range validation; no duplicate certificate dates are introduced.
+Certificate rows display earliest expiry first,
+including expired history, and blanks last while editing. Stable sorting preserves ties and row
+identities. The form sorts on opening/date changes without marking an unchanged form dirty; parent
+validation saves the same order and consecutive indices for form/API/import requests. Existing
+records are not rewritten in bulk; saved ordering takes effect on their next authorized save.
+
+`expiry_alerts.send_expiry_reminders` runs at 09:00 in site time. It selects dates from today through
+30 days ahead, including certificates, and rechecks active Employee status. This sends at the
+30-day boundary and catches up newly entered dates or missed jobs up to and including expiry day;
+already-expired history is skipped. Recipients are enabled Administrator/HR Manager/System Manager
+users with notifications enabled and both read/write permission on that Employee. No employee
+recipient flow, dashboard widget, document number, upload or statutory compliance workflow is added.
+
+Each Notification Log is private to its recipient, references its Employee, and uses an escaped,
+localized subject/body. Certificate names remain user data. A deterministic hash of recipient,
+Employee, source field/certificate row and expiry date identifies the log. The recipient User row
+lock serializes concurrent runs before checking/inserting the identity, while a locking log lookup
+sees another run's committed result. MariaDB snapshot conflicts retry the whole dedicated job
+transaction up to three times; a discarded transaction cannot use its old savepoint. A changed
+expiry receives a new reminder; unchanged dates do
+not send daily repeats. Native 180-day log retention exceeds the entire 30-day reminder window.
+Manually deleting a log while its date is still in the window permits that reminder to be recreated.
+
+Desk Alert and explicit delayed email queue creation share a savepoint; the Alert type does not
+also auto-email. Email follows the recipient's notification preference and needs a configured
+outgoing Email Account. Queue failure rolls back that reminder, logs an error, and allows retry;
+SMTP happens separately through native workers. Scheduler retries use
+`construction_core.expiry_alerts.send_expiry_reminders`. No mail account or saved user preference
+is changed by setup.
+
+For an existing site, run `construction_core.setup.setup_employee_pay`, synchronize jobs with
+`frappe.core.doctype.scheduled_job_type.scheduled_job_type.sync_jobs`, clear cache and reload.
+Do not run the reminder job as a rollout check against real recipients; use isolated fixtures and
+mocked mail. The test module supports site-independent tests and rollback-only native checks.
 
 ## Change history
 
@@ -1295,3 +1351,124 @@ Append future entries using the same fields, recording actual checks and rollout
   financial records were rewritten/backfilled; legacy snapshots warn and retain company-cost accrual.
   Reports scan permitted company snapshots; add an index if history volume justifies it. Reload open
   forms. Tasks 7–8, real bank transfers and SMTP delivery remain outside this change.
+
+### 2026-10-27 — Complete Task 8 employee document expiry alerts
+
+- **Files:** `construction_core/setup.py`, `construction_core/hooks.py`, new
+  `construction_core/expiry_alerts.py`, `construction_core/tests/test_expiry_alerts.py`,
+  `construction_core/translations/{en,it,ar}.csv`, `EMPLOYEE_PAY_TASKS.md`, `README.md`,
+  `DOCUMENTATION.md`, `docs/CLIENT_GUIDE.html`, `docs/CLIENT_GUIDE.pdf`.
+- **Change and reason:** Added three optional No Copy expiry dates in a collapsible Employee
+  Overview section and reused existing certificate dates. Registered a private manager reminder
+  job at 09:00 site time. The inclusive 30-day window handles on-time, late-entry and missed-run
+  reminders without historical expired-document spam. Employee read/write permissions, enabled
+  manager roles and notification preferences control delivery. Stable source/date identities and
+  User row locks prevent repeated/concurrent notices. A native concurrency check exposed MariaDB
+  snapshot conflicts; bounded whole-transaction retries recover without using discarded savepoints.
+- **Behavior:** One reminder per recipient/Employee/document/date, localized and escaped, with an
+  Employee link. Renewed dates can remind again. Active employees only; no daily-screen widgets,
+  document numbers, uploads, duplicate certificate fields or existing-data backfills. Native Desk
+  Alert and explicit delayed email queue creation share a savepoint; failed queues remain retryable.
+  All three UI catalogs and current operating/client guides describe the available feature.
+- **Validation:** Site-independent discovery passed (230 tests, eight native tests skipped),
+  including required translation coverage. Two native expiry tests passed using an initialized
+  local site with rollback-only employee/user/notification fixtures and mocked mail. Verified real
+  due-date queries, first/last-day and expired/outside boundaries, certificate reuse, renewal and
+  repeated delivery, restricted-manager access, employee denial to manager Notification Logs,
+  email opt-outs, queue rollback and bounded snapshot retries. Two simultaneous database connections
+  produced exactly four unique reminders and four mocked email calls for four due fixture documents.
+  Repeated targeted setup preserved all existing Employee/certificate values and field order;
+  optional Date/No Copy metadata and the registered cron job were verified. Real browser checks
+  passed in EN/IT/AR with the section collapsed by default, readable translated date fields and
+  Arabic mobile RTL; no uncaught runtime errors. Client PDF regenerated and inspected at 15 A4
+  pages, including the revised employee instructions. Whitespace checks passed with the existing
+  CSV CRLF convention (`git -c core.whitespace=cr-at-eol diff --check`).
+- **Rollout and limits:** Targeted `setup_employee_pay`, scheduler job synchronization and cache
+  refresh applied locally to `impresamalek.localhost`; repeatability checked. Native fixtures rolled
+  back; committed concurrency/browser fixtures, exact notifications and session removed. The site's
+  persistent disabled Bench test setting was retained: native verification used an initialized-site
+  unittest runner instead of enabling `bench run-tests`. No existing employee values, saved user
+  language preferences or accounting mappings changed. No outgoing Email Account is configured;
+  configure it or opt out of notification email for Desk-only reminders. SMTP and actual scheduled
+  dispatch were not tested, and no test email was sent. Scheduler/workers must be running. Manual
+  deletion of a reminder during its 30-day window allows recreation. Task 7 remains pending.
+
+### 2026-10-27 — Group and sort Employee certificates
+
+- **Files:** `construction_core/setup.py`, `construction_core/overrides/employee.py`,
+  `construction_core/public/js/employee.js`, `construction_core/tests/test_employee_pay.py`, new
+  `construction_core/tests/test_employee_certificates.cjs`, the three translation catalogs,
+  `README.md`, `EMPLOYEE_PAY_TASKS.md`, `DOCUMENTATION.md`, `docs/CLIENT_GUIDE.{html,pdf}`.
+- **Change and reason:** Grouped the existing document expiry dates and Worker Certificates into
+  one Certificates tab before Dashboard. Explicitly moved the complete group in the existing
+  field-order Property Setter so upgrades cannot leave fields behind in Overview. Certificate
+  rows sort by expiry ascending (expired first; blanks last while editing), stably for equal dates.
+  Form opening and date edits update the grid; native Employee validation persists matching order
+  and consecutive row indices for normal/API/import saves. Existing date-range/required-field
+  validation remains in force. Row identities and dates retain the existing reminder keys.
+- **Behavior:** No duplicate fields or bulk business-data rewrite; old records sort on opening
+  without marking the form dirty and persist the order on their next save. Reminders still use
+  the existing private manager flow. Updated EN/IT/AR help, operating paths and client HTML/PDF.
+- **Validation:** Python discovery passed (231 tests; eight site-dependent tests skipped).
+  The required translation integrity check and new Node sorting test passed, covering expired,
+  future, equal and blank dates, stable identities, immediate date changes and no dirty flag on
+  opening. Two native expiry/privacy/queue-rollback tests passed with mocked email and fixtures
+  rolled back. Targeted setup repeated without changing existing Employee/certificate values;
+  native metadata confirmed a contiguous tab group before Dashboard, and native save/reload
+  confirmed expiry ordering. Browser checks passed in EN/IT/AR, including the new tab,
+  historical unsorted rows, immediate date edits, saved order, stable identities, clean initial
+  form state and Arabic mobile RTL, with no runtime exceptions. Changed JavaScript syntax and whitespace checks passed, honoring
+  the existing CSV CRLF convention. Client PDF regenerated at 15 A4 pages.
+- **Rollout and limits:** Targeted Employee setup and cache refresh applied to
+  `impresamalek.localhost`. Temporary browser employee/certificates/user/session removed; native
+  reminder fixtures rolled back. No historical row backfill or change to reminder timing/delivery.
+  SMTP delivery was not tested; Gmail activation still requires its owner's App Password.
+
+### 2026-10-27 — Prepare the requested Gmail sender
+
+- **Files/configuration:** Local native Email Account only; this history records the configuration
+  change without storing its address or any credentials in the repository.
+- **Change and behavior:** Created the requested sender using the native GMail service and Basic
+  authentication with Gmail App Passwords. Prepared `smtp.gmail.com:587` with TLS, SMTP
+  authentication and the account's own sender address. Incoming mail, outgoing sending and default
+  outgoing remain disabled; Awaiting password is enabled until the owner enters the App Password
+  directly in Frappe, clears that flag, enables outgoing/default outgoing and saves.
+- **Validation:** Verified the saved non-secret settings through native document validation and
+  reload. Current Google SMTP documentation and App Password requirements checked using Context7
+  and Google Help. No password retrieved, stored in source, logged or requested through chat.
+- **Rollout and limits:** Account prepared locally. No SMTP authentication or message delivery
+  test was possible without authorization credentials; no test email was sent. Existing accounts,
+  passwords and user notification preferences were not changed.
+
+### 2026-10-27 — Show certificate expiry days and blue-to-red status
+
+- **Files:** `construction_core/setup.py`, `construction_core/public/js/employee.js`,
+  `construction_core/tests/test_employee_certificates.cjs`, all three translation catalogs,
+  `README.md`, `EMPLOYEE_PAY_TASKS.md`, `DOCUMENTATION.md`, `docs/CLIENT_GUIDE.{html,pdf}`.
+- **Change and reason:** Added a read-only HTML overview in Employee → Certificates with Name
+  (the employee), Certificate, End Date and Days Left. It merges configured identity/residency/
+  safety dates and worker certificates and sorts all dates together, earliest first. Days Left
+  uses native site-calendar date differences and is calculated on form refresh/date/name changes
+  and certificate removal; no stale count is stored. Native entry controls remain below in
+  collapsed Document Expiry/Worker Certificates sections.
+- **Behavior:** White-text badges are blue at 30+ days and interpolate through purple to red at
+  expiry; expired items stay red. Today and overdue dates have explicit translated text, including
+  singular-day wording. Labels and empty state are current in EN/IT/AR. Business names are escaped
+  rather than translated, dates use native display formatting, and an accessible focusable region
+  allows horizontal scrolling on small screens. Blank dates are omitted. Reminder identities,
+  permissions, dispatch rules and stored financial/employee data are unchanged.
+- **Validation:** Translation integrity and Employee tests passed (17 tests); both JavaScript
+  tests passed when executed directly with Node. Tests cover merged chronological rows, safe
+  escaping, empty/unconfigured dates, red overdue/today, intermediate 15-day colour, blue 30/31-day
+  boundaries, live date changes and singular text, plus existing stable sorting/row identities.
+  Repeated native setup preserved existing Employee/certificate values and confirmed the new HTML
+  field inside the contiguous Certificates group and collapsible editors. Real browser checks
+  passed for all four headings, six merged fixture rows, stable identities, date edits/save,
+  colours and white foreground, clean initial form state, EN/IT/AR, Arabic mobile RTL and dark mode,
+  with no runtime exceptions. JavaScript syntax and whitespace checks passed (existing CSV CRLF
+  convention retained). Updated client PDF was regenerated at 15 A4 pages and visually reviewed.
+- **Rollout and limits:** Targeted Employee setup and cache refresh applied to
+  `impresamalek.localhost`. Temporary employee/certificates/user/browser session removed; no
+  historical business rows rewritten. Counts update on form refresh or editing, rather than a
+  background timer. No notification/email changes or SMTP tests; Gmail activation was explicitly
+  deferred by the user and the prepared account remains disabled pending its App Password.
