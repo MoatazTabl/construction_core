@@ -22,7 +22,7 @@ It records the next task, agreed behavior, and completion notes; unchecked featu
 implemented. QR attendance, planned shifts, workday approval, and employee My Work are available.
 Native HRMS Salary Slips calculate earnings from approved work. Pay Employees records salary
 payments and advances through native accounting. Finalized salary supplies private project labor costs;
-private employee-document expiry reminders are available. Employee statements remain in the backlog.
+private employee-document expiry reminders and branded internal employee statements are available.
 
 ### Installation
 
@@ -270,6 +270,23 @@ automatic repeats and unreconciliation cannot bypass the controlled workflow for
 **My Work → Pay** shows the employee's own site salary paid, advances applied, remaining salary balance and
 available salary advances. Ordinary HRMS payslips remain visible without a tracked payment claim. No
 historical earnings, payments or expense advances are imported into this flow automatically.
+
+### Internal employee statements
+
+For a finalized site salary, select **Internal Employee Statement** from **Pay Employees**, the
+**Salary Slip**, or an expanded payslip in **My Work → Pay**. The branded statement shows the saved
+base pay, overtime, adjustment credits/deductions, late deduction, net earned, advances applied,
+salary paid and remaining balance. It uses the current English, Italian or Arabic interface language;
+native Salary Slip print preview also offers the format and a Language selector. Print or save as PDF.
+
+Statements are explicitly **for internal use**, not official Italian payslips. Earnings belong to
+the displayed salary period; payments and applied advances reflect currently recorded site salary
+transactions at printing, including reversals. Unused advances are not deducted from salary.
+Both native Salary Slip read and print permissions are required. Employees can print their own
+submitted site salary only; managers retain company, employee and project restrictions. Draft,
+cancelled and ordinary HRMS slips cannot use this format. Private review notes, bank references and
+account details are omitted. Printing creates no salary or accounting entry and retains the ordinary
+HRMS default print format.
 
 ### Project labor costs
 

@@ -2,10 +2,10 @@
 
 Last updated: 2026-10-27
 
-**Next task: Task 7 — Employee statements.**
+**Next task: None — Tasks 1–8 are implemented.**
 
-Status: Tasks 1–6 and 8 implemented and applied locally; Task 7 remains pending. Daily/payroll/expiry email
-delivery requires an outgoing Email Account on the local site.
+Status: Tasks 1–8 implemented and applied locally. Daily/payroll/expiry email delivery requires an
+enabled outgoing Email Account and running scheduler/workers; mail activation is separate from Task 7.
 Complete one task at a time. Do not implement the entire list in one change.
 
 ## Agreed scope
@@ -154,10 +154,15 @@ Complete one task at a time. Do not implement the entire list in one change.
     are available. Labor is recognized at salary period end once finalized, independently of posting
     or payment. Legacy salary is not backfilled. Tasks 7–8 remain pending.
 
-- [ ] **Task 7 — Employee statements**
+- [x] **Task 7 — Employee statements**
   - Reuse company branding for English, Italian, and Arabic statements showing base pay,
     overtime, late deductions, adjustments, advances applied, payments, and remaining balance.
   - Label them as internal statements. Check printed totals, permissions, and Arabic layout.
+  - Implemented as an optional native Salary Slip print format linked from Pay Employees,
+    submitted site Salary Slip and own My Work payslip. Company branding, EN/IT/AR, persisted
+    components, current settlement totals, saved precision and explicit internal-use notices are
+    included. Native read/print gates and manager record restrictions apply; Arabic RTL and
+    one-page A4 native PDFs were verified. Ordinary HRMS print defaults are retained.
 
 - [x] **Task 8 — Expiry alerts**
   - Worker certificate name/issue/expiry capture is available in the Employee Certificates tab; reminder dates
@@ -362,3 +367,20 @@ checklist above is authoritative; expiry alerts moved from Task 6 to Task 8.
   and guides; targeted local setup/cache applied. Seventeen Python checks, two JS tests and
   EN/IT/AR/mobile/dark browser checks passed. Temporary fixtures removed. Reminder logic is
   unchanged; Gmail activation is deferred at the user's request. Task 7 remains next.
+
+- **2026-10-27 — Task 7 completed:** Added the optional branded Internal Employee Statement for
+  each submitted site Salary Slip, with links from Pay Employees, Salary Slip and own My Work.
+  Statements show saved base/overtime/adjustment/late components, net earned, advances applied,
+  payments and remaining balance as of printing. Persisted-document reload prevents client JSON
+  from supplying salary values; native read and print permissions, employee ownership and manager
+  record restrictions apply. All 236 site-independent Python tests passed (10 native skips),
+  including translation coverage; two rollback-only native statement tests passed. Three relevant
+  JavaScript suites, changed-script syntax and whitespace checks passed. EN/IT/AR browser and
+  native PDF checks passed, including one-page A4 output, Arabic RTL, isolated amounts, escaped
+  mixed employee names, own My Work/mobile access, keyboard focus and unauthorized direct URLs.
+  Reversal restores printed balances. Targeted print setup/cache refresh applied locally and
+  repeated without changing salary defaults or business counts. Browser fixtures, their sessions,
+  audit rows and generated Employee permission were removed; native fixtures rolled back. Updated
+  README/developer guide and regenerated the client PDF at 15 A4 pages. No real salary/accounting
+  records or email delivery were created. Tasks 1–8 are complete; real bank transfers, SMTP and
+  official statutory payslips remain outside the implemented flow.

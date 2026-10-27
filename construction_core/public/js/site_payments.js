@@ -133,6 +133,10 @@ window.construction_payments = {
                 if (!row.accrued) button(__("Post earnings"), () => this.accrue(row, load));
                 if (row.accrued && row.balance > 0) button(__("Record salary payment"), () => this.payment(row, load));
                 button(__("Salary accounting history"), () => this.history(row.employee, load));
+                $('<a class="btn btn-default btn-sm mb-2" target="_blank" rel="noopener noreferrer"></a>')
+                    .text(__("Internal Employee Statement")).attr("href", "/printview?" + new URLSearchParams({
+                        doctype: "Salary Slip", name: row.salary_slip, format: "Internal Employee Statement",
+                        no_letterhead: 1, _lang: frappe.boot.lang})).appendTo(card);
             });
             const paging = $('<div class="d-flex justify-content-between"></div>').appendTo(output);
             $('<button class="btn btn-default" type="button"></button>').text(__("Previous")).prop("disabled", !start).appendTo(paging).on("click", () => { start = Math.max(0, start - 20); load(); });

@@ -5,6 +5,11 @@ frappe.ui.form.on("Salary Slip", {
         frm.page.clear_primary_action();
         frm.page.clear_secondary_action();
         for (const table of ["earnings", "deductions", "custom_site_workdays"]) frm.set_df_property(table, "read_only", 1);
+        if (frm.doc.docstatus === 1 && frm.has_perm("print")) frm.add_custom_button(__("Internal Employee Statement"), () => {
+            const query = new URLSearchParams({doctype: "Salary Slip", name: frm.doc.name,
+                format: "Internal Employee Statement", no_letterhead: 1, _lang: frappe.boot.lang});
+            window.open("/printview?" + query, "_blank", "noopener,noreferrer");
+        });
         if (!frappe.user.has_role(["HR Manager", "System Manager"])) return;
         frappe.require("/assets/construction_core/js/site_payroll.js").then(() => {
             if (frm.doc.custom_site_snapshot) frm.fields_dict.custom_site_calculation_details.$wrapper.html(

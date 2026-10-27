@@ -114,6 +114,7 @@ def get_payslip(name):
         from construction_core.site_payments import salary_balance
         balance = salary_balance(slip)
         result["site_payment"] = {field: balance[field] for field in ("salary_paid", "advances_applied", "balance")}
+        result["can_print_statement"] = frappe.has_permission("Salary Slip", "print", doc=slip)
         # Only calculation evidence is public; reviewer notes, flags and source hashes stay private.
         from construction_core.site_payroll import WORKDAY_FIELDS
         result["site_calculation"] = {

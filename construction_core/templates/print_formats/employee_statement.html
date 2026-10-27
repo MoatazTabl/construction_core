@@ -1,0 +1,42 @@
+{% set p = construction_print_context(doc) %}
+{% macro money(value) -%}<bdi dir="ltr">{{ frappe.utils.fmt_money(value, precision=p.precision, currency=p.currency)|e }}</bdi>{%- endmacro %}
+{% macro line(label, value, key, kind="") -%}<tr class="{{ kind }}" data-total="{{ key }}"><td>{{ label|e }}</td><td class="numeric">{{ money(value) }}</td></tr>{%- endmacro %}
+<style>{% include "templates/print_formats/construction.css" %}
+    .employee-statement { text-align: start; }
+    .employee-statement .totals { width: 100%; }
+    .employee-statement .totals td:first-child { width: 65%; }
+    .employee-statement bdi { unicode-bidi: isolate; overflow-wrap: anywhere; }
+    .employee-statement .internal-notice { font-weight: bold; color: #73572f; }
+</style>
+<div class="construction-print employee-statement">
+    <table class="brand-header"><tr>
+        <td style="width:82px"><img class="brand-logo" src="{{ p.logo|e }}" alt="{{ p.company|e }}"></td>
+        <td><div class="brand-name">{{ p.company|e }}</div>
+            <div class="brand-contact">{% if p.tax_id %}{{ _("Tax ID") }}: <bdi>{{ p.tax_id|e }}</bdi>{% endif %}</div>
+            <div class="brand-contact"><bdi>{{ (p.phone or "")|e }}</bdi>{% if p.phone and p.email %} · {% endif %}<bdi>{{ (p.email or "")|e }}</bdi>{% if p.website %} · <bdi>{{ p.website|e }}</bdi>{% endif %}</div>
+        </td>
+    </tr></table>
+    <h1 class="document-title">{{ p.title|e }}</h1>
+    <p class="internal-notice">{{ _("For internal use only. This is not an official Italian payslip.") }}</p>
+    <div class="document-number"><bdi>{{ p.name|e }}</bdi></div>
+    <table class="details">
+        <tr><td><span class="print-label">{{ _("Employee Name") }}</span><span class="value"><bdi>{{ p.employee_name|e }}</bdi></span></td>
+            <td><span class="print-label">{{ _("Employee") }}</span><span class="value"><bdi>{{ p.employee|e }}</bdi></span></td></tr>
+        <tr><td><span class="print-label">{{ _("From Date") }}</span><bdi>{{ frappe.utils.format_date(p.start_date) }}</bdi></td>
+            <td><span class="print-label">{{ _("To Date") }}</span><bdi>{{ frappe.utils.format_date(p.end_date) }}</bdi></td></tr>
+    </table>
+    <table class="totals">
+        {{ line(_("Site Base Pay"), p.base, "base") }}
+        {{ line(_("Site Overtime"), p.overtime, "overtime") }}
+        {{ line(_("Site Adjustment Credit"), p.credits, "credits") }}
+        {{ line(_("Site Late Deduction"), -p.late, "late") }}
+        {{ line(_("Site Adjustment Deduction"), -p.deductions, "deductions") }}
+        {{ line(_("Net earned"), p.net_earned, "net_earned", "grand") }}
+        {{ line(_("Advances applied"), p.advances_applied, "advances_applied") }}
+        {{ line(_("Salary paid"), p.salary_paid, "salary_paid") }}
+        {{ line(_("Remaining salary balance"), p.balance, "balance", "grand") }}
+    </table>
+    <p class="muted">{{ _("Remaining salary balance = net earned - advances applied - salary paid.") }}</p>
+    <p class="muted">{{ _("Payment totals reflect recorded site salary transactions when this statement is printed.") }}</p>
+    <p class="muted">{{ _("Prepared On") }}: <bdi>{{ frappe.utils.format_datetime(frappe.utils.now_datetime()) }}</bdi></p>
+</div>

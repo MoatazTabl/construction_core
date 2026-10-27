@@ -62,6 +62,13 @@ frappe.ready(() => {
                 loaded = true;
                 try {
                     const full = await api("get_payslip", {name: slip.name});
+                    if (full.can_print_statement) {
+                        const statement = node("a", __("Internal Employee Statement"));
+                        statement.href = "/printview?" + new URLSearchParams({doctype: "Salary Slip", name: slip.name,
+                            format: "Internal Employee Statement", no_letterhead: 1, _lang: document.documentElement.lang || "en"});
+                        statement.target = "_blank"; statement.rel = "noopener noreferrer";
+                        detail.append(statement);
+                    }
                     if (full.site_payment) list(detail, [[__("Salary paid"), money(full.site_payment.salary_paid, slip.currency)],
                         [__("Advances applied"), money(full.site_payment.advances_applied, slip.currency)],
                         [__("Remaining salary balance"), money(full.site_payment.balance, slip.currency)]]);

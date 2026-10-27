@@ -61,10 +61,12 @@ class TestConstructionPrinting(TestCase):
     @patch.object(printing, "make_property_setter")
     @patch("frappe.get_doc")
     @patch("frappe.db", Mock())
-    def test_installation_updates_only_the_five_construction_format_defaults(self, get_doc, setter):
+    def test_installation_keeps_salary_statement_optional_and_existing_five_defaults(self, get_doc, setter):
         printing.setup_construction_print_formats()
-        self.assertEqual(get_doc.return_value.save.call_count, 5)
+        self.assertEqual(get_doc.return_value.save.call_count, 6)
         self.assertEqual(setter.call_count, 5)
         for doctype, name in printing.PRINT_FORMATS.items():
+            if doctype == "Salary Slip":
+                continue
             setter.assert_any_call(doctype, None, "default_print_format", name, "Data", for_doctype=True,
                                    validate_fields_for_doctype=False)

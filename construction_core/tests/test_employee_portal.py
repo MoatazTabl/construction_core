@@ -93,10 +93,14 @@ class TestEmployeePortal(TestCase):
             custom_site_workdays=[frappe._dict(review="INTERNAL-REVIEW", work_date="2026-09-15", regular_seconds=28800,
                 arrival="2026-09-15 08:25:00", allowance_minutes=15, late_minutes=10, late_deduction=2, attendance_reason="PRIVATE")])
         frappe.get_doc.side_effect = lambda doctype, name, **kwargs: self.employee if doctype == "Employee" else slip
-        with patch("construction_core.site_payments.salary_balance", return_value={"salary_paid": 20, "advances_applied": 30, "balance": 50}):
+        with (
+            patch("construction_core.site_payments.salary_balance", return_value={"salary_paid": 20, "advances_applied": 30, "balance": 50}),
+            patch("frappe.has_permission", return_value=False),
+        ):
             result = portal.get_payslip("SLIP")
         self.assertEqual(result["site_calculation"]["workdays"][0]["late_deduction"], 2)
         self.assertEqual(result["site_payment"], {"salary_paid": 20, "advances_applied": 30, "balance": 50})
+        self.assertFalse(result["can_print_statement"])
         self.assertNotIn("PRIVATE", str(result))
         self.assertNotIn("INTERNAL-REVIEW", str(result))
 

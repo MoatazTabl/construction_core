@@ -27,3 +27,29 @@ test("opening payroll omits missing date/frequency rather than routing literal u
     window.construction_payroll.open("EMP-1");
     assert.equal(JSON.stringify(frappe.route_options), JSON.stringify({employee: "EMP-1"}));
 });
+
+test("statement action requires finalized salary and print permission and encodes the native print URL", () => {
+    let refresh, action, opened;
+    const frappe = {boot: {lang: "ar"}, user: {has_role: () => false},
+        ui: {form: {on: (_doctype, handlers) => { refresh = handlers.refresh; }}}};
+    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../public/js/site_salary_slip.js"), "utf8"), {
+        frappe, URLSearchParams, __: value => value,
+        window: {open: (...args) => { opened = args; }},
+    });
+    const frm = {doc: {name: "SS /?&", custom_site_payroll: 1, docstatus: 1}, disable_save() {},
+        page: {clear_primary_action() {}, clear_secondary_action() {}}, set_df_property() {},
+        has_perm: () => true, add_custom_button: (_label, handler) => { action = handler; }};
+    refresh(frm);
+    action();
+    const url = new URL(opened[0], "http://localhost");
+    assert.equal(url.pathname, "/printview");
+    assert.equal(url.searchParams.get("name"), frm.doc.name);
+    assert.equal(url.searchParams.get("format"), "Internal Employee Statement");
+    assert.equal(url.searchParams.get("_lang"), "ar");
+    assert.equal(opened[2], "noopener,noreferrer");
+    for (const status of [0, 2]) {
+        action = undefined; frm.doc.docstatus = status; refresh(frm); assert.equal(action, undefined);
+    }
+    action = undefined; frm.doc.docstatus = 1; frm.has_perm = () => false;
+    refresh(frm); assert.equal(action, undefined);
+});

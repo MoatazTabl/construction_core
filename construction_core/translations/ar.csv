@@ -287,6 +287,7 @@ Finalized net earnings,صافي الأجر المعتمد
 Finalized site salary,راتب الموقع المعتمد نهائياً
 Finishing,تشطيبات
 First Name,الاسم الأول
+For internal use only. This is not an official Italian payslip.,للاستخدام الداخلي فقط. هذا المستند ليس قسيمة راتب إيطالية رسمية.
 From Date,من تاريخ
 From Date cannot be after To Date.,لا يمكن أن يكون تاريخ البداية بعد تاريخ النهاية.
 Full Expense Report,تقرير المصروفات الكامل
@@ -312,6 +313,8 @@ ID Document,مستند الهوية
 ID Document Expiry,انتهاء صلاحية مستند الهوية
 "If this email is already registered, please sign in with your password. Otherwise, your account has been created.",إذا كان هذا البريد مسجلاً بالفعل، يُرجى تسجيل الدخول بكلمة المرور. وإلا، فقد تم إنشاء حسابك.
 Inside attendance area,داخل نطاق الحضور للموقع
+Internal Employee Statement,كشف حساب داخلي للموظف
+Internal statements require a submitted site Salary Slip.,تتطلب الكشوف الداخلية مسير راتب موقع معتمدًا.
 Invalid attendance action. Refresh and try again.,إجراء الحضور غير صالح. حدّث الصفحة وأعد المحاولة.
 Invalid payroll request. Refresh and try again.,طلب راتب غير صالح. حدّث الصفحة وحاول مجددًا.
 Invoice / Payment History,الفاتورة / سجل المدفوعات
@@ -482,6 +485,7 @@ Payment date must be between the purchase date and today.,يجب أن يكون �
 Payment exceeds the latest amount due. Reload the invoice and try again.,تتجاوز الدفعة أحدث مبلغ مستحق. أعد تحميل الفاتورة وحاول مرة أخرى.
 Payment history could not be loaded.,تعذر تحميل سجل المدفوعات.
 Payment recorded: {0},تم تسجيل الدفعة: {0}
+Payment totals reflect recorded site salary transactions when this statement is printed.,تعكس إجماليات المدفوعات معاملات رواتب المواقع المسجلة وقت طباعة هذا الكشف.
 Payment with invoice,دفعة مسجلة مع الفاتورة
 Payments,المدفوعات
 Payments & History,المدفوعات والسجل
@@ -583,6 +587,7 @@ Reimbursed Amount,المبلغ المعوض
 Remaining Balance,الرصيد المتبقي
 Remaining Budget,الميزانية المتبقية
 Remaining salary balance,رصيد الراتب المتبقي
+Remaining salary balance = net earned - advances applied - salary paid.,رصيد الراتب المتبقي = صافي المستحقات - السلف المخصومة - الراتب المدفوع.
 Remaining to Pay,المتبقي للدفع
 Renewal / Renovation,تجديد / ترميم
 Reopen workday,إعادة فتح يوم العمل

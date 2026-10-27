@@ -69,7 +69,7 @@ Paths in the next table are relative to the repository root, `apps/construction_
 | `docs/CLIENT_GUIDE.html` | Self-contained English client showcase and operating guide, with navigation, workflow instructions, fictional examples, demo runbook and current limits. No scripts, external assets or site data. |
 | `docs/CLIENT_GUIDE.pdf` | Shareable A4 export of the client guide. Regenerate after editing the HTML; use background graphics and disable browser headers/footers. Check pagination, links and text against the source. |
 | `DOCUMENTATION.md` | This guide and the maintained change history. |
-| `EMPLOYEE_PAY_TASKS.md` | Ordered employee-pay checklist, agreed rules, next task, and completion notes. Tasks 1–6 and 8 are implemented; Task 7 employee statements remain planned. |
+| `EMPLOYEE_PAY_TASKS.md` | Ordered employee-pay checklist, agreed rules, completion notes and remaining operational limits. Tasks 1–8 are implemented. |
 | `AGENTS.md` | Instructions for agents editing this app; guidance rather than an automated enforcement mechanism. |
 | `pyproject.toml` | Python package metadata, version requirement, build backend, and lint/format settings. |
 | `.editorconfig` | Editor whitespace and formatting defaults. |
@@ -89,7 +89,7 @@ All remaining source paths are relative to `apps/construction_core/construction_
 | `hooks.py` | Connects scripts, styles, document events, setup functions, and print helpers to Frappe. | When and where custom code runs; invalid paths can break loading or document actions. |
 | `setup.py` | Creates custom fields including optional Employee Site Pay, Document Expiry and Worker Certificates, seeds translated construction project types, simplifies forms, and invokes other setup functions. | Database-backed configuration applied on installation and migration. |
 | `purchase_invoice_setup.py` | Defines material-purchase sections, buyer fields, payment-history area, and item-column visibility. | Purchase Invoice and item form structure when setup runs. |
-| `printing.py` | Registers five default print formats and prepares company branding and document data. | Print setup, default formats, and data supplied to templates. |
+| `printing.py` | Registers five default construction formats plus an optional internal Salary Slip statement; prepares branding and authorized persisted data. | Print setup, permission checks and template data; native salary print default is retained. |
 | `attendance_setup.py` | Installs Project map/radius and private QR definitions; invoked during app setup. | Metadata/schema only; existing records are not backfilled. |
 | `site_qr.py` | Validates one site point, creates/rotates private QR credentials, and renders A4/PDF/SVG posters. | Poster access checks Project read/print; rotation also requires manager/write access. |
 | `attendance_reviews.py` | Derives whole workdays, allocates eight regular hours, snapshots approval, and invalidates reviews on source changes. | Manager approval/correction APIs, review permissions, and history protection. |
@@ -286,6 +286,7 @@ General Attendance. The Employee form retains its standard permissions. General 
 | File | Responsibility and edit effects |
 | --- | --- |
 | `print_formats/construction_document.html` | Shared Jinja template for Project, Purchase Invoice, Purchase Order, Payment Entry, and Expense Claim. Changes affect those printed layouts. |
+| `print_formats/employee_statement.html` | Internal employee statement from persisted finalized salary components and live settlement totals, with company branding, EN/IT/AR labels and isolated bidirectional amounts. |
 | `print_formats/construction.css` | Shared print fonts, spacing, tables, totals, and branding. |
 | `pages/__init__.py` | Empty placeholder; no custom page implementation currently lives here. |
 
@@ -315,6 +316,7 @@ editing an already-completed patch does not automatically rerun it.
 | `test_material_purchase.py` | Buyer validation, payments, accounts, permissions, duplicate requests, and history. |
 | `test_units.py` | Referenced-unit protection, backup failures, reversal journal, and completed cleanup. |
 | `test_printing.py` | Print defaults, logos, permissions, and shared data helpers. |
+| `test_employee_statements.py` | Persisted-only print data, exact component totals, read/print gates and finalized-only scope; rollback-only native translated print, payment reversal and own/restricted/guest access checks. |
 | `test_expiry_alerts.py` | Inclusive timing boundaries, renewal/retry identities, manager permissions, opt-outs, escaping and failed email rollback. Includes rollback-only native date-query, notification-privacy and restricted-manager checks. |
 | `test_translations.py` | Coverage, matching translation keys, placeholders, and integrity. |
 | `test_site_payments.py`, `test_site_payments.cjs` | Amount/precision, FIFO, balance, permission/reference guards, request replay, rollback and browser retry/route behavior. |
@@ -530,6 +532,32 @@ My Work reuses submitted Salary Slips and adds safe saved workday/calculation de
 ownership filters. It does not combine a second earnings ledger, expose manager notes/internal flags,
 claim payment from salary submission alone. Task 5 adds separately derived payment/balance totals.
 All new labels/messages are kept in en/it/ar CSV.
+
+## Internal employee statements (Task 7)
+
+The optional `Internal Employee Statement` Print Format is installed by the existing
+`printing.setup_construction_print_formats` hook. The five existing construction print defaults
+are retained; Salary Slip's native default is not changed. Entry points are Pay Employees,
+submitted site Salary Slip and the expanded own payslip in My Work. Native print preview also
+offers this format with its Language selector; direct links use the active EN/IT/AR language.
+
+`construction_print_context` dispatches salary printing to `employee_statement_context`, which
+reloads the persisted Salary Slip before checking both native read and print permissions and
+requiring a submitted site salary. Client JSON cannot supply another company or altered amounts.
+Existing salary permission hooks enforce employee ownership and manager company/employee/project
+scope. My Work only advertises the link when native print permission is present.
+
+The template reuses `company_print_branding` and `construction.css`, showing saved native base,
+overtime, credit adjustments, late/adjustment deductions and net earned. `site_payments.salary_balance`
+supplies live paid/recovered/balance totals, excluding cancelled journals and unused advances.
+The timestamp and translated notice explain that earnings cover the salary period while settlement
+totals are current at printing. Money uses the saved calculation precision; negative deduction
+rows explain the net. Arabic inherits native RTL and isolates money, identifiers and mixed names.
+Only allowlisted fields reach the statement context; notes, flags, snapshots and bank/account
+references are omitted. No accounting records are posted and no emails are sent by printing.
+
+Targeted rollout runs the existing print setup, clears the site's cache and reloads open pages;
+no schema migration, historical backfill or account changes are required.
 
 ## Salary accounting, payments and advances (Task 5)
 
@@ -1472,3 +1500,39 @@ Append future entries using the same fields, recording actual checks and rollout
   historical business rows rewritten. Counts update on form refresh or editing, rather than a
   background timer. No notification/email changes or SMTP tests; Gmail activation was explicitly
   deferred by the user and the prepared account remains disabled pending its App Password.
+
+### 2026-10-27 — Complete Task 7 branded internal employee statements
+
+- **Files:** `printing.py`, new `templates/print_formats/employee_statement.html`, `employee_portal.py`,
+  `public/js/{my_work,site_payments,site_salary_slip}.js`, new `tests/test_employee_statements.py`,
+  updated print/portal/payroll JS tests, all three translation catalogs, README, task checklist,
+  client HTML/PDF and this guide (application paths are under `construction_core/`).
+- **Change and behavior:** Added an optional native Salary Slip print format using company branding
+  and shared print CSS. Pay Employees, submitted site Salary Slip and own My Work link to it.
+  Reload the saved document before native read/print checks, rejecting draft/cancelled/ordinary
+  slips and ignoring client-supplied financial values. Display saved base/overtime, late and
+  adjustment credits/deductions, net earned and current shared settlement totals. Salary remaining
+  equals earned minus paid minus advances applied; cancelled journals restore balances and unused
+  advances are not deducted. Saved monetary precision, translated internal-use/statutory-payslip
+  notice, printing timestamp and payment-scope explanation are included. Arabic inherits RTL and
+  isolates amounts/mixed names. Private manager/accounting fields are omitted. Ordinary HRMS
+  salary print defaults and existing five construction defaults remain intact.
+- **Validation:** Site-independent Python discovery passed (236 tests, 10 native skips), including
+  translation integrity. Two initialized-site rollback-only native statement tests passed: exact
+  printed totals in EN/IT/AR, partial payment/advance recovery, cancellation restoration, employee
+  own access, ordinary Employee/Guest denial, restricted-manager scope and cancelled-salary gate.
+  Focused unit checks also cover altered client JSON, nonzero credit/deduction cents and denial
+  before financial reads. Three relevant JavaScript suites, changed-script syntax and CRLF-aware
+  whitespace checks passed. Real browser checks passed for manager entry points, keyboard focus,
+  employee My Work/Arabic mobile link, escaped mixed names, logo, translated labels/RTL, nine
+  totals and direct unauthorized print requests; no uncaught JS exceptions. Followed the actual
+  Get PDF links and verified one-page A4 EN/IT/AR PDFs; visually inspected Italian and Arabic
+  native PDFs. Regenerated the client guide at 15 A4 pages and inspected its statement chapter.
+- **Rollout and limits:** Started missing local Redis/web services, applied the existing print
+  setup twice and refreshed `impresamalek.localhost` cache. Repeated setup preserved Salary Slip's
+  default and Employee/Salary Slip/Journal Entry/Employee Advance counts. Native fixtures rolled
+  back; exact committed browser fixtures, sessions, related audit rows and generated Employee
+  permission were removed. Reload open pages. No schema migration, historical backfill, account
+  mapping, real business transaction, bank transfer or email delivery change. Statements cover
+  one finalized site salary and current recorded site settlements; official statutory payroll
+  remains outside scope. Task 7 and the full eight-task checklist are complete.

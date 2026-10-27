@@ -287,6 +287,7 @@ Finalized net earnings,Netto maturato confermato
 Finalized site salary,Retribuzione di cantiere confermata
 Finishing,Finiture
 First Name,Nome
+For internal use only. This is not an official Italian payslip.,Solo per uso interno. Questo documento non è una busta paga ufficiale italiana.
 From Date,Dalla data
 From Date cannot be after To Date.,La data iniziale non può essere successiva alla data finale.
 Full Expense Report,Report completo delle spese
@@ -312,6 +313,8 @@ ID Document,Documento d’identità
 ID Document Expiry,Scadenza documento d’identità
 "If this email is already registered, please sign in with your password. Otherwise, your account has been created.","Se questa email è già registrata, accedi con la tua password. In caso contrario, il tuo account è stato creato."
 Inside attendance area,All'interno dell'area presenze
+Internal Employee Statement,Prospetto interno del dipendente
+Internal statements require a submitted site Salary Slip.,I prospetti interni richiedono una busta paga di cantiere confermata.
 Invalid attendance action. Refresh and try again.,Azione presenze non valida. Aggiorna la pagina e riprova.
 Invalid payroll request. Refresh and try again.,Richiesta retributiva non valida. Aggiorna e riprova.
 Invoice / Payment History,Fattura / cronologia pagamenti
@@ -482,6 +485,7 @@ Payment date must be between the purchase date and today.,La data di pagamento d
 Payment exceeds the latest amount due. Reload the invoice and try again.,Il pagamento supera l'importo attualmente dovuto. Ricarica la fattura e riprova.
 Payment history could not be loaded.,Impossibile caricare la cronologia pagamenti.
 Payment recorded: {0},Pagamento registrato: {0}
+Payment totals reflect recorded site salary transactions when this statement is printed.,I totali dei pagamenti riflettono le operazioni salariali di cantiere registrate al momento della stampa.
 Payment with invoice,Pagamento contestuale alla fattura
 Payments,Pagamenti
 Payments & History,Pagamenti e cronologia
@@ -583,6 +587,7 @@ Reimbursed Amount,Importo rimborsato
 Remaining Balance,Saldo residuo
 Remaining Budget,Budget residuo
 Remaining salary balance,Saldo stipendio residuo
+Remaining salary balance = net earned - advances applied - salary paid.,Saldo stipendio residuo = netto maturato - anticipi recuperati - stipendio pagato.
 Remaining to Pay,Importo residuo da pagare
 Renewal / Renovation,Rinnovo / Ristrutturazione
 Reopen workday,Riapri giornata

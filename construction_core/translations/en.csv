@@ -287,6 +287,7 @@ Finalized net earnings,Finalized net earnings
 Finalized site salary,Finalized site salary
 Finishing,Finishing
 First Name,First Name
+For internal use only. This is not an official Italian payslip.,For internal use only. This is not an official Italian payslip.
 From Date,From Date
 From Date cannot be after To Date.,From Date cannot be after To Date.
 Full Expense Report,Full Expense Report
@@ -312,6 +313,8 @@ ID Document,ID Document
 ID Document Expiry,ID Document Expiry
 "If this email is already registered, please sign in with your password. Otherwise, your account has been created.","If this email is already registered, please sign in with your password. Otherwise, your account has been created."
 Inside attendance area,Inside attendance area
+Internal Employee Statement,Internal Employee Statement
+Internal statements require a submitted site Salary Slip.,Internal statements require a submitted site Salary Slip.
 Invalid attendance action. Refresh and try again.,Invalid attendance action. Refresh and try again.
 Invalid payroll request. Refresh and try again.,Invalid payroll request. Refresh and try again.
 Invoice / Payment History,Invoice / Payment History
@@ -482,6 +485,7 @@ Payment date must be between the purchase date and today.,Payment date must be b
 Payment exceeds the latest amount due. Reload the invoice and try again.,Payment exceeds the latest amount due. Reload the invoice and try again.
 Payment history could not be loaded.,Payment history could not be loaded.
 Payment recorded: {0},Payment recorded: {0}
+Payment totals reflect recorded site salary transactions when this statement is printed.,Payment totals reflect recorded site salary transactions when this statement is printed.
 Payment with invoice,Payment with invoice
 Payments,Payments
 Payments & History,Payments & History
@@ -583,6 +587,7 @@ Reimbursed Amount,Reimbursed Amount
 Remaining Balance,Remaining Balance
 Remaining Budget,Remaining Budget
 Remaining salary balance,Remaining salary balance
+Remaining salary balance = net earned - advances applied - salary paid.,Remaining salary balance = net earned - advances applied - salary paid.
 Remaining to Pay,Remaining to Pay
 Renewal / Renovation,Renewal / Renovation
 Reopen workday,Reopen workday
