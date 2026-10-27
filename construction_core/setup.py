@@ -16,6 +16,7 @@ def after_install():
     create_allowed_item_doctype()
     seed_project_types()
     create_custom_fields_on_core()
+    setup_project_form()
     setup_project_employees()
     setup_employee_pay()
     setup_site_attendance()
@@ -114,6 +115,8 @@ def setup_employee_pay():
         "health_insurance_section", "family_background", "health_details", "ctc", "payroll_cost_center",
     ):
         make_property_setter("Employee", fieldname, "hidden", 1, "Check")
+    # Advances use the company default; retain stored employee overrides for compatibility.
+    make_property_setter("Employee", "employee_advance_account", "hidden", 1, "Check")
     make_property_setter("Employee", "create_user_automatically", "default", "1", "Text")
     # Use the existing company default instead of asking for a separate cost center per worker.
     make_property_setter("Employee", "payroll_cost_center", "fetch_from", "company.cost_center", "Small Text")
@@ -133,6 +136,7 @@ def setup_employee_pay():
 def setup_construction_workspace():
     """Sync the app's workspace and grouped navigation."""
     frappe.reload_doc("construction_core", "report", "project_cost_detail", force=True)
+    frappe.reload_doc("construction_core", "report", "site_labor_detail", force=True)
     frappe.reload_doc("construction_core", "workspace", "construction_management", force=True)
     frappe.reload_doc("construction_core", "sidebar", "construction_core", force=True)
 
@@ -193,9 +197,10 @@ def create_allowed_item_doctype():
 
 
 def seed_project_types():
-    for ptype in ["New Build", "Renewal / Renovation", "Finishing", "Maintenance"]:
+    for ptype in [N_("New Build"), N_("Renewal / Renovation"), N_("Finishing"), N_("Maintenance")]:
         if not frappe.db.exists("Project Type", ptype):
             frappe.get_doc({"doctype": "Project Type", "project_type": ptype}).insert(ignore_permissions=True)
+    make_property_setter("Project Type", None, "translated_doctype", 1, "Check", for_doctype=True)
 
 
 def create_custom_fields_on_core():
@@ -236,6 +241,18 @@ def create_custom_fields_on_core():
         ],
     }
     create_custom_fields(custom_fields, update=True)
+
+def setup_project_form():
+    """Keep Project creation focused and require a site budget."""
+    # Company is already hidden and required, with its value supplied by user defaults.
+    for field, prop, value in (
+        ("project_template", "hidden", 1),
+        ("section_break_18", "collapsible", 0),
+        ("estimated_costing", "reqd", 1),
+        ("custom_materials_sec", "hidden", 1),
+        ("custom_project_materials", "hidden", 1),
+    ):
+        make_property_setter("Project", field, prop, value, "Check", validate_fields_for_doctype=False)
 
 def declutter_erpnext_ui():
     """Hides unnecessary ERPNext fields while keeping Start Date, End Date, and Project Cost visible."""

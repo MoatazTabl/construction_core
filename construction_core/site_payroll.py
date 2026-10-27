@@ -20,7 +20,7 @@ PAY_FIELDS = ["custom_site_pay_type", "custom_site_base_rate", "custom_site_over
               "custom_site_normal_days", "custom_site_needs_setup", "date_of_joining", "relieving_date", "status"]
 ADJUSTMENT_FIELDS = ["name", "employee", "company", "currency", "salary_component", "amount", "payroll_date",
                      "is_recurring", "disabled", "overwrite_salary_structure_amount", "deduct_full_tax_on_selected_payroll_date",
-                     "custom_site_adjustment", "custom_site_reason", "ref_doctype", "ref_docname", "modified"]
+                     "custom_site_adjustment", "custom_site_reason", "custom_site_project", "ref_doctype", "ref_docname", "modified"]
 WORKDAY_FIELDS = ["review", "work_date", "regular_seconds", "overtime_seconds", "base_amount", "overtime_amount",
                   "planned_start", "arrival", "delay_minutes", "allowance_minutes", "late_minutes", "hourly_rate", "late_deduction"]
 
@@ -223,6 +223,7 @@ def _adjustments(employee, start, end, currency, slip=None):
     result = []
     for name in names:
         doc = frappe.get_doc("Additional Salary", name, for_update=True)
+        doc.check_permission("read")
         if (not doc.get("custom_site_adjustment") or not doc.custom_site_reason
             or doc.salary_component not in ("Site Adjustment Credit", "Site Adjustment Deduction")
             or doc.company != employee.company or doc.currency != currency or doc.is_recurring
@@ -295,7 +296,9 @@ def _build(employee, period, frequency, apply_late=False, slip=None):
         "assignment": assignment.name, "structure": structure.name, "apply_late": bool(apply_late),
         "settings": {field: employee.get(field) for field in PAY_FIELDS}, **pay,
         "credits": float(credits), "deductions": float(deductions), "net": float(net),
-        "adjustments": [{field: row[field] for field in ("name", "salary_component", "amount")} for row in adjustments]}
+        "adjustments": [{field: row[field] for field in ("name", "salary_component", "amount", "custom_site_project")} for row in adjustments]}
+    from construction_core.site_labor import build
+    snapshot["labor_allocations"] = build(snapshot, sources)
     fingerprint = reviews._digest([snapshot, sources, adjustments, assignment.as_dict(), structure.as_dict(), definitions,
         calendars, calendar_sources, frappe.get_doc("Payroll Settings").as_dict()])
     return {**snapshot, "fingerprint": fingerprint, "draft": draft}
@@ -456,6 +459,8 @@ def before_submit(doc, method=None):
     current = _build(emp, str(doc.start_date), doc.payroll_frequency, bool(doc.custom_site_apply_late), doc.name)
     if current["fingerprint"] != doc.custom_site_fingerprint or not doc.custom_site_confirmed:
         frappe.throw(_("Payroll inputs changed. Preview the period again."))
+    if current["labor_allocations"]["unallocated_count"]:
+        frappe.throw(_("Resolve the missing or invalid labor cost centers before finalizing salary."))
     if getdate(doc.end_date) >= getdate(today()):
         frappe.throw(_("Only completed payroll periods can be submitted."))
     doc.custom_site_reviewed_by, doc.custom_site_reviewed_at = frappe.session.user, now_datetime()
@@ -594,10 +599,13 @@ def setup_employee_payroll(employee, frequency, from_date, holiday_list):
 
 @frappe.whitelist(methods=["POST"])
 @retry_attendance_transaction
-def add_adjustment(employee, payroll_date, amount, reason, request_id, deduction=0, original_salary_slip=None):
+def add_adjustment(employee, payroll_date, amount, reason, request_id, deduction=0, original_salary_slip=None, project=None):
     _request(request_id)
     reason = _reason(reason)
     emp = _employee(employee)
+    if project:
+        from construction_core.site_labor import check_project
+        check_project(project, emp.company)
     amount = _number(amount)
     day = _date(payroll_date)
     _adjustment_sites(employee, day)
@@ -618,6 +626,7 @@ def add_adjustment(employee, payroll_date, amount, reason, request_id, deduction
     values = {"employee": employee, "company": emp.company, "currency": currency, "payroll_date": day,
               "salary_component": component, "amount": float(amount), "custom_site_reason": reason,
               "custom_site_adjustment": 1, "custom_site_request_id": request_id, "is_recurring": 0,
+              "custom_site_project": project or None,
               "overwrite_salary_structure_amount": 0, "ref_doctype": "Salary Slip" if original_salary_slip else None,
               "ref_docname": original_salary_slip}
     previous = frappe.db.get_value("Additional Salary", {"custom_site_request_id": request_id}, "name", for_update=True)
@@ -648,7 +657,10 @@ def guard_adjustment(doc, method=None):
     if (assigned_site or doc.get("custom_site_adjustment") or (previous and previous.get("custom_site_adjustment"))
         or doc.get("salary_component") in ("Site Adjustment Credit", "Site Adjustment Deduction")):
         _require_write("adjustment")
-        _employee(doc.employee)
+        employee = _employee(doc.employee)
+        if doc.get("custom_site_project"):
+            from construction_core.site_labor import check_project
+            check_project(doc.custom_site_project, employee.company)
         _reason(doc.custom_site_reason)
 
 
@@ -703,9 +715,14 @@ def slip_has_permission(doc, user=None, ptype="read", **kwargs):
         return False
     if not all(frappe.has_permission(dt, "read", doc=name, user=user) for dt, name in (("Employee", doc.employee), ("Company", doc.company))):
         return False
-    return all(frappe.has_permission("Project", "read", doc=v.project, user=user)
-               for row in doc.get("custom_site_workdays") or []
-               for v in frappe.get_doc("Site Attendance Review", row.review).visits)
+    from construction_core.site_labor import allocations
+    labor = allocations(doc.custom_site_snapshot) if doc.get("custom_site_snapshot") else None
+    if labor is not None:
+        projects = {row["project"] for row in labor["rows"] if row["project"]}
+    else:
+        projects = {v.project for row in doc.get("custom_site_workdays") or []
+                    for v in frappe.get_doc("Site Attendance Review", row.review).visits}
+    return all(frappe.has_permission("Project", "read", doc=project, user=user) for project in projects)
 
 
 def slip_query_conditions(user=None, doctype=None):
@@ -717,7 +734,10 @@ def slip_query_conditions(user=None, doctype=None):
         projects = permitted_projects(user)
         allowed = ",".join(frappe.db.escape(name) for name in projects) or "''"
         condition += (" or not exists (select 1 from `tabSite Payroll Workday` w inner join `tabSite Attendance Review Visit` v "
-                      "on v.parent=w.review where w.parent=`tabSalary Slip`.name and v.project not in (" + allowed + "))")
+                      "on v.parent=w.review where w.parent=`tabSalary Slip`.name and v.project not in (" + allowed + "))"
+                      " and not exists (select 1 from `tabSalary Detail` d inner join `tabAdditional Salary` a "
+                      "on a.name=d.additional_salary where d.parent=`tabSalary Slip`.name and d.parenttype='Salary Slip' "
+                      "and coalesce(a.custom_site_project,'')!='' and a.custom_site_project not in (" + allowed + "))")
     return "(" + condition + ")"
 
 
@@ -725,12 +745,17 @@ def adjustment_has_permission(doc, user=None, ptype="read", **kwargs):
     if not doc.get("custom_site_adjustment"):
         return None
     user = user or frappe.session.user
+    references = [("Employee", doc.employee), ("Company", doc.company)]
+    if doc.get("custom_site_project"):
+        references.append(("Project", doc.custom_site_project))
     return (user == "Administrator" or bool({"HR Manager", "System Manager"}.intersection(frappe.get_roles(user)))) and all(
-        frappe.has_permission(dt, "read", doc=name, user=user) for dt, name in (("Employee", doc.employee), ("Company", doc.company)))
+        frappe.has_permission(dt, "read", doc=name, user=user) for dt, name in references)
 
 
 def adjustment_query_conditions(user=None, doctype=None):
     user = user or frappe.session.user
     if user == "Administrator" or {"HR Manager", "System Manager"}.intersection(frappe.get_roles(user)):
-        return ""
+        from construction_core.attendance import permitted_projects
+        allowed = ",".join(frappe.db.escape(name) for name in permitted_projects(user)) or "''"
+        return "(coalesce(`tabAdditional Salary`.custom_site_project,'')='' or `tabAdditional Salary`.custom_site_project in (" + allowed + "))"
     return "coalesce(`tabAdditional Salary`.custom_site_adjustment,0)=0"

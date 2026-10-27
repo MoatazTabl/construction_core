@@ -1,4 +1,10 @@
 frappe.query_reports["Project Cost Detail"] = {
+    onload(report) {
+        if (frappe.user.has_role(["HR Manager", "System Manager"])) {
+            report.get_filter("cost_type").df.options = "\nMaterials\nExpenses\nLabor";
+            report.get_filter("cost_type").refresh();
+        }
+    },
     async get_pdf_format(report, custom_format) {
         const { message } = await frappe.call({
             method: "construction_core.printing.get_project_print_branding",

@@ -13,19 +13,7 @@ def validate_project_buying(doc, method=None):
         "Project", doc.project, ["cost_center", "custom_buying_price_list"], as_dict=True
     )
 
-    allowed_items = frappe.get_all(
-        "Project Allowed Item",
-        filters={"parent": doc.project},
-        pluck="item_code",
-    )
-
     for row in doc.items:
-        if allowed_items and row.item_code not in allowed_items:
-            frappe.throw(
-                _("Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.").format(
-                    row.item_code, doc.project
-                )
-            )
         row.project = doc.project
         if proj_data and proj_data.cost_center:
             row.cost_center = proj_data.cost_center

@@ -21,7 +21,8 @@ The planned employee-pay work is tracked in [EMPLOYEE_PAY_TASKS.md](EMPLOYEE_PAY
 It records the next task, agreed behavior, and completion notes; unchecked features are not yet
 implemented. QR attendance, planned shifts, workday approval, and employee My Work are available.
 Native HRMS Salary Slips calculate earnings from approved work. Pay Employees records salary
-payments and advances through native accounting; project labor costing is the next task.
+payments and advances through native accounting. Finalized salary supplies private project labor costs;
+employee statements and expiry reminders remain in the backlog.
 
 ### Installation
 
@@ -46,6 +47,17 @@ Backups and `unit-changes.json` are saved under the site's private `backups/cons
 directory. The journal records previous enablement values for reversal. Administrators can remove
 the Enabled filter in Units and re-enable units; later migrations preserve those choices.
 
+### Construction site types
+
+The Project form offers New Build, Renewal / Renovation, Finishing, and Maintenance. These
+choices are displayed and searchable in English, Italian, and Arabic. Existing projects keep
+their saved type, including older generic types; the picker limits new selections to these four.
+After installation or migration, reload the browser to receive the updated labels and settings.
+
+The Project form hides From Template, keeps Timeline expanded, and requires Estimated Project
+Cost (Budget). Existing projects with no budget must have one before they can be saved again;
+the budget is informational and does not block spending.
+
 ### Employee site pay and crew assignments
 
 Open **Construction → Projects → Employees**, select an employee, then open **Salary → Site Pay**.
@@ -60,6 +72,8 @@ Gender offers Male and Female. Family Background, Health Details, Health Insuran
 Company (CTC), and Payroll Cost Center are hidden. Keep each worker's agreed pay in Site Pay's
 Base Rate. The hidden payroll cost center inherits **Company → Default Cost Center** when empty,
 so the shared default is maintained once per company. Existing explicit cost centers are retained.
+Employee Advance Account is also hidden; configure **Company → Default Employee Advance Account**
+once as an Asset / Receivable account. Existing employee account overrides are retained.
 
 Use **Employee → Overview → Worker Certificates** to add one row per certificate: Certificate
 Name, Issue Date, and Expiry Date. The section is optional, but all three values are required for
@@ -185,7 +199,7 @@ Native payroll outside this workflow retains its existing behavior. The slips ar
 records; this feature supplies no Italian statutory payroll calculations. Submission follows native
 salary-email preferences, so an outgoing Email Account is needed when payroll email is enabled.
 Salary finalization creates no accounting entry or payment. Use Pay Employees below for accounting;
-project labor allocation remains a later task.
+project labor allocation is available to authorized payroll managers.
 
 Targeted installation: run `construction_core.payroll_setup.setup_site_payroll`, then
 `construction_core.setup.setup_construction_workspace`, clear the site's cache, and reload open
@@ -201,7 +215,8 @@ The app grants no accounting permissions automatically.
 Configure the assignment's Payroll Payable Account as a company-currency **Payable** liability account,
 the Company main cost center, and company-currency expense accounts for all used site Salary Components.
 The five components represent earnings and reductions of earnings, not tax or statutory liabilities.
-For advances, set an **Asset / Receivable** employee advance account on Employee or Company. Choose an
+For advances, set **Company → Default Employee Advance Account** to an **Asset / Receivable** account.
+Existing employee-specific account overrides still take precedence. Choose an
 enabled company-currency Cash/Bank account; bank payments require a transaction reference. Missing or
 incompatible configuration blocks posting without choosing or changing accounts for you.
 
@@ -229,15 +244,42 @@ automatic repeats and unreconciliation cannot bypass the controlled workflow for
 available salary advances. Ordinary HRMS payslips remain visible without a tracked payment claim. No
 historical earnings, payments or expense advances are imported into this flow automatically.
 
-Targeted installation: execute `construction_core.payroll_setup.setup_site_payments`, then
-`construction_core.setup.setup_construction_workspace`, clear the intended site's cache and reload open
-tabs. This installs metadata/navigation only and posts no financial records.
+### Project labor costs
+
+HR Managers and System Managers with the existing employee, company, project and salary permissions
+can see **Labor Cost** on the Project dashboard and Project Cost Detail, or open **Employees →
+Site Labor Detail**. Other project users retain the materials/expenses view without labor costs.
+Labor appears after salary finalization, dated at the salary period end, even before accrual or payment.
+The detail report shows approved hours, saved component allocations, and whether earnings are posted.
+
+Hourly/daily base and overtime follow approved time at each site. Monthly base is split across all
+approved regular and overtime hours for the whole pay period; no site hours means company non-site cost.
+Each late deduction belongs to the first-arrival site. **Add salary adjustment → Labor Project** is
+optional: blank assigns the adjustment to the Company's main cost center. A selected project can be
+closed but must belong to the salary company and be readable by the manager.
+
+Expand **Labor allocation** in salary preview to review the split, company non-site costs and unresolved
+amounts. Fix missing/invalid project or company cost centers before finalizing. Allocations reconcile
+exactly to salary; later rates or cost-center changes do not rewrite them. **Post earnings** uses these
+saved project/cost-center dimensions; payments and advances never add labor expense again. Cancelling
+accrual keeps finalized labor cost, while cancelling salary removes it and an amendment replaces it.
+
+Old salaries without allocations retain their accounting behavior and show an allocation-unavailable
+warning rather than guessed project costs. There is no automatic financial backfill.
+
+Targeted installation: execute `construction_core.payroll_setup.setup_site_payroll` and
+`construction_core.payroll_setup.setup_site_payments`, then
+`construction_core.setup.setup_construction_workspace` and
+`construction_core.printing.setup_construction_print_formats`. Clear the intended site's cache and reload
+open tabs. This installs metadata/navigation/printing only and posts no financial records.
 
 ### Site material purchases
 
 Buy Site Materials opens a single-page Purchase Invoice with purchase details, materials,
 taxes/totals, and payment history. Draft invoices require an active employee from the invoice
 company in Bought By. Existing submitted invoices keep their original buyer information.
+Items are selected through the standard purchasing picker without a site-specific allowed list.
+Existing site material rows and buying price lists are retained.
 For a purchase paid on the spot, tick Is Paid beside Bought By and enter the cash/bank account
 and actual amount paid before submitting the invoice.
 

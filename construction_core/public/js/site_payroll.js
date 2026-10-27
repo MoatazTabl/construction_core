@@ -25,6 +25,8 @@ window.construction_payroll = {
             {fieldname: "payroll_date", label: __("Payroll Date"), fieldtype: "Date", default: payroll_date, reqd: 1},
             {fieldname: "amount", label: __("Amount"), fieldtype: "Currency", reqd: 1},
             {fieldname: "deduction", label: __("Deduction"), fieldtype: "Check"},
+            {fieldname: "project", label: __("Labor Project"), fieldtype: "Link", options: "Project",
+                description: __("Optional. Leave blank for company non-site cost.")},
             {fieldname: "reason", label: __("Adjustment Reason"), fieldtype: "Small Text", reqd: 1,
                 description: __("Explain this credit or deduction. Do not charge the same absence twice.")},
             {fieldname: "original_salary_slip", label: __("Original Salary Slip"), fieldtype: "Link", options: "Salary Slip",
@@ -52,7 +54,24 @@ window.construction_payroll = {
             <th>${__("Site Base Pay")}</th><th>${__("Site Overtime")}</th><th>${__("Site Late Deduction")}</th></tr></thead><tbody>${rows}</tbody></table></div>
             <dl><dt>${__("Site Base Pay")}</dt><dd>${money(data.base)}</dd><dt>${__("Site Overtime")}</dt><dd>${money(data.overtime)}</dd>
             <dt>${__("Site Adjustment Credit")}</dt><dd>${money(data.credits)}</dd><dt>${__("Site Late Deduction")}</dt><dd>${money(data.late)}</dd>
-            <dt>${__("Site Adjustment Deduction")}</dt><dd>${money(data.deductions)}</dd><dt>${__("Net Pay")}</dt><dd><strong>${money(data.net)}</strong></dd></dl>`;
+            <dt>${__("Site Adjustment Deduction")}</dt><dd>${money(data.deductions)}</dd><dt>${__("Net Pay")}</dt><dd><strong>${money(data.net)}</strong></dd></dl>
+            ${this.labor_breakdown(data)}`;
+    },
+    labor_breakdown(data) {
+        const labor = data.labor_allocations;
+        if (!labor) return `<p class="text-warning">${__("Labor allocation unavailable for this older salary. Review it separately.")}</p>`;
+        const esc = frappe.utils.escape_html;
+        const money = value => frappe.format(value, {fieldtype: "Currency", options: data.currency, precision: data.precision}, {inline: true});
+        return `<details><summary>${__("Labor allocation")}</summary>
+            <p class="text-muted small">${__("Monthly base follows all approved site hours. Company non-site costs stay outside project totals.")}</p>
+            <div class="table-responsive"><table class="table table-bordered table-sm"><thead><tr>
+                ${[__("Project"), __("Cost Center"), __("Site Base Pay"), __("Site Overtime"), __("Site Late Deduction"), __("Site Adjustment Credit"), __("Site Adjustment Deduction"), __("Labor Cost")].map(label => `<th scope="col">${label}</th>`).join("")}
+            </tr></thead><tbody>${labor.rows.map(row => `<tr><td>${row.project ? esc(row.project) : __("Company non-site cost")}</td>
+                <td>${row.cost_center ? esc(row.cost_center) : __("Cost center required")}</td>
+                ${["base", "overtime", "late", "credits", "deductions", "net"].map(field => `<td>${money(row[field])}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+            <p>${__("Company non-site cost")}: ${money(labor.company_cost)}</p>
+            <p class="${labor.unallocated_count ? "text-danger" : "text-muted"}">${__("Unallocated amount")}: ${money(labor.unallocated_amount)}</p></details>
+            ${labor.unallocated_count ? `<p class="text-danger" role="alert">${__("Resolve the missing or invalid labor cost centers before finalizing salary.")}</p>` : ""}`;
     },
     mount(wrapper, page) {
         const area = $('<div class="p-4"></div>').appendTo(wrapper);

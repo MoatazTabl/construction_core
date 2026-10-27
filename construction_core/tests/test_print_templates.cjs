@@ -46,4 +46,8 @@ assert(html.includes('id="footer-html"'));
 const selection = print([row("Materials", 100)]);
 assert(selection.includes("EUR 100.00") && !selection.includes("EUR 137.00"));
 assert(print([]).includes("EUR 0.00"));
+const labor = print([row("Materials", 100), row("Labor", 14.01), row("Expenses", 15)]);
+assert(labor.includes("Labor Cost"));
+assert(labor.includes("EUR 129.01"));
+assert(labor.includes("EUR 14.01"));
 console.log("Branded report template: compilation, escaping, totals, selected rows, and empty data passed");

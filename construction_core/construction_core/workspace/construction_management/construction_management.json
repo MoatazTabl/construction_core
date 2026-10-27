@@ -76,7 +76,7 @@
    "type": "Card Break",
    "label": "Employees",
    "icon": "users",
-   "link_count": 5
+   "link_count": 6
   },
   {
    "type": "Link",
@@ -103,6 +103,13 @@
    "link_type": "Page",
    "link_to": "pay-employees",
    "onboard": 0
+  },
+  {
+   "type": "Link",
+   "label": "Site Labor Detail",
+   "link_type": "Report",
+   "link_to": "Site Labor Detail",
+   "is_query_report": 1
   },
   {
    "label": "Salary Slips",

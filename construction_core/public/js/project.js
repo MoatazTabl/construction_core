@@ -1,6 +1,11 @@
 frappe.ui.form.on("Project", {
     setup: function (frm) {
         setup_site_map(frm);
+        // Keep stored Project Type names stable while limiting the picker to construction work.
+        frm.set_query("project_type", () => ({
+            filters: { name: ["in", ["New Build", "Renewal / Renovation", "Finishing", "Maintenance"]] },
+        }));
+        frm.set_df_property("project_type", "only_select", true);
         frm.set_query("employee", "custom_project_employees", () => ({
             filters: { company: frm.doc.company, status: "Active" },
         }));
@@ -298,6 +303,7 @@ function render_project_cost_dashboard(frm, data, dashboard) {
         [__("Estimated Budget"), money(data.contract_value)],
         [__("Materials Including Tax"), money(data.materials_cost)],
         [__("Site Expenses"), money(data.site_expenses)],
+        ...(data.can_view_labor ? [[__("Labor Cost"), money(data.labor_cost)]] : []),
         [__("Total Recorded Cost"), money(data.total_spent)],
         [__("Remaining Budget"), money(data.remaining_budget)],
         [__("Budget Used"), escape(budget_used)],
@@ -339,15 +345,18 @@ function render_project_cost_dashboard(frm, data, dashboard) {
     dashboard.html(`
         <div class="row construction-cost-cards">${cards.map(([label, value], index) => `
             <div class="col-sm-6 col-lg-4 mb-3" style="--construction-card-index:${index}">
-                <div class="frappe-card construction-cost-card p-3 h-100 ${index === 4 && data.remaining_budget < 0 ? "construction-over-budget" : ""}">
+                <div class="frappe-card construction-cost-card p-3 h-100 ${label === __("Remaining Budget") && data.remaining_budget < 0 ? "construction-over-budget" : ""}">
                     <div class="text-muted small">${escape(label)}</div>
-                    <div class="h4 mb-0 ${index === 4 && data.remaining_budget < 0 ? "text-danger" : ""}">${value}</div>
+                    <div class="h4 mb-0 ${label === __("Remaining Budget") && data.remaining_budget < 0 ? "text-danger" : ""}">${value}</div>
                 </div>
             </div>`).join("")}
         </div>
         <p class="text-muted small">${escape(__("Materials Before Tax"))}: ${money(data.materials_before_tax)}</p>
         <p class="text-muted small">${escape(__("{0} submitted invoices · {1} approved expense claims", [data.invoice_count, data.expense_count]))}</p>
         <p class="text-muted small">${escape(__("All amounts are in {0}. Purchases include tax, discounts and rounding; expenses use approved sanctioned amounts. Includes unpaid submitted invoices, net of returns. Material rows show values before tax. Totals reflect records you can read.", [data.currency]))}</p>
+        ${data.can_view_labor ? `<p class="text-muted small">${__("Labor uses finalized salary at period end, including unpaid and unposted earnings.")}</p>
+            ${data.labor_warning ? `<p class="text-warning">${escape(data.labor_warning)}</p>` : ""}
+            <button type="button" class="btn btn-default btn-sm mb-3" data-labor-report>${__("Site Labor Detail")}</button>` : ""}
         <h6>${__("Monthly Spending — Latest 12 Active Months")}</h6>
         <div class="construction-spending-chart" data-spending-chart></div>
         <div class="nav nav-tabs construction-cost-tabs mb-3" role="tablist" aria-label="${__("Project cost details")}">
@@ -404,18 +413,22 @@ function render_project_cost_dashboard(frm, data, dashboard) {
             to_date: frappe.datetime.get_today(),
         });
     });
+    dashboard.find("[data-labor-report]").on("click", () => frappe.set_route("query-report", "Site Labor Detail", {
+        company: frm.doc.company, project: frm.doc.name,
+    }));
     if (data.monthly.length) {
         const months = data.monthly.slice(-12);
         frm.construction_cost_chart = new frappe.Chart(dashboard.find("[data-spending-chart]")[0], {
             type: "bar", height: 220,
             colors: document.documentElement.classList.contains("construction-theme")
-                ? ["#14b8a6", "#f59e0b"] : ["#3b82f6", "#f97316"],
+                ? ["#14b8a6", "#f59e0b", "#a78bfa"] : ["#3b82f6", "#f97316", "#8b5cf6"],
             animate: false, disableEntryAnimation: true,
             data: {
                 labels: months.map((row) => row.month),
                 datasets: [
                     { name: __("Materials Including Tax"), values: months.map((row) => row.materials_cost) },
                     { name: __("Expenses"), values: months.map((row) => row.site_expenses) },
+                    ...(data.can_view_labor ? [{name: __("Labor Cost"), values: months.map(row => row.labor_cost)}] : []),
                 ],
             },
             barOptions: { stacked: true },

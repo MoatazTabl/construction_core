@@ -9,6 +9,7 @@ A valid payment amount and request ID are required.,Sono richiesti un importo di
 A valid salary payment request ID is required.,È richiesto un ID valido per la richiesta di pagamento dello stipendio.
 Account created successfully.,Account creato con successo.
 Account created successfully. Sign in with your email and password.,Account creato con successo. Accedi con email e password.
+Accounting Status,Stato contabile
 Accounting dates cannot be in the future.,Le date contabili non possono essere future.
 Accounting references require review before another salary transaction.,Verificare i riferimenti contabili prima di un’altra operazione sullo stipendio.
 Accounts & Payments,Contabilità e pagamenti
@@ -152,6 +153,7 @@ Close all visits before approving this workday.,Chiudi tutte le visite prima di 
 Close all visits before correcting this workday.,Chiudi tutte le visite prima di correggere la giornata.
 Closed,Chiuso
 Company,Azienda
+Company non-site cost,Costo aziendale fuori cantiere
 Complete and confirm this employee's pay setup before approving work.,Completa e conferma la retribuzione del dipendente prima di approvare il lavoro.
 Complete and confirm this employee's pay setup before calculating salary.,Completa e conferma la configurazione retributiva di questo dipendente prima di calcolare lo stipendio.
 Complete the employee's agreed pay settings before calculating salary.,Completa le condizioni retributive concordate del dipendente prima del calcolo.
@@ -178,8 +180,10 @@ Correct attendance,Correggi presenze
 Correct visit at {0},Correggi visita presso {0}
 Cost,Costo
 Cost Before Tax,Costo al netto delle imposte
+Cost Center,Centro di costo
 Cost Centers,Centri di costo
 Cost Type,Tipo di costo
+Cost center required,Centro di costo richiesto
 "Costs include submitted invoices, net of returns. Purchase totals include tax; material rows are before tax. Unpaid invoices are included. Draft purchases are listed separately from recorded costs.","I costi includono le fatture confermate, al netto dei resi. I totali degli acquisti includono le imposte; le righe dei materiali sono al netto delle imposte. Sono incluse le fatture non pagate. Gli acquisti in bozza sono elencati separatamente dai costi registrati."
 Create,Crea
 Create Additional Salary,Crea retribuzione aggiuntiva
@@ -271,6 +275,8 @@ Final Total,Totale finale
 "Final total after tax, discounts and rounding, less payments and applied credits.","Totale finale dopo imposte, sconti e arrotondamenti, al netto dei pagamenti e dei crediti applicati."
 Finalize salary,Conferma retribuzione
 Finalized net earnings,Netto maturato confermato
+Finalized site salary,Retribuzione di cantiere confermata
+Finishing,Finiture
 First Name,Nome
 From Date,Dalla data
 From Date cannot be after To Date.,La data iniziale non può essere successiva alla data finale.
@@ -310,6 +316,16 @@ Items & Materials,Articoli e materiali
 Items / Materials,Articoli / materiali
 Kg,Chilogrammo
 Kilogram,Chilogrammo
+Labor,Manodopera
+Labor Cost,Costo della manodopera
+Labor Project,Cantiere di imputazione
+Labor allocation,Ripartizione della manodopera
+Labor allocation contains invalid amounts or approved time.,La ripartizione della manodopera contiene importi o tempi approvati non validi.
+Labor allocation does not reconcile to the saved salary.,La ripartizione della manodopera non coincide con la retribuzione salvata.
+Labor allocation unavailable for this older salary. Review it separately.,Ripartizione della manodopera non disponibile per questa retribuzione precedente. Verificarla separatamente.
+Labor allocation unavailable for {0} older salary slips. Their costs are excluded; review them separately.,Ripartizione della manodopera non disponibile per {0} cedolini precedenti. I relativi costi sono esclusi; verificarli separatamente.
+Labor projects must belong to the salary company.,I cantieri di imputazione devono appartenere alla stessa azienda della retribuzione.
+"Labor uses finalized salary at period end, including unpaid and unposted earnings.","La manodopera considera la retribuzione confermata alla fine del periodo, anche se non pagata o non contabilizzata."
 Last Name,Cognome
 Late allowance must be a non-negative whole number of minutes.,La tolleranza di ritardo deve essere un numero intero di minuti non negativo.
 Late arrivals for {0},Ritardi del {0}
@@ -330,10 +346,10 @@ Location is checked only when you record attendance.,La posizione viene verifica
 Location is unavailable in this browser. Use HTTPS and enable location access.,Posizione non disponibile in questo browser. Usa HTTPS e abilita l’accesso alla posizione.
 Login Email,Email di accesso
 Low Accuracy (±{0}m) · Step Outside,Bassa precisione (±{0}m) · Spostati all'aperto
+Maintenance,Manutenzione
 Male,Maschio
 Material,Materiale
 Material / Item,Materiale / articolo
-Material <b>{0}</b> is not in the Allowed Materials list for Site <b>{1}</b>.,Il materiale <b>{0}</b> non è nell'elenco dei materiali consentiti per il cantiere <b>{1}</b>.
 Material Name,Nome del materiale
 Material Purchases & Payments,Acquisti di materiali e pagamenti
 Materials,Materiali
@@ -348,6 +364,7 @@ Millimeter,Millimetro
 Mobile,Cellulare
 Monthly,Mensile
 Monthly Spending — Latest 12 Active Months,Spese mensili — Ultimi 12 mesi con movimenti
+Monthly base follows all approved site hours. Company non-site costs stay outside project totals.,La retribuzione mensile di base segue tutte le ore di cantiere approvate. I costi aziendali fuori cantiere sono esclusi dai totali dei progetti.
 Monthly base pay covers the whole period.,La retribuzione base mensile copre l'intero periodo.
 Monthly employees require calendar-month salary slips.,I dipendenti con retribuzione mensile richiedono buste paga per mese di calendario.
 Must be Whole Number,Solo numeri interi
@@ -363,6 +380,7 @@ Needs setup,Da configurare
 Net Pay,Retribuzione netta
 Net Quantity,Quantità netta
 Net earned,Competenze nette
+New Build,Nuova costruzione
 "New crew assignments require an active, open project.",Le nuove assegnazioni del personale richiedono un progetto attivo e aperto.
 "New worker: complete pay details, then confirm employee setup.","Nuovo lavoratore: completa i dati retributivi, poi conferma la configurazione del dipendente."
 Next,Avanti
@@ -387,6 +405,7 @@ Normal Days per Month must be greater than zero and at most 31.,I giorni normali
 Normal Hourly Rate,Tariffa oraria ordinaria
 Nos,Pezzo
 Not in assigned crew,Non nella squadra assegnata
+Not posted,Non contabilizzato
 Nothing is confirmed until a saved time appears. Retry if needed.,La registrazione è confermata solo quando appare l’orario salvato. Riprova se necessario.
 One or more attendance visits no longer exist. Refresh the list.,Una o più presenze non esistono più. Aggiorna l’elenco.
 Only an authorized manager can replace the site QR code.,Solo un responsabile autorizzato può sostituire il QR del cantiere.
@@ -395,6 +414,7 @@ Only an authorized project manager can set planned shifts.,Solo un responsabile 
 Only an employee manager can confirm employee setup.,Solo un responsabile del personale può confermare la configurazione del dipendente.
 Only an employee manager can manage site payroll.,Solo un responsabile del personale può gestire le retribuzioni di cantiere.
 Only an employee manager can reset attendance devices.,Solo un responsabile del personale può reimpostare i dispositivi presenze.
+Only an employee manager can view labor costs.,Solo un responsabile del personale può visualizzare i costi della manodopera.
 Only completed payroll periods can be submitted.,È possibile confermare solo periodi retributivi conclusi.
 Only submitted salary slips can be cancelled.,È possibile annullare solo buste paga confermate.
 Open,Apri
@@ -403,6 +423,7 @@ Open Site QR once before printing or downloading it.,"Apri prima il QR del canti
 Open for over 12 hours,Aperta da oltre 12 ore
 Open the attendance page again to register this browser.,Riapri la pagina presenze per registrare questo browser.
 Open visits only,Solo presenze aperte
+Optional. Leave blank for company non-site cost.,Facoltativo. Lasciare vuoto per un costo aziendale fuori cantiere.
 Original Check In,Entrata originale
 Original Check Out,Uscita originale
 Original Salary Slip,Busta paga originale
@@ -458,6 +479,7 @@ Payroll inputs changed. Preview the period again.,I dati di calcolo sono cambiat
 Payslip net pay is the calculated salary amount. It does not confirm payment.,Il netto del cedolino è la retribuzione calcolata. Non conferma l’avvenuto pagamento.
 Pending,In attesa
 Pending hours may change when your supervisor reviews breaks and overtime.,Le ore in attesa possono cambiare dopo la revisione di pause e straordinari da parte del responsabile.
+Period End,Fine periodo
 Period and current rates confirmed,Periodo e tariffe attuali confermati
 Piece,Pezzo
 Pinpointing location…,Rilevamento della posizione esatta…
@@ -470,6 +492,7 @@ Planned shift: {0}–{1} · Allowed delay: {2} min.,Turno previsto: {0}–{1} ·
 Planned: {0}–{1},Previsto: {0}–{1}
 Planned: {0}–{1} · {2} min allowance,Previsto: {0}–{1} · Tolleranza di {2} min
 Please select a Construction Site (Project) first.,Seleziona prima un cantiere (progetto).
+Please select a company.,Selezionare un'azienda.
 Please select a project.,Seleziona un progetto.
 Please select the employee who bought these materials (Bought By).,Seleziona il dipendente che ha acquistato questi materiali (Acquistato da).
 Please wait…,Attendere…
@@ -477,6 +500,7 @@ Post earnings,Registra competenze
 "Post finalized earnings once, then record payments and salary advance recovery.","Registrare una sola volta le competenze definitive, poi registrare pagamenti e recuperi degli anticipi stipendio."
 Post salary earnings before recording a payment.,Registrare le competenze dello stipendio prima di un pagamento.
 Post salary earnings on or after the salary period ends.,Registrare le competenze alla fine del periodo di paga o in data successiva.
+Posted,Contabilizzato
 Posting Date,Data di registrazione
 Prepare Site Salary,Prepara retribuzione di cantiere
 Prepare draft Salary Slip,Prepara bozza busta paga
@@ -546,6 +570,7 @@ Remaining Balance,Saldo residuo
 Remaining Budget,Budget residuo
 Remaining salary balance,Saldo stipendio residuo
 Remaining to Pay,Importo residuo da pagare
+Renewal / Renovation,Rinnovo / Ristrutturazione
 Reopen workday,Riapri giornata
 Reopened,Riaperto
 Reopening reason,Motivo della riapertura
@@ -557,6 +582,8 @@ Required for bank payments. This records money already paid; it does not send a 
 Reset,Reimposta
 Reset Reason,Motivo della reimpostazione
 Reset attendance device,Reimposta dispositivo presenze
+Resolve the missing or invalid labor cost centers before finalizing salary.,Correggere i centri di costo della manodopera mancanti o non validi prima di confermare la retribuzione.
+Resolve the missing or invalid labor cost centers before posting salary.,Correggere i centri di costo della manodopera mancanti o non validi prima di contabilizzare la retribuzione.
 Retry,Riprova
 Retry same payment,Riprova lo stesso pagamento
 Return,Reso
@@ -573,10 +600,12 @@ Revoked At,Revocato il
 Revoked By,Revocato da
 Roll,Rotolo
 Rounding Adjustment,Arrotondamento
+Rows without a project are company non-site costs.,Le righe senza cantiere sono costi aziendali fuori cantiere.
 Salary Advance,Anticipo stipendio
 Salary Employee,Dipendente retribuito
 Salary Payment Fingerprint,Impronta del pagamento stipendio
 Salary Payment Request ID,ID richiesta pagamento stipendio
+Salary Slip,Cedolino paga
 Salary Slips,Buste paga
 Salary accounting history,Storico contabile dello stipendio
 Salary accounting history cannot be deleted.,Lo storico contabile dello stipendio non può essere eliminato.
@@ -636,6 +665,7 @@ Site Attendance Review,Revisione presenze in cantiere
 Site Attendance Review Visit,Visita della revisione presenze
 Site Base Pay,Retribuzione base di cantiere
 Site Expenses,Spese di cantiere
+Site Labor Detail,Dettaglio manodopera di cantiere
 Site Late Deduction,Trattenuta per ritardo in cantiere
 Site Location,Posizione del cantiere
 Site Location & QR,Posizione del cantiere e QR
@@ -716,6 +746,7 @@ This records salary expense once. It does not record a payment.,Registra una sol
 This salary already belongs to another accounting workflow.,Questo stipendio appartiene già a un altro flusso contabile.
 This salary already has an active earnings entry.,Questo stipendio ha già una registrazione attiva delle competenze.
 This salary submission has already been processed. Refresh the record.,Questa conferma retributiva è già stata elaborata. Aggiorna il documento.
+This salary's labor allocation version is not supported.,La versione della ripartizione della manodopera di questa retribuzione non è supportata.
 This saved shift has changed. Ask your HR manager to review it.,Questo turno salvato è cambiato. Chiedi al responsabile del personale di verificarlo.
 This site QR code is invalid or has been replaced.,Questo QR del cantiere non è valido o è stato sostituito.
 This site has no attendance location. Contact your employer.,Questo cantiere non ha una posizione per le presenze. Contatta il datore di lavoro.
@@ -738,6 +769,7 @@ Transfer,Trasferimento
 Transfer to this site,Trasferisciti a questo cantiere
 Type,Tipo
 UOM,Unità
+Unallocated amount,Importo non ripartito
 Unexpected payroll components or deductions require review before submission.,Componenti retributive o trattenute inattese richiedono una verifica prima della conferma.
 Unit,Unità
 Unit Conversions,Conversioni delle unità

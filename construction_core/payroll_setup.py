@@ -71,6 +71,9 @@ def setup_site_payroll():
              "read_only": 1, "insert_after": "custom_site_adjustment", "depends_on": "custom_site_adjustment"},
             {"fieldname": "custom_site_request_id", "label": N_("Payroll Request ID"), "fieldtype": "Data",
              "unique": 1, "read_only": 1, "hidden": 1, "no_copy": 1, "insert_after": "custom_site_reason"},
+            {"fieldname": "custom_site_project", "label": N_("Labor Project"), "fieldtype": "Link",
+             "options": "Project", "read_only": 1, "no_copy": 1, "insert_after": "custom_site_reason",
+             "depends_on": "custom_site_adjustment"},
         ],
     }, update=True)
     make_property_setter("Salary Slip", None, "track_changes", 1, "Check", for_doctype=True)

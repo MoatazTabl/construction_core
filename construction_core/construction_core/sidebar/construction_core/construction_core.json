@@ -87,6 +87,13 @@
   },
   {
    "type": "Link",
+   "label": "Site Labor Detail",
+   "link_type": "Report",
+   "link_to": "Site Labor Detail",
+   "child": 1
+  },
+  {
+   "type": "Link",
    "label": "Salary Slips",
    "link_type": "DocType",
    "link_to": "Salary Slip",

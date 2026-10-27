@@ -160,7 +160,7 @@ class TestSitePayrollGuards(PayrollTestCase):
             with self.assertRaisesRegex(frappe.ValidationError, "changed"):
                 payroll.before_submit(doc)
         with payroll.payroll_write("submit"), patch.object(payroll, "_employee"), patch.object(payroll, "_is_site_slip", return_value=True), \
-                patch.object(payroll, "_build", return_value={"fingerprint": "old"}), patch.object(payroll, "today", return_value="2026-10-26"):
+                patch.object(payroll, "_build", return_value={"fingerprint": "old", "labor_allocations": {"unallocated_count": 0}}), patch.object(payroll, "today", return_value="2026-10-26"):
             with self.assertRaisesRegex(frappe.ValidationError, "completed"):
                 payroll.before_submit(doc)
 

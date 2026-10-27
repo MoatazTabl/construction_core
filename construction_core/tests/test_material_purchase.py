@@ -1,9 +1,10 @@
 from unittest import TestCase
 from unittest.mock import Mock, patch
+from types import SimpleNamespace
 
 import frappe
 
-from construction_core.overrides.buying import validate_material_buyer
+from construction_core.overrides.buying import validate_material_buyer, validate_project_buying
 from construction_core.overrides import purchase_invoice as purchases
 
 
@@ -75,6 +76,19 @@ class TestMaterialPurchases(TestCase):
         validate_material_buyer(self.doc)
         self.doc.docstatus = 2
         validate_material_buyer(self.doc)
+
+    def test_purchase_accepts_any_item_and_keeps_project_accounting(self):
+        self.db.get_value.return_value = frappe._dict(cost_center="Site Cost Center")
+        doc = SimpleNamespace(doctype="Purchase Order", project="SITE-1", items=[frappe._dict(item_code="ANY")])
+        validate_project_buying(doc)
+        self.assertEqual(doc.items[0].project, "SITE-1")
+        self.assertEqual(doc.items[0].cost_center, "Site Cost Center")
+        frappe.get_all.assert_not_called()
+
+    def test_purchase_still_requires_a_project(self):
+        doc = frappe._dict(doctype="Purchase Order", project=None, items=[])
+        with self.assertRaisesRegex(frappe.ValidationError, "Construction Site"):
+            validate_project_buying(doc)
 
     def test_partial_payment_uses_standard_builder_and_full_invoice_reference(self):
         self.assertEqual(purchases.record_material_payment(**self.values), "PAY-1")

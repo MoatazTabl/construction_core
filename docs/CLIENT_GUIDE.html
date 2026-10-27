@@ -107,7 +107,7 @@
     <table>
       <thead><tr><th scope="col">Area</th><th scope="col">Available features</th><th scope="col">Client value</th></tr></thead>
       <tbody>
-        <tr><td><strong>Sites &amp; planning</strong></td><td>Projects, dates, budget, project types, standard tasks, crew, material rates, map, QR and planned shifts.</td><td>Keep the site's working information together.</td></tr>
+        <tr><td><strong>Sites &amp; planning</strong></td><td>Projects, dates, budget, project types, standard tasks, crew, map, QR and planned shifts.</td><td>Keep the site's working information together.</td></tr>
         <tr><td><strong>Purchasing</strong></td><td>Suppliers, materials, site price lists, purchase orders/invoices, buyer identification, immediate or later partial payments, payment history.</td><td>Follow what was bought, who bought it and what remains due.</td></tr>
         <tr><td><strong>Costs &amp; expenses</strong></td><td>Quick paid site expenses, material quantities, budget usage, monthly charts, cost reports and branded PDFs.</td><td>See submitted material and expense costs with source documents.</td></tr>
         <tr><td><strong>Employees</strong></td><td>Profiles, linked login accounts, site pay rates, crew assignment, certificates and employee setup review.</td><td>Maintain workers and agreed pay in one place.</td></tr>
@@ -173,23 +173,22 @@
     <p class="path">Projects → Sites (Projects) → New</p>
     <ol>
       <li>Enter the project/site name and Company. Select the appropriate <strong>Construction Site Type</strong>.</li>
-      <li>Enter <strong>Project Start Date</strong>, <strong>Expected Finish Date</strong> and <strong>Estimated Project Cost (Budget)</strong>. Keep a working site active and open.</li>
-      <li>In <strong>Site Materials &amp; Pricing → Allowed Site Materials</strong>, add each material, unit, agreed site rate and estimated maximum quantity.</li>
+      <li>Enter <strong>Project Start Date</strong>, <strong>Expected Finish Date</strong> and the required <strong>Estimated Project Cost (Budget)</strong>. Keep a working site active and open.</li>
       <li>In <strong>Site &amp; Team</strong> (shown as <strong>Project Team</strong> on some forms), add <strong>Assigned Employees</strong>. New assignments must be active workers from the site's company; one worker may be assigned to several sites.</li>
       <li>Under <strong>Site Location &amp; QR</strong>, place one map pin and set <strong>Allowed Distance</strong>. The initial radius is 100 metres. Save.</li>
       <li>Use <strong>Set planned shift</strong> to enter start/end and allowed late minutes, initially 15. Overnight shifts are supported. Use <strong>Use employee default shift</strong> to remove the site override.</li>
     </ol>
     <div class="grid">
-      <div class="card"><h3>Project accounting &amp; prices</h3><p>Saving creates a site cost center when missing. Configured materials create/update a site buying price list used by purchasing. Review currency and prices before live buying.</p></div>
-      <div class="card"><h3>Tasks &amp; site types</h3><p>Use <strong>Projects → Tasks</strong> for standard ERPNext task records and link them to the project. Use <strong>Project Types</strong> to maintain the site's classifications.</p></div>
+      <div class="card"><h3>Project accounting &amp; prices</h3><p>Saving creates a site cost center when missing. Existing site buying price lists remain available. Review currency and prices before live buying.</p></div>
+      <div class="card"><h3>Tasks &amp; site types</h3><p>Use <strong>Projects → Tasks</strong> for standard ERPNext task records. Choose New Build, Renewal / Renovation, Finishing, or Maintenance as the site type.</p></div>
     </div>
     <h3>Maintain materials and units</h3>
     <p>Use <strong>Items &amp; Materials</strong> for Items / Materials, Item Groups, Item Prices, Price Lists and Units. Construction material Items are treated as non-stock items; this workflow records purchases and costs rather than warehouse stock movements.</p>
     <p>English unit labels include <strong>Piece</strong>, <strong>Kilogram</strong> and <strong>Metric Ton</strong>. Stored unit codes remain unchanged. Bag and Roll can have fractional quantities; set item-specific conversions where needed.</p>
-    <div class="callout note"><p><strong>Material limits:</strong> a populated allowed-material list restricts purchases to its listed items. An empty list adds no membership restriction. <strong>Estimated Max Qty is planning information, not an enforced purchasing cap.</strong> The budget is also a visibility measure, not an automatic spending block.</p></div>
+    <div class="callout note"><p><strong>Material selection:</strong> purchasing uses the standard item picker without a project-specific allowed list. The budget is a visibility measure, not an automatic spending block.</p></div>
     <h3>Prepare the QR poster</h3>
     <p>After saving the location, select <strong>Open Site QR</strong>. Preview, print or download its A4 PDF/SVG poster. Display the poster at the actual site. A permitted manager can use <strong>Replace QR</strong>; the previous poster stops working and must be replaced physically.</p>
-    <p class="section-footer">Showcase point: the same site connects its crew, approved materials, attendance, costs and supplier purchase history.</p>
+    <p class="section-footer">Showcase point: the same site connects its crew, materials, attendance, costs and supplier purchase history.</p>
   </section>
 
   <section class="page" id="purchasing" aria-labelledby="purchasing-title">
@@ -197,10 +196,10 @@
     <h2 id="purchasing-title">Follow materials from invoice to payment</h2>
     <p class="path">Open a Project → Buy Site Materials</p>
     <ol>
-      <li>The action opens a <strong>Purchase Invoice</strong> with the site, company, cost center and site buying price list supplied.</li>
+      <li>The action opens a <strong>Purchase Invoice</strong> with the site, company, cost center and any existing site buying price list supplied.</li>
       <li>Select the supplier, document dates and required purchase details.</li>
       <li>Choose <strong>Bought By</strong>: an active employee of the invoice company. This records who made the purchase.</li>
-      <li>Add materials and quantities; review the unit, rate, tax, discount, rounding and final total. A configured site material list limits the choices.</li>
+      <li>Add materials and quantities using the standard item picker; review the unit, rate, tax, discount, rounding and final total.</li>
       <li>For an on-the-spot payment, tick <strong>Is Paid</strong>, select the cash/bank account and enter the amount actually paid before submission.</li>
       <li>Review and submit the invoice. Submission creates real accounting; confirm the buyer, totals and account first.</li>
     </ol>
@@ -214,7 +213,7 @@
     <p>For currency conversion, payment terms or additional accounting adjustments, use <strong>Open Payment Entry</strong> and the native accounting workflow. The quick dialog supports same-currency cash/bank payments.</p>
     <div class="callout"><p><strong>Example:</strong> materials €1,000 + tax €220 = invoice €1,220. Record a €500 payment: <strong>€720 remains due</strong>. The site's recorded purchase cost remains €1,220; paying the invoice adds no second purchase cost.</p></div>
     <h3>Purchase orders and supplier records</h3>
-    <p>Use <strong>Purchasing → Purchase Orders</strong> for the standard order workflow and <strong>Suppliers</strong> for supplier master data. Set the construction site and permitted materials on construction orders. Purchase orders alone do not add to the submitted-invoice project cost totals.</p>
+    <p>Use <strong>Purchasing → Purchase Orders</strong> for the standard order workflow and <strong>Suppliers</strong> for supplier master data. Set the construction site and choose materials on construction orders. Purchase orders alone do not add to the submitted-invoice project cost totals.</p>
     <h3>Where to review the result</h3>
     <p>The Project dashboard's <strong>Material Purchases &amp; Payments</strong> table shows invoice, supplier, buyer, total, due amount and status. Open an invoice for its complete payment history. A shared invoice shows its <em>full invoice balance</em> in that table, while the project's cost report shows its allocated site cost.</p>
     <p class="section-footer">Bought By identifies the purchaser; it does not create a reimbursement balance owed to that employee. Recording a payment does not execute an online bank transfer.</p>
@@ -234,12 +233,12 @@
     <h3>Read the Project dashboard</h3>
     <ul>
       <li><strong>Budget, Materials Including Tax, Site Expenses, Total Recorded Cost, Remaining Budget and Budget Used</strong> show the site's current cost position.</li>
-      <li><strong>Monthly Spending</strong> compares materials and expenses across the latest 12 active months.</li>
+      <li><strong>Monthly Spending</strong> compares materials and expenses across the latest 12 active months, plus labor for authorized payroll managers.</li>
       <li><strong>Materials Bought</strong> lists net purchased quantities, before-tax amounts and average unit costs.</li>
       <li><strong>Site Expenses / Recent Costs</strong> show recent records. Use the full report for history beyond the recent 20-line tables.</li>
       <li><strong>Reports</strong> opens material/expense reports and the native General Ledger, subject to access.</li>
     </ul>
-    <div class="callout"><p><strong>What the totals mean:</strong> submitted invoices include tax, discounts and rounding, net of returns—even when unpaid. Expenses use approved submitted sanctioned amounts. Shared-invoice adjustments are allocated across sites. Paying a purchase changes its amount due, not its recorded cost.</p><p><strong>Current coverage:</strong> the project cost dashboard/report includes materials and site expenses. Automatic salary-to-project labor allocation is still planned.</p></div>
+    <div class="callout"><p><strong>What the totals mean:</strong> submitted invoices include tax, discounts and rounding, net of returns—even when unpaid. Expenses use approved submitted sanctioned amounts. Shared-invoice adjustments are allocated across sites. Paying a purchase changes its amount due, not its recorded cost.</p><p><strong>Private labor costs:</strong> authorized payroll managers also see Labor Cost from finalized salaries, dated at period end, even before accounting or payment. Monthly base follows all approved site hours; overtime follows its site. Optional adjustment projects assign exceptions to a site; blank means company non-site cost. Review the saved split in salary preview and use <strong>Employees → Site Labor Detail</strong> for hours, components and posting status. Other project users see materials and expenses only.</p></div>
     <h3>Run and share a cost report</h3>
     <p>Open <strong>Projects → Project Cost Report</strong> (report name: <strong>Project Cost Detail</strong>). Select the project, optional date range and Materials/Expenses filter. Open a source document from a row; print or export using the report's standard controls. The <strong>Invoice Taxes &amp; Adjustments</strong> rows explain invoice-level differences from before-tax material lines.</p>
     <h3>Print branded documents</h3>
@@ -417,7 +416,7 @@
     <h3>Prepare before the meeting</h3>
     <ul>
       <li>Use an isolated demonstration/test site with fictional people and suppliers. Posting/cancelling in the real site changes real accounting.</li>
-      <li>Prepare a site named <strong>Demo Renovation</strong>, a €5,000 budget, an agreed material list, one supplier and one active hourly worker at €12 with a 1.5 overtime multiplier.</li>
+      <li>Prepare a site named <strong>Demo Renovation</strong>, a €5,000 budget, materials, one supplier and one active hourly worker at €12 with a 1.5 overtime multiplier.</li>
       <li>Configure accounts, component mappings, roles, holiday calendar and payroll assignment before demonstrating financial actions.</li>
       <li>Have a completed past salary period with one closed visit 08:00–17:30, ready for a 30-minute unpaid break and overtime review. Use a permitted <strong>Add missed attendance</strong> with a clear demo reason; never invent phone scans.</li>
       <li>Prepare the poster and phone login. Use actual on-site QR/GPS only if the device is inside the demo site's configured radius. Otherwise explain the phone flow and show existing demo records.</li>
@@ -470,17 +469,17 @@
   <section class="page" id="scope" aria-labelledby="scope-title">
     <p class="eyebrow">14 · Scope &amp; roadmap</p>
     <h2 id="scope-title">Present today's product accurately</h2>
-    <p>Employee/pay work through <strong>Task 5</strong> is implemented: employee pay setup, QR attendance, workday review, salary calculation and native salary accounting/payments. The following distinctions help set the client's expectations.</p>
+    <p>Employee/pay work through <strong>Task 6</strong> is implemented: employee pay setup, QR attendance, workday review, salary calculation, native salary accounting/payments and private project labor costs. The following distinctions help set the client's expectations.</p>
     <table>
       <thead><tr><th scope="col">Available now</th><th scope="col">Still planned / outside this flow</th></tr></thead>
       <tbody>
-        <tr><td>Material purchases, site expenses, budget dashboard and Project Cost Detail.</td><td><strong>Task 6:</strong> allocating finalized regular/overtime pay to sites, dashboard Labor Cost and labor-detail reporting.</td></tr>
+        <tr><td>Material purchases, site expenses, budget dashboard, Project Cost Detail and private finalized salary allocations with Site Labor Detail. Payments and advances add no labor cost.</td><td>No automatic backfill or rewriting of older salary/accounting records. Legacy salaries without allocations require separate review.</td></tr>
         <tr><td>Native site Salary Slips, saved calculations and employee My Work pay visibility.</td><td><strong>Task 7:</strong> dedicated branded internal employee statements combining earnings, advances, payments and balances.</td></tr>
         <tr><td>Certificate name, issue date and expiry capture.</td><td><strong>Task 8:</strong> automated expiry reminders and remaining identity/residency expiry fields.</td></tr>
         <tr><td>Internal salary calculations from approved site work.</td><td>Italian tax/statutory payroll and official statutory payslip production.</td></tr>
         <tr><td>Recording cash/bank movements and native references.</td><td>Automatic bank transfers, bank-payment batch files or cross-currency site salary settlement.</td></tr>
         <tr><td>Connected QR/GPS attendance and employer corrections.</td><td>Offline capture, biometric identity guarantees or WhatsApp messages.</td></tr>
-        <tr><td>Non-stock material purchasing/cost recording; estimated quantities and budgets.</td><td>Warehouse stock tracking through this material flow or automatic quantity/budget enforcement.</td></tr>
+        <tr><td>Non-stock material purchasing/cost recording and budgets.</td><td>Warehouse stock tracking through this material flow or automatic budget enforcement.</td></tr>
       </tbody>
     </table>
     <h3>Configuration is part of launch</h3>

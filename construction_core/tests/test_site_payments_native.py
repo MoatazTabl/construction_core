@@ -49,7 +49,7 @@ def make_payment_fixture(configure_accounts=True):
         assignment = frappe.db.get_value("Salary Structure Assignment", {"employee": employee.name, "docstatus": 1}, "name")
         frappe.db.set_value("Salary Structure Assignment", assignment, "payroll_payable_account", payable)
     project = frappe.get_doc({"doctype": "Project", "project_name": marker, "company": company,
-        "project_type": frappe.db.get_value("Project Type", {}, "name"), "status": "Open", "is_active": "Yes"}).insert(ignore_permissions=True)
+        "project_type": "New Build", "estimated_costing": 10000, "status": "Open", "is_active": "Yes"}).insert(ignore_permissions=True)
     with attendance_write():
         visit = _new_session(project, employee, datetime(2026, 9, 15, 8), {}, uuid4().hex, "Employer Entry")
         visit.check_out = datetime(2026, 9, 15, 17)

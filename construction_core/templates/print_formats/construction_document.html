@@ -107,6 +107,11 @@
             <td><span class="print-label">{{ _("Remaining Budget") }}</span><strong>{{ money(p.summary.remaining_budget) }}</strong></td>
         </tr></table>
         <table class="totals">{{ total(_("Materials Including Tax"), p.summary.materials_cost) }}{{ total(_("Site Expenses"), p.summary.site_expenses) }}</table>
+        {% if p.summary.can_view_labor %}
+        <table class="totals">{{ total(_("Labor Cost"), p.summary.labor_cost) }}</table>
+        <p class="muted">{{ _("Labor uses finalized salary at period end, including unpaid and unposted earnings.") }}</p>
+        {% if p.summary.labor_warning %}<p class="muted">{{ p.summary.labor_warning|e }}</p>{% endif %}
+        {% endif %}
         <h3>{{ _("Materials Bought") }}</h3>
         <table class="lines"><thead><tr><th style="width:45%">{{ _("Material") }}</th><th style="width:15%" class="numeric">{{ _("Net Quantity") }}</th><th style="width:15%">{{ _("Unit") }}</th><th style="width:25%" class="numeric">{{ _("Cost Before Tax") }}</th></tr></thead><tbody>
         {% for row in p.summary.materials %}<tr><td>{{ (row.item_name or row.item_code)|e }}</td><td class="numeric">{{ frappe.format(row.qty, {"fieldtype": "Float"}) }}</td><td>{{ _(row.uom)|e }}</td><td class="numeric">{{ money(row.amount) }}</td></tr>{% endfor %}

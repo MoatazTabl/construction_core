@@ -161,6 +161,8 @@ def setup_material_purchase_form():
 		"stock_uom",
 		"conversion_factor",
 		"stock_qty",
+		# Rate and amount live inside this section in the standard item layout.
+		"sec_break2",
 		"rate",
 		"amount",
 		"col_break1",

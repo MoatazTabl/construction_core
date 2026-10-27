@@ -112,9 +112,11 @@ def sync_project_price_list(doc):
 def get_site_live_summary(project):
     """Summarize submitted costs the current user is allowed to read."""
     doc, currency, entries = get_project_cost_entries(project)
+    from construction_core.site_labor import can_view
+    show_labor = can_view()
     materials = {}
-    monthly = defaultdict(lambda: {"materials_cost": 0, "site_expenses": 0})
-    materials_cost = materials_before_tax = site_expenses = 0
+    monthly = defaultdict(lambda: {"materials_cost": 0, "site_expenses": 0, **({"labor_cost": 0} if show_labor else {})})
+    materials_cost = materials_before_tax = site_expenses = labor_cost = 0
 
     for entry in entries:
         month = getdate(entry.posting_date).strftime("%Y-%m")
@@ -131,12 +133,15 @@ def get_site_live_summary(project):
             })
             material["qty"] += entry.qty
             material["amount"] += entry.amount
+        elif entry.cost_type == "Labor":
+            labor_cost += entry.amount
+            monthly[month]["labor_cost"] += entry.amount
         else:
             site_expenses += entry.amount
             monthly[month]["site_expenses"] += entry.amount
 
     budget = flt(doc.estimated_costing) or flt(doc.get("custom_contract_value"))
-    total_spent = materials_cost + site_expenses
+    total_spent = materials_cost + site_expenses + labor_cost
     # shortcut: recent tables show 20 lines; use Project Cost Detail for the full history.
     return {
         "currency": currency,
@@ -144,6 +149,8 @@ def get_site_live_summary(project):
         "materials_cost": materials_cost,
         "materials_before_tax": materials_before_tax,
         "site_expenses": site_expenses,
+        "can_view_labor": show_labor,
+        **({"labor_cost": labor_cost, "labor_warning": doc.get("_site_labor_warning") or ""} if show_labor else {}),
         "total_spent": total_spent,
         "remaining_budget": budget - total_spent,
         "start_date": doc.expected_start_date,
@@ -211,6 +218,10 @@ def get_project_cost_entries(project, from_date=None, to_date=None):
             ))
         if doctype == "Purchase Invoice":
             entries.extend(get_project_invoice_adjustments(rows, project, currency))
+    from construction_core.site_labor import project_entries
+    labor, warning = project_entries(project, doc.company, from_date, to_date)
+    entries.extend(labor)
+    doc._site_labor_warning = warning
     entries.sort(key=lambda row: (getdate(row.posting_date), row.voucher_no), reverse=True)
     return doc, currency, entries
 

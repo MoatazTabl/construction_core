@@ -87,7 +87,7 @@ All remaining source paths are relative to `apps/construction_core/construction_
 | File | Responsibility | Editing it affects |
 | --- | --- | --- |
 | `hooks.py` | Connects scripts, styles, document events, setup functions, and print helpers to Frappe. | When and where custom code runs; invalid paths can break loading or document actions. |
-| `setup.py` | Creates custom fields including optional Employee Site Pay and Worker Certificates, seeds project types, simplifies forms, and invokes other setup functions. | Database-backed configuration applied on installation and migration. |
+| `setup.py` | Creates custom fields including optional Employee Site Pay and Worker Certificates, seeds translated construction project types, simplifies forms, and invokes other setup functions. | Database-backed configuration applied on installation and migration. |
 | `purchase_invoice_setup.py` | Defines material-purchase sections, buyer fields, payment-history area, and item-column visibility. | Purchase Invoice and item form structure when setup runs. |
 | `printing.py` | Registers five default print formats and prepares company branding and document data. | Print setup, default formats, and data supplied to templates. |
 | `attendance_setup.py` | Installs Project map/radius and private QR definitions; invoked during app setup. | Metadata/schema only; existing records are not backfilled. |
@@ -98,6 +98,7 @@ All remaining source paths are relative to `apps/construction_core/construction_
 | `payroll_setup.py` | Installs payroll definitions and native salary-accounting fields/Pay Employees Page. | No financial, employee/rate/calendar backfills or account/role changes; preserves existing definitions and rejects conflicts. |
 | `site_payroll.py` | Calculates reviewed work into native Salary Slips, manages native assignments/adjustments, and protects history. | Employee-locked manager APIs, native lifecycle guards, permission hooks, and attendance-period protection. |
 | `site_payments.py` | Posts native salary accrual/settlement journals, funds native Employee Advances, derives balances and reverses postings. | Employee-locked accounting APIs, native permissions, request replay and native-route/reference guards. |
+| `site_labor.py` | Allocates saved salary components to sites/company costs and reads permitted finalized snapshots. | Exact rounding, frozen cost-center dimensions, payroll-only dashboard/report costs and legacy warnings. |
 | `public/js/site_payments.js`, `construction_core/page/pay_employees/` | Standard Pay Employees page, confirmation dialogs and accounting history. | Records existing money movements; never initiates bank transfers. |
 | `units.py` | Updates unit labels and performs a guarded, one-time cleanup with backup and reversal journal. | Site-wide unit labels and availability. |
 | `modules.txt` | Registers the Construction Core module. | Framework module discovery and organization. |
@@ -110,13 +111,23 @@ app-managed custom fields, form properties, navigation, labels, and print defaul
 changes to the same app-managed settings may be replaced. Editing `setup.py` alone does not
 immediately apply its definitions to the database.
 
+Project Type is a translated DocType, so its Link labels and searches use the active language.
+The Project form limits its picker to New Build, Renewal / Renovation, Finishing, and Maintenance;
+existing generic types and project references are retained. This picker restriction does not
+change API/import validation or delete other Project Type records.
+Project setup hides From Template, keeps Timeline expanded, and requires Estimated Project Cost
+(Budget). Existing projects missing a budget need one when next saved; no values are backfilled.
+The former site-material table is hidden while its data and existing buying price lists remain.
+Purchase Orders and Purchase Invoices use the standard item picker without checking the old
+site-specific list; existing project, buyer, cost-center and standard purchase validation remains.
+
 ### Server business rules: `overrides/`
 
 | File | Responsibility and edit effects |
 | --- | --- |
 | `project.py` | Project validation checks new/reassigned crew before creating a cost center and synchronizing material prices. Shared helpers calculate dashboard/report costs. Changes can affect project saves, pricing, and historical cost displays. |
 | `employee.py` | Enforces automatic User creation on Employee insert and validates optional Site Pay/certificate date ranges on saves, including API/import requests. Does not calculate or post salaries. |
-| `buying.py` | Validates site selection, allowed materials, and invoice buyers; assigns project/cost center to purchase rows; supplies material search. Changes affect what users can purchase and save. |
+| `buying.py` | Validates site selection and invoice buyers; assigns project/cost center to purchase rows; retains the old material search endpoint for compatibility. |
 | `purchase_invoice.py` | Creates supplier payments through standard Payment Entries, validates payment requests, prevents duplicate retries, and supplies purchase/payment history. Changes can affect actual accounting records and displayed balances. |
 | `expense_claim.py` | Implements quick expenses, resolves defaults/fallback employee, and configures auto-approved, paid Expense Claims. Changes affect actual expense creation and submission. |
 | `item.py` | Forces Items to non-stock during validation. This applies to Item saves across the site. |
@@ -225,7 +236,7 @@ pending registrations. Rows live in the database.
 
 | File | Responsibility and edit effects |
 | --- | --- |
-| `project_allowed_item/project_allowed_item.json` | Material, name, unit, agreed rate, and estimated quantity fields. Changes affect Allowed Site Materials row structure after synchronization. |
+| `project_allowed_item/project_allowed_item.json` | Legacy material, name, unit, agreed rate, and estimated quantity fields; existing rows are retained. |
 | `project_allowed_item/project_allowed_item.py` | Currently a minimal controller with generated type annotations. Add server behavior here if needed; preserve the generated block. |
 | `project_employee/project_employee.json` | Employee link and fetched employee-name fields. Changes affect Assigned Employees row structure. |
 | `project_employee/project_employee.py` | Currently a minimal controller for employee rows. |
@@ -251,6 +262,10 @@ existing data, scripts, reports, and API callers; changing a JSON identifier alo
 
 Change shared cost calculations in `overrides/project.py`, report columns in the report Python
 file, browser controls in its JavaScript, and printed layout in its HTML.
+
+`construction_core/report/site_labor_detail/` registers a payroll-manager-only Script Report with
+company/project/employee and period-end date filters. Its Python file reads `site_labor.get_rows`;
+its JavaScript defines the filters. It includes company non-site costs when no project is selected.
 
 ### Navigation definitions
 
@@ -301,8 +316,10 @@ editing an already-completed patch does not automatically rerun it.
 | `test_printing.py` | Print defaults, logos, permissions, and shared data helpers. |
 | `test_translations.py` | Coverage, matching translation keys, placeholders, and integrity. |
 | `test_site_payments.py`, `test_site_payments.cjs` | Amount/precision, FIFO, balance, permission/reference guards, request replay, rollback and browser retry/route behavior. |
+| `test_site_labor.py`, `test_site_labor_native.py` | Exact allocation, manager privacy, saved dimensions, multi-site salary, native ledger/cancellation/amendment and adjustment-only project permissions. Native fixtures roll back. |
 | `test_site_payments_native.py` | Native salary/GL/advance integration, partial and advance-only settlements, carry-forward, cancellation and failed-posting atomicity. Requires an initialized site; fixtures roll back. |
 | `test_branding.cjs` | Theme, favicon, sidebar translations, and print-route branding. |
+| `test_project_types.cjs` | Project form's construction-type filter and selection-only picker. |
 | `test_splash.py` | Server-rendered Construction splash on workspace and scoped routes; preserves other routes and background contexts. |
 | `test_purchase_invoice_actions.cjs` | Invoice actions and payment-history actions. |
 | `test_print_templates.cjs` | Print-template checks. |
@@ -518,6 +535,8 @@ kind, employee, Salary Slip, unique request identity, payload fingerprint and ca
 Employee Advance receives a hidden salary-advance marker and unique request identity. Installation adds
 no accounting roles, accounts, mappings, financial records or historical imports. The standard installation
 hook calls this setup; targeted rollout also synchronizes the grouped workspace/sidebar and clears cache.
+The Employee form hides Employee Advance Account; new employees use the Company's Default Employee
+Advance Account. Existing employee-specific values are retained and continue to take precedence.
 
 Manager POST APIs in `site_payments` are `get_balances`, `get_history`, `post_earnings`, `record_advance`,
 `preview_payment`, `record_payment` and `cancel_posting`. Writes require native Journal Entry permissions;
@@ -530,9 +549,11 @@ and its related changes use a savepoint, so an internally caught exception still
 Earnings post independently of Task 4 finalization: debit saved native earning components, credit saved
 deductions, and credit the assigned employee payable for net salary. All five site component accounts must
 be enabled company-currency Expense accounts; the payable must be a Liability/Payable account. Entries use
-the Company main cost center, retaining native mandatory-dimension/fiscal-period validation. The Salary Slip's
+the saved project cost centers for Task 6 allocations and the Company main cost center for non-site costs,
+retaining native mandatory-dimension/fiscal-period validation. Older slips without allocations keep their
+original company-cost behavior. The Salary Slip's
 native `journal_entry` link identifies its sole active accrual. Zero-net slips with nonzero components can post
-a balanced accrual; completely zero-value slips create no journal. No project cost allocation is introduced.
+a balanced accrual; completely zero-value slips create no journal.
 
 Advance issuance atomically submits a marked native Employee Advance and a journal debiting its Receivable
 asset and crediting Cash/Bank. Settlement debits the employee payable against the accrual, then credits Cash/Bank
@@ -545,7 +566,7 @@ are rejected. Salary payment plus recovery cannot exceed the latest remaining sa
 funded, unclaimed, unreturned salary-only advances available by the posting date. Unused advances carry forward
 across salary periods; ordinary expense advances are excluded. Dates cannot be future, accrual cannot precede period
 end, and settlement cannot precede accrual or its advance funding. Bank payments require a reference. Account
-currency conversion, payment batches, bank transfer execution, statutory payroll and project allocations are excluded.
+currency conversion, payment batches, bank transfer execution and statutory payroll are excluded.
 
 One Journal Entry represents each logical action. A unique UUID and payload fingerprint return the same submitted
 entry on matching retries; changed payloads or cancelled requests require a new request. Settlement confirmation
@@ -567,11 +588,87 @@ advances applied, remaining balance and available salary advances, grouped by cu
 visible without payment tracking. The private site marker is inspected after permission-filtered own-slip lookup,
 not used as an employee query filter. Journal references, manager reasons and request fingerprints remain private.
 
+## Project labor costs (Task 6)
+
+`site_labor.calculate` divides saved payroll components without recalculating earnings. Hourly/daily
+base and overtime split per workday using their respective approved seconds. Monthly base uses all
+approved regular plus overtime seconds across the whole period; a period without site hours assigns
+base to company non-site cost. Late deductions follow each workday's first-arrival project. Reasoned
+Additional Salary adjustments have an optional protected `custom_site_project` Link; blank means
+company non-site cost. Closed projects are valid for corrections, but company and read access are checked.
+
+The existing private Salary Slip JSON snapshot stores `labor_allocations` version 1: per-project
+approved seconds, cost center, base/overtime/late/credit/deduction amounts and net cost, plus company
+and unresolved totals/count. Largest-remainder allocation operates in integer currency units, with
+stable project-name tie breaks, so component totals and net reconcile exactly without negative
+rounding leftovers. Net project adjustments can be negative. No second earnings ledger/table is added.
+Missing/group/disabled/wrong-company centers remain visibly unresolved; even a zero-net unresolved
+row blocks finalization. Preview fingerprints include destinations, so changed centers require a new
+preview. Native submitted-snapshot guards freeze the complete allocation thereafter.
+
+`site_payroll.add_adjustment` appends optional `project=None`, preserving existing callers. It checks
+company/project access and request retries include attribution. Salary and Additional Salary permission
+hooks include adjustment-only projects. Report reads use native permission-filtered Salary Slip queries
+plus employee/company/project checks; they do not load current rates or consult current cost-center
+mappings. Only Administrator, HR Manager and System Manager can see labor. Other project users receive
+no labor amounts or labor-inclusive totals, including through direct report calls and exports.
+
+Project dashboard, Project Cost Detail (including print), and Site Labor Detail share saved submitted
+salary allocations, dated at salary period end. Draft/cancelled salary contributes no cost. Accrual
+posting status is separate: cancelling accrual does not remove finalized labor, while cancelling salary
+does; a submitted amendment replaces it. Existing component account mappings still govern native
+accrual, now split by the saved project/center. Payment/advance rows retain Company main cost center
+and never create labor expense. Invalid saved centers block posting rather than being remapped.
+
+Legacy snapshots are never backfilled or rewritten. Manager views warn that missing allocations are
+excluded from labor totals; legacy accrual retains its original company-cost path. Rollout runs targeted
+payroll metadata and workspace/report synchronization, print-format refresh, and cache clear; no broad
+migration, financial posting or new account mappings are needed. Read-only local inventory before
+implementation found zero site Salary Slips.
+
 ## Change history
 
 This history starts with the documentation task below. The file guide describes existing code;
 it is not a claim that this task implemented or verified all existing features.
 Append future entries using the same fields, recording actual checks and rollout status.
+
+### 2026-10-27 — Simplify Project creation and material purchasing
+
+- **Files:** `construction_core/setup.py`, `construction_core/overrides/buying.py`,
+  `construction_core/public/js/buying.js`, `construction_core/tests/test_material_purchase.py`,
+  `construction_core/tests/test_purchase_invoice_actions.cjs`, `construction_core/translations/{en,it,ar}.csv`,
+  `README.md`, `DOCUMENTATION.md`, `docs/CLIENT_GUIDE.html`, `docs/CLIENT_GUIDE.pdf`.
+- **Change and reason:** Hid From Template and the site-material table, kept Timeline expanded,
+  made the budget mandatory, and removed the old project-specific material picker and purchase
+  validation. Removed the unused validation message in all languages and updated the guides.
+- **Behavior:** The standard purchasing item picker and validation remain; saved site-material rows,
+  site price lists, project assignments, cost centers, and buyer checks are retained. The required
+  budget accepts zero under standard Frappe Currency validation and does not prevent spending.
+  Existing projects without a budget need one to save changes; no budget values were backfilled.
+- **Validation:** The translation and material-purchase Python suites passed (14 tests); Node
+  purchase-action and project-type suites passed. On the local site, all five Project properties,
+  missing-budget validation, preserved material-row count, and purchase validation with an item
+  outside an existing list were checked. The regenerated A4 guide has 15 pages; its updated site
+  and purchasing pages were visually checked. `git diff --check` passed. Browser form interaction
+  and submitted purchasing transactions were not tested.
+- **Rollout and limits:** Applied Project properties and cleared Project/translation caches locally.
+  Other sites need app code deployment, normal migration, process reload, and a browser refresh.
+
+### 2026-10-27 — Translate and focus construction site types
+
+- **Files:** `construction_core/setup.py`, `construction_core/public/js/project.js`,
+  `construction_core/translations/{en,it,ar}.csv`, `construction_core/tests/test_project_types.cjs`,
+  `README.md`, `DOCUMENTATION.md`.
+- **Change and reason:** Marked Project Type as translated, added translations for the four
+  seeded construction types, and limited the Project picker to those types.
+- **Behavior:** New Build, Renewal / Renovation, Finishing, and Maintenance are displayed and
+  searchable in the active language. Existing Project Type records and references are retained;
+  API/import validation is unchanged.
+- **Validation:** The Node picker test and Python translation integrity test passed. On the local
+  site, all four choices and searches passed in English, Italian, and Arabic. `git diff --check`
+  passed. A browser interaction test was not run.
+- **Rollout and limits:** Applied the translation property and cleared translation and Project Type
+  caches on `impresamalek.localhost`. Other sites require normal app migration and a browser reload.
 
 ### 2026-10-21 — Add developer guide and change-documentation rules
 
@@ -1131,3 +1228,70 @@ Append future entries using the same fields, recording actual checks and rollout
   refresh, business-data change or demo-fixture creation is needed. Regenerate the PDF whenever the
   HTML changes. Examples require an isolated, configured demo site if performed; the handout itself
   does not execute any workflow. Existing Task 3–5 source work and configuration are preserved.
+
+### 2026-10-27 — Reveal the material unit price
+
+- **Files:** `construction_core/purchase_invoice_setup.py`, `construction_core/tests/test_purchase_invoice_layout.py`.
+- **Change and behavior:** Keep the standard item section containing Rate and Amount visible. Previously
+  the section was hidden even though its fields were enabled, so users could not enter the unit price
+  in an expanded material row. Standard invoice calculations and existing amounts are unchanged.
+- **Validation:** The purchase layout, material purchase and translation unit suites passed (15 tests).
+  Local Property Setters confirmed Rate, Amount and their section are visible. Browser validation was not run.
+- **Rollout and limits:** Applied the section visibility Property Setter to `impresamalek.localhost`;
+  its DocType cache was cleared by the setter. Reload open invoice forms. Other sites receive the fix
+  when the app's existing setup runs after migration.
+
+### 2026-10-27 — Use the company employee-advance account
+
+- **Files:** `construction_core/setup.py`, `README.md`, and this guide.
+- **Change and behavior:** Hide Employee Advance Account from the Employee form, retaining the field
+  and any stored overrides. New employees use Company → Default Employee Advance Account through the
+  existing native and site-payment fallback; account creation is not added to installation hooks.
+- **Local configuration:** Reused the existing `Employee Advances - IM` account and existing Impresa
+  Malek company default. Corrected its account type from Payable to Receivable after confirming no GL
+  entries, Payment Ledger entries or Employee Advance records used it. The account remains an active,
+  non-group EUR asset under Loans and Advances (Assets). No employee account overrides existed.
+- **Validation:** Employee and translation unit suites passed (16 tests). Local metadata confirmed the
+  field is hidden, the company default is correct, and native Employee Advance account-type and currency
+  validation passes. No payment was posted; browser and full payroll workflow checks were not run.
+- **Rollout and limits:** Applied only the Employee visibility Property Setter and account correction
+  on `impresamalek.localhost`; Employee metadata cache was cleared. Reload open Employee forms.
+  The existing setup hook preserves the hidden field on later migrations; other sites still need their
+  own compatible company advance account. No new UI messages require translation.
+
+### 2026-10-27 — Complete employee-pay Task 6: private project labor costs
+
+- **Files:** New `construction_core/site_labor.py`, `construction_core/construction_core/report/site_labor_detail/`,
+  and `construction_core/tests/test_site_labor{,_native}.py`; updated `site_payroll.py`, `site_payments.py`,
+  `payroll_setup.py`, workspace synchronization in `setup.py`, `overrides/project.py`, existing Project
+  Cost Detail Python/JS/HTML, Project/payroll browser scripts, Project print template, workspace/sidebar,
+  focused payroll/payment/project/print tests, all three translation CSVs, README, task checklist,
+  client guide HTML/PDF and this guide. Existing purchase/form/documentation edits were preserved.
+- **Change and behavior:** Save component-reconciled labor allocations in the private Salary Slip
+  snapshot. Split monthly base by all approved site hours; use saved daily regular/overtime weights
+  for hourly/daily pay. Late deductions follow first arrival; optional project adjustments otherwise
+  use company non-site cost. Missing centers remain visible and block finalization. Snapshots freeze
+  project/cost-center dimensions and native accrual posts those saved allocations once, including
+  several adjustments for the same component. Payments/recovery add no expense. Manager-only project
+  dashboards, cost report/print and Site Labor Detail recognize finalized salary at period end;
+  accounting status stays separate. Cancelling salary removes cost; amendment replaces it. Native
+  record permissions include adjustment-only sites, with no labor payloads for other project users.
+- **Validation:** Local initialized-site `bench run-tests --app construction_core --skip-before-tests
+  --lightmode` passed 218 tests, including six native payment/labor tests. The final three native labor
+  tests also passed using `--module construction_core.tests.test_site_labor_native` without `--app`,
+  covering multiple adjustments and frozen dimensions at posting. A final own-payslip/project-access
+  guard passed its focused tests and the three native labor tests. Isolated Python discovery passed
+  (219 tests, six native skips); translation coverage passed. Six JS files passed; the broader run has
+  one pre-existing `test_palette.cjs` attendance primary-token assertion failure. That test and
+  `public/css/site_attendance.css` match HEAD and were not changed. Branded report compiler tests include
+  labor totals and escaping. Real manager/project-reader browser checks passed for totals, both direct
+  labor report denial paths, keyboard focus, Italian and Arabic RTL/mobile allocation views, with no
+  uncaught JS exceptions. Native Project print included Labor Cost; the regenerated client PDF has
+  15 A4 pages and updated Task 6 text. Whitespace checks passed with existing CSV CRLF endings allowed.
+- **Rollout and limits:** Applied targeted payroll metadata, report/workspace/sidebar and print-format
+  setup to `impresamalek.localhost`, cleared cache and verified repeatability twice. Business counts,
+  Company defaults and Salary Component account mappings were unchanged by setup. Native fixtures
+  rolled back; exact temporary browser fixture/session/audit records were removed. No historical
+  financial records were rewritten/backfilled; legacy snapshots warn and retain company-cost accrual.
+  Reports scan permitted company snapshots; add an index if history volume justifies it. Reload open
+  forms. Tasks 7–8, real bank transfers and SMTP delivery remain outside this change.

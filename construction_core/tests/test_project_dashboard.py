@@ -22,6 +22,7 @@ class TestProjectDashboard(TestCase):
             patch("frappe.get_list"),
             patch("construction_core.overrides.project._", side_effect=lambda text: text),
             patch("construction_core.construction_core.report.project_cost_detail.project_cost_detail._", side_effect=lambda text: text),
+            patch("construction_core.site_labor.can_view", return_value=False),
         ]
         self.get_doc, self.get_currency, self.get_list, *_ = [p.start() for p in self.patches]
         for p in self.patches:

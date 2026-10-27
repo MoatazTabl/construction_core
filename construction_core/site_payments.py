@@ -187,7 +187,8 @@ def _journal(kind, employee, company, day, rows, request_id, signature, slip=Non
         "user_remark": _("Site salary accounting"), "accounts": rows})
     cost_center = _cost_center(company)
     for row in doc.accounts:
-        row.cost_center = cost_center
+        if not row.cost_center:
+            row.cost_center = cost_center
     doc.insert()
     doc.submit()
     return doc
@@ -211,7 +212,15 @@ def post_earnings(salary_slip, posting_date, request_id):
     assignment = frappe.get_doc("Salary Structure Assignment", slip.custom_site_assignment)
     assignment.check_permission("read")
     payable = _account(assignment.payroll_payable_account, slip.company, slip.currency, ("Payable",), "Liability")
-    rows = []
+    rows, allocated_components = [], set()
+    from construction_core.site_labor import allocations, COMPONENT_FIELDS, cost_center, check_project
+    labor = allocations(slip.custom_site_snapshot)
+    if labor is not None:
+        for allocation in labor["rows"]:
+            if allocation["project"]:
+                check_project(allocation["project"], slip.company)
+            if not cost_center(allocation["cost_center"], slip.company):
+                frappe.throw(_("Resolve the missing or invalid labor cost centers before posting salary."))
     for table in ("earnings", "deductions"):
         for component in slip.get(table):
             amount = payroll._number(component.amount)
@@ -223,7 +232,20 @@ def post_earnings(salary_slip, posting_date, request_id):
                 frappe.throw(_("Set the company account for Salary Component {0}.").format(component.salary_component))
             # These five components represent pay and reductions of pay, not statutory liabilities.
             _account(account, slip.company, slip.currency, root="Expense")
-            rows.append(_row(account, amount, debit=table == "earnings"))
+            if labor is None:
+                # Legacy submitted salary keeps its original company-cost accounting behavior.
+                rows.append(_row(account, amount, debit=table == "earnings"))
+            else:
+                # Additional Salary can produce several native rows for one component; allocate its total once.
+                if component.salary_component in allocated_components:
+                    continue
+                allocated_components.add(component.salary_component)
+                field = COMPONENT_FIELDS[component.salary_component]
+                for allocation in labor["rows"]:
+                    share = payroll._number(allocation[field])
+                    if share:
+                        rows.append({**_row(account, share, debit=table == "earnings"),
+                            "project": allocation["project"] or None, "cost_center": allocation["cost_center"]})
     if slip.net_pay:
         rows.append(_row(payable.name, slip.net_pay, employee=slip.employee))
     if not rows:

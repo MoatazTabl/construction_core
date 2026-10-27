@@ -1,10 +1,10 @@
 # Employee pay tasks
 
-Last updated: 2026-10-26
+Last updated: 2026-10-27
 
-**Next task: Task 6 — Project labor costs.**
+**Next task: Task 7 — Employee statements.**
 
-Status: Tasks 1–5 implemented and applied locally; Tasks 6–8 remain pending. Daily/payroll email
+Status: Tasks 1–6 implemented and applied locally; Tasks 7–8 remain pending. Daily/payroll email
 delivery requires an outgoing Email Account on the local site.
 Complete one task at a time. Do not implement the entire list in one change.
 
@@ -137,7 +137,7 @@ Complete one task at a time. Do not implement the entire list in one change.
     Advances. Suggested recovery is editable, unused advances carry forward, native accounting permissions
     apply, and My Work shows own tracked payments/balances. Real posting requires explicit account mappings.
 
-- [ ] **Task 6 — Project labor costs**
+- [x] **Task 6 — Project labor costs**
   - Allocate finalized regular pay and overtime to the project where approved work was recorded.
     Split monthly salary proportionally by approved site hours, consistently across the pay period.
   - Define allocation of paid non-site time and adjustments; show any unallocated amount for review.
@@ -146,6 +146,12 @@ Complete one task at a time. Do not implement the entire list in one change.
   - Add Labor Cost to the Project dashboard and Site Labor Detail to reporting.
   - Count earnings as labor cost once. Salary payments and advances must not add the expense
     again. Verify totals, allocations, permissions, and corrections across dashboard/report.
+  - Implemented with versioned allocations in the existing private Salary Slip snapshot. Monthly
+    base follows approved regular plus overtime hours; optional adjustment projects otherwise use
+    the company main cost center. Exact component rounding, unresolved-center finalization guards,
+    saved accounting dimensions, manager-only dashboard/report/print totals and Site Labor Detail
+    are available. Labor is recognized at salary period end once finalized, independently of posting
+    or payment. Legacy salary is not backfilled. Tasks 7–8 remain pending.
 
 - [ ] **Task 7 — Employee statements**
   - Reuse company branding for English, Italian, and Arabic statements showing base pay,
@@ -306,3 +312,17 @@ checklist above is authoritative; expiry alerts moved from Task 6 to Task 8.
   settings and component mappings match their original snapshots. Before real use, configure a valid
   payroll Payable liability, employee advance Receivable asset and the site component Expense mappings;
   existing configuration was not changed. No bank transfer or SMTP delivery was performed. Task 6 is next.
+
+- **2026-10-27 — Task 6 completed:** Native local run passed all 218 Python tests, including salary
+  allocation, posting, settlement/recovery, reversal/amendment and real-manager restricted-project
+  permissions. The final three native labor tests also passed after adding the multiple-adjustment
+  posting assertion and own-payslip/project-access guard. Isolated Python run passed (219 tests, six native
+  tests skipped), and translation coverage
+  passed. Relevant JS suites and branded labor print totals passed. The broader JS run retains one
+  pre-existing attendance palette assertion failure; its test and CSS are unchanged. Browser checks
+  passed for manager/non-manager payloads and views, direct report denial, matching totals, keyboard
+  focus, Italian and Arabic RTL/mobile allocation tables, with no uncaught JS exceptions. Targeted
+  payroll/report/navigation/printing setup was applied and repeated without changing business counts
+  or company/component account mappings. Temporary browser fixtures/sessions and associated audit
+  records were removed; native fixtures rolled back. The client HTML/PDF and operating/developer
+  guides were updated. No historical financial backfill, bank transfer or SMTP delivery. Task 7 is next.

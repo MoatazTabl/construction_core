@@ -7,6 +7,8 @@
     const money = value => escape(format_currency(value, currency));
     const materials = rows.filter(row => row.cost_type === "Materials").reduce((sum, row) => sum + flt(row.amount), 0);
     const expenses = rows.filter(row => row.cost_type === "Expenses").reduce((sum, row) => sum + flt(row.amount), 0);
+    const labor = rows.filter(row => row.cost_type === "Labor").reduce((sum, row) => sum + flt(row.amount), 0);
+    const show_labor = rows.some(row => row.cost_type === "Labor");
 %}
 <div class="construction-print">
     <table class="brand-header"><tr>
@@ -28,7 +30,8 @@
     <table class="metrics"><tr>
         <td><span class="print-label">{%= __("Materials Including Tax") %}</span><strong>{%= money(materials) %}</strong></td>
         <td><span class="print-label">{%= __("Site Expenses") %}</span><strong>{%= money(expenses) %}</strong></td>
-        <td><span class="print-label">{%= __("Total Recorded Cost") %}</span><strong>{%= money(materials + expenses) %}</strong></td>
+        {% if (show_labor) { %}<td><span class="print-label">{%= __("Labor Cost") %}</span><strong>{%= money(labor) %}</strong></td>{% } %}
+        <td><span class="print-label">{%= __("Total Recorded Cost") %}</span><strong>{%= money(materials + expenses + labor) %}</strong></td>
     </tr></table>
     <table class="lines"><thead><tr>
         <th style="width:14%">{%= __("Date") %}</th><th style="width:23%">{%= __("Document") %}</th><th style="width:29%">{%= __("Description") %}</th>
@@ -43,6 +46,8 @@
     </tr>{% } %}
     </tbody></table>
     <p class="muted">{%= __("Purchase totals include tax, discounts and rounding, net of returns. Unpaid submitted invoices are included. Totals cover the printed rows.") %}</p>
+    {% if (show_labor) { %}<p class="muted">{%= __("Labor uses finalized salary at period end, including unpaid and unposted earnings.") %}</p>{% } %}
+    {% if (report.raw_data?.message) { %}<p class="muted">{%= escape(report.raw_data.message) %}</p>{% } %}
 </div>
 <div id="footer-html" class="visible-pdf" style="font-family:DejaVu Sans,sans-serif;font-size:8pt;color:#797164;border-top:1px solid #d9c9ad;padding-top:6px;">
     {%= escape(brand.company) %} · {%= escape(filters.project) %}

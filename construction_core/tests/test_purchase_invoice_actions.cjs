@@ -17,8 +17,9 @@ function form(doctype, translate = (text) => text) {
     };
     runInNewContext(source, context);
     const buttons = [];
+    const queries = [];
     const frm = {
-        set_query() {},
+        set_query(field) { queries.push(field); },
         add_custom_button(label, action, group) {
             const button = { label, action, group };
             buttons.push(button);
@@ -26,8 +27,15 @@ function form(doctype, translate = (text) => text) {
         },
     };
     for (const events of handlers[doctype]) events.setup?.(frm);
-    return { frm, buttons, context };
+    return { frm, buttons, context, queries };
 }
+
+test("purchases use the standard item picker", () => {
+    for (const doctype of ["Purchase Invoice", "Purchase Order"]) {
+        const { queries } = form(doctype);
+        assert(!queries.includes("item_code"));
+    }
+});
 
 test("Purchase Invoice hides all generated toolbar actions including Payment", async () => {
     for (const translate of [(text) => text, (text) => `translated:${text}`]) {
