@@ -6,6 +6,18 @@ import frappe
 
 from construction_core.overrides.buying import validate_material_buyer, validate_project_buying
 from construction_core.overrides import purchase_invoice as purchases
+from construction_core.setup import create_custom_fields_on_core
+
+
+class TestMaterialPurchaseSetup(TestCase):
+    def test_setup_registers_project_price_list_used_by_buying(self):
+        with patch("construction_core.setup.create_custom_fields") as create_fields:
+            create_custom_fields_on_core()
+
+        field = next(field for field in create_fields.call_args.args[0]["Project"]
+                     if field["fieldname"] == "custom_buying_price_list")
+        self.assertEqual((field["fieldtype"], field["options"]), ("Link", "Price List"))
+        self.assertTrue(field["hidden"])
 
 
 class TestMaterialPurchases(TestCase):

@@ -277,6 +277,16 @@ def create_custom_fields_on_core():
                 "options": "Project Allowed Item",
                 "insert_after": "custom_materials_sec",
             },
+            {
+                "fieldname": "custom_buying_price_list",
+                "label": N_("Buying Price List"),
+                "fieldtype": "Link",
+                "options": "Price List",
+                "insert_after": "custom_project_materials",
+                "hidden": 1,
+                "read_only": 1,
+                "no_copy": 1,
+            },
         ],
         "Expense Claim": [
             {

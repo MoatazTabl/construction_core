@@ -118,7 +118,8 @@ existing generic types and project references are retained. This picker restrict
 change API/import validation or delete other Project Type records.
 Project setup hides From Template, keeps Timeline expanded, and requires Estimated Project Cost
 (Budget). Existing projects missing a budget need one when next saved; no values are backfilled.
-The former site-material table is hidden while its data and existing buying price lists remain.
+The former site-material table and the app-managed Project link to its buying price list are
+hidden while their stored values remain. A saved buying price list is used as the purchase default.
 Purchase Orders and Purchase Invoices use the standard item picker without checking the old
 site-specific list; existing project, buyer, cost-center and standard purchase validation remains.
 
@@ -1536,3 +1537,22 @@ Append future entries using the same fields, recording actual checks and rollout
   mapping, real business transaction, bank transfer or email delivery change. Statements cover
   one finalized site salary and current recorded site settlements; official statutory payroll
   remains outside scope. Task 7 and the full eight-task checklist are complete.
+
+### 2026-11-25 — Restore the Project buying price list field
+
+- **Files** `construction_core/setup.py`, `construction_core/tests/test_material_purchase.py`,
+  `construction_core/translations/{en,it,ar}.csv`, `README.md`, and `DOCUMENTATION.md`.
+- **Change and reason** Purchase forms read a Project buying price list field that the app did
+  not install. Setup now registers the optional, hidden Link to Price List. Projects with a
+  saved price list keep that value. Projects without one use standard purchasing defaults.
+- **Validation** The material-purchase and translation suites passed (15 tests), as did the
+  Node purchase-action suite. On the local test site, a purchase order and both an on-account
+  and a paid-at-purchase invoice submitted through native lifecycle methods. A partial payment
+  left the expected balance, and Playwright submitted the final payment through the invoice
+  dialog. Both invoices reconciled to zero due, project totals matched, and native purchase
+  order, invoice, and payment voucher PDFs rendered. The browser logged a chart deprecation
+  warning and an SVG sizing error while loading the project.
+- **Rollout and limits** Backed up the local database, ran
+  `construction_core.setup.create_custom_fields_on_core`, and cleared the site cache. Other sites
+  receive the field on installation or normal migration. This metadata change does not
+  backfill price lists or change accounting rules.

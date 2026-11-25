@@ -323,7 +323,8 @@ Buy Site Materials opens a single-page Purchase Invoice with purchase details, m
 taxes/totals, and payment history. Draft invoices require an active employee from the invoice
 company in Bought By. Existing submitted invoices keep their original buyer information.
 Items are selected through the standard purchasing picker without a site-specific allowed list.
-Existing site material rows and buying price lists are retained.
+Existing site material rows and buying price lists are retained. When a project has a saved
+buying price list, the purchase form uses it as the default.
 For a purchase paid on the spot, tick Is Paid beside Bought By and enter the cash/bank account
 and actual amount paid before submitting the invoice.
 
